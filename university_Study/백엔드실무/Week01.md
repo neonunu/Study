@@ -17,6 +17,20 @@
 클라이언트 화면 표시
 ```
 
+### ➕ 보충: 무상태(stateless)
+
+> **쉬운 정의:** HTTP는 바로 앞의 요청을 기억하지 못함
+
+- **무상태(stateless)**: 각 요청을 서로 독립적으로 처리하는 HTTP의 성질
+- 로그인 요청이 성공해도 다음 요청만으로는 보낸 사람을 알 수 없음
+- 해결: 세션·쿠키·토큰으로 사용자 구분 (Week04 세션, Week13 JWT)
+
+```text
+POST /login                        → 로그인 성공
+GET  /mypage                       → 서버는 보낸 사람을 모름
+GET  /mypage  (Cookie: JSESSIONID) → 쿠키의 세션 ID로 사용자 확인
+```
+
 ## 클라이언트의 역할
 
 클라이언트는 사용자가 직접 이용하는 브라우저나 앱이다.
@@ -35,6 +49,20 @@
 - 데이터베이스를 조회하거나 수정한다.
 - 처리 결과를 클라이언트에 반환한다.
 - 중요한 데이터와 시스템을 보호한다.
+
+### ➕ 보충: 요청이 서버에 도착하는 과정
+
+- **DNS**: 도메인 이름을 IP 주소로 바꿔 주는 시스템
+- **IP 주소**: 네트워크에서 컴퓨터를 찾는 주소
+- **포트**: 한 컴퓨터 안에서 프로그램을 구분하는 번호 (Tomcat 기본값 `8080`)
+
+```mermaid
+flowchart LR
+    A["브라우저<br/>example.com:8080/login"] -->|"도메인 조회"| B["DNS"]
+    B -->|"IP 주소 반환"| A
+    A -->|"IP + 포트 8080"| C["서버 컴퓨터"]
+    C --> D["Tomcat<br/>8080 포트 사용"]
+```
 
 ## 서블릿(Servlet)이란?
 
@@ -110,6 +138,20 @@ public class LoginServlet extends HttpServlet {
 }
 ```
 
+### ➕ 보충: 예제 코드의 주의점
+
+흐름 설명용 코드라서 실제 서비스에 그대로 쓰면 문제가 되는 부분 존재
+
+- **null 위험**: 파라미터가 없으면 `getParameter()`가 `null` 반환 → `username.equals(...)`에서 `NullPointerException`
+  - 해결: 상수를 앞에 두는 `"admin".equals(username)` 방식 또는 null 검사
+- **비밀번호 평문 비교**: 실제로는 BCrypt로 해시한 값과 비교 (Week06 보충)
+- **세션 고정**: 로그인 성공 직후 세션 ID 재발급 필요 (Week04 보충)
+
+```java
+// 파라미터가 null이어도 예외 없이 false
+boolean loginSuccess = "admin".equals(username) && "1234".equals(password);
+```
+
 ## 요청과 응답 예시
 
 사용자가 로그인을 시도하면 클라이언트가 정보를 서버로 보낸다.
@@ -130,6 +172,51 @@ username=admin&password=1234
 }
 ```
 
+### ➕ 보충: HTTP 요청 메시지의 실제 모양
+
+- 구성: 시작줄(메서드·경로·버전) → 헤더 → 빈 줄 → 본문
+- 위 예시에서 생략된 HTTP 버전과 `Host` 헤더가 실제 요청에는 포함됨
+
+```http
+POST /login HTTP/1.1
+Host: localhost:8080
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 28
+
+username=admin&password=1234
+```
+
+### ➕ 보충: 주요 HTTP 헤더
+
+| 헤더 | 의미 |
+|---|---|
+| `Host` | 요청을 받을 서버 주소 |
+| `Content-Type` | 본문 형식 (`application/json`, `text/html`) |
+| `Accept` | 클라이언트가 받고 싶은 응답 형식 |
+| `Authorization` | 인증 정보 (JWT 토큰 등) |
+| `Set-Cookie` | 서버가 브라우저에 쿠키 저장 요청 |
+| `Cookie` | 브라우저가 저장된 쿠키를 서버로 전송 |
+| `Location` | redirect할 주소 (`302` 응답과 함께 사용) |
+
+### ➕ 보충: 폼 방식과 API 방식의 응답 차이
+
+- 위 서블릿 코드: `sendRedirect()` → `302` 응답 + `Location` 헤더 → 브라우저가 해당 주소로 다시 GET 요청
+- 위 JSON 응답: JavaScript `fetch`로 요청하는 API 방식에서 사용
+
+| 구분 | 폼 방식 | API 방식 |
+|---|---|---|
+| 요청 주체 | HTML `<form>` 제출 | JavaScript `fetch` |
+| 요청 본문 | `application/x-www-form-urlencoded` | `application/json` |
+| 응답 | `302` redirect 또는 HTML | JSON + 상태 코드 |
+| 화면 이동 결정 | 서버 | 프론트엔드 |
+| 이 수업에서 | Servlet·JSP, Mustache | 기말 프로젝트 (React + Spring) |
+
+### ➕ 보충: HTTPS
+
+- **HTTPS**: HTTP 통신을 TLS로 암호화한 방식
+- 위 요청처럼 비밀번호가 본문에 그대로 담겨 전송 → HTTP에서는 중간 경로에서 내용이 그대로 노출
+- 로그인·개인정보를 다루는 서비스에서는 필수
+
 ## 주요 HTTP 상태 코드
 
 | 코드 | 의미 |
@@ -140,6 +227,19 @@ username=admin&password=1234
 | `403` | 권한 없음 |
 | `404` | 요청한 데이터를 찾을 수 없음 |
 | `500` | 서버 내부 오류 |
+
+### ➕ 보충: 자주 쓰는 상태 코드 추가
+
+| 코드 | 의미 | 사용 예 |
+|---|---|---|
+| `201` | 생성 성공 | 회원가입, 글 등록 |
+| `204` | 성공, 응답 본문 없음 | 삭제 |
+| `302` | 다른 주소로 이동 | 로그인 후 `sendRedirect()` |
+| `409` | 충돌 | 이미 있는 아이디로 가입 |
+
+- **401 vs 403**: 401은 사용자를 확인하지 못한 상태(로그인 안 함·인증 실패), 403은 사용자는 확인했지만 권한이 없는 상태(일반 사용자의 관리자 페이지 접근)
+- **4xx vs 5xx**: 4xx는 클라이언트 쪽 원인, 5xx는 서버 쪽 원인
+  - 잘못된 입력 때문에 `500` 발생 → 입력 검증 누락 신호
 
 ## 핵심 정리
 
@@ -204,3 +304,10 @@ Tomcat
 
 Spring MVC
     └─ DispatcherServlet을 통해 요청을 Controller로 전달
+
+## ➕ AI 코드 리뷰 포인트
+
+- 실패 상황인데 `200`과 `{"success": false}`를 함께 반환하는 코드 → 상황에 맞는 4xx 사용
+- `getParameter()` 결과를 null 검사 없이 사용하는 코드
+- 비밀번호를 평문으로 비교·저장하는 코드
+- 로그인 후 세션 ID를 재발급하지 않는 코드
