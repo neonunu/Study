@@ -44,6 +44,19 @@
 | DELETE | PK에 해당하는 레코드 삭제 |
 | PUT | PK에 해당하는 레코드를 요청 바디의 JSON 값으로 수정 |
 
+### PUT과 PATCH
+
+- **PUT**: 자원 전체를 보낸 내용으로 교체. 보내지 않은 필드는 비워짐
+- **PATCH**: 보낸 필드만 일부 수정
+
+```text
+기존 글: {"title": "제목", "content": "내용"}
+PUT   {"title": "새 제목"} → {"title": "새 제목", "content": null}
+PATCH {"title": "새 제목"} → {"title": "새 제목", "content": "내용"}
+```
+
+- HTML 폼은 GET·POST만 지원 → 폼에서 수정·삭제는 POST로 보내거나 JavaScript `fetch` 사용
+
 ---
 
 ## 3. 상세 글 보기 구현
@@ -98,6 +111,40 @@ public String show(@PathVariable("ID") Long id, Model model) {
 - 주소 줄에 `/article/1` 직접 입력 → 첫 번째 레코드 표시 확인
 - 메뉴에 연결하지 않았으므로 URL 직접 입력으로 요청
 
+### Optional과 없는 글 처리
+
+> **쉬운 정의:** `Optional`은 "값이 있을 수도, 없을 수도 있음"을 표현하는 상자
+
+- `orElse(null)`: 글이 없으면 `null` → 이후 코드에서 `NullPointerException` 또는 빈 화면
+
+| 메서드 | 값이 없을 때 |
+|---|---|
+| `get()` | `NoSuchElementException` 발생 |
+| `orElse(기본값)` | 기본값 반환 |
+| `orElseThrow()` | 지정한 예외 발생 |
+| `isPresent()` / `isEmpty()` | 값 존재 여부 확인 |
+
+```java
+// 없는 id면 404 응답
+ArticleEntity an = articleRepository.findById(id)
+        .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+```
+
+- `/article/9999`처럼 없는 글 요청 → `500`이 아니라 `404`가 올바른 응답
+
+### 사용자 입력 출력과 XSS
+
+> **쉬운 정의:** 사용자가 글에 넣은 `<script>` 코드가 다른 사람 화면에서 실행되는 공격
+
+- **XSS(Cross-Site Scripting)**: 저장되거나 전달된 스크립트가 다른 사용자 브라우저에서 실행되는 취약점
+
+| Mustache 문법 | 출력 방식 |
+|---|---|
+| `{{content}}` | HTML 특수문자를 글자로 바꿔 출력 (`<` → `&lt;`) |
+| `{{{content}}}` | HTML을 그대로 출력 → 스크립트 실행 가능 |
+
+- 사용자 입력은 `{{ }}`로 출력
+
 ---
 
 ## 4. 검색 폼
@@ -131,6 +178,35 @@ public String mainSearch(@RequestParam("mainSearch") String keyword){
 - **현재 상태**: 검색 결과 뷰 없이 `""`를 반환하므로 화이트라벨 404 발생, 콘솔 출력만 확인
 - **한글 로그**: 콘솔 인코딩 미설정 시 깨질 수 있어 테스트는 `hello` 사용
 - **이후 계획**: 서버가 `LIKE` 쿼리로 검색 결과 페이지 생성
+
+### 쿼리 메서드
+
+- 메서드 이름 규칙으로 SQL을 자동 생성하는 Spring Data JPA 기능
+
+| 메서드 이름 | 만들어지는 조건 |
+|---|---|
+| `findByTitle(String title)` | `WHERE title = ?` |
+| `findByTitleContaining(String keyword)` | `WHERE title LIKE %keyword%` |
+| `findByTitleOrContent(String t, String c)` | `WHERE title = ? OR content = ?` |
+| `findAllByOrderByIdDesc()` | `ORDER BY id DESC` |
+
+- 이름 규칙으로 표현하기 어려운 조회: `@Query`로 JPQL 직접 작성
+
+### 페이징
+
+> **쉬운 정의:** 목록을 한 번에 다 가져오지 않고 한 페이지 분량씩 나눠 조회하는 방법
+
+```java
+// 0번 페이지(첫 페이지), 10개씩, id 내림차순
+Page<ArticleEntity> page = articleRepository.findAll(
+        PageRequest.of(0, 10, Sort.by("id").descending()));
+page.getContent();    // 현재 페이지 글 목록
+page.getTotalPages(); // 전체 페이지 수
+```
+
+- `findAll()`은 전체 행 조회 → 데이터가 많아지면 메모리 사용·응답 시간 증가
+- 페이징 메서드는 `JpaRepository`(또는 `PagingAndSortingRepository`) 상속 필요, 수업의 `CrudRepository`에는 없음
+- 컨트롤러에서 `Pageable`을 매개변수로 받으면 `?page=0&size=10`이 자동 바인딩
 
 ---
 
@@ -175,3 +251,28 @@ public String createArticle(ArticleDTO dto){
   - 예: `@GetMapping`인 `show`로는 forward 불가
   - 해결: `@PostMapping`을 붙인 복사본(`show1`)을 만들어 연결
 - **현재 구현이 동작하는 이유**: redirect는 항상 
+
+## 7. 수정·삭제와 변경 감지
+
+> **쉬운 정의:** 변경 감지는 트랜잭션 안에서 조회한 Entity의 값만 바꾸면 `save()` 없이도 UPDATE가 실행되는 JPA 기능
+
+- **변경 감지(Dirty Checking)**: 영속성 컨텍스트가 조회 시점과 커밋 시점의 상태를 비교해 바뀐 필드를 UPDATE (Week10)
+
+```java
+// 글 수정: 조회 → 값 변경 → 메서드가 끝날 때 UPDATE 자동 실행
+@Transactional
+public void update(Long id, String title, String content) {
+    ArticleEntity an = articleRepository.findById(id).orElseThrow();
+    an.update(title, content);
+}
+
+// 글 삭제
+@Transactional
+public void delete(Long id) {
+    articleRepository.deleteById(id);
+}
+```
+
+- `@Transactional`이 없으면 조회 직후 영속성 컨텍스트가 닫혀 변경 감지 미동작 → `save()`를 다시 호출해야 반영
+- 수정·삭제 전에 로그인 사용자가 작성자인지 확인 필요 (Week13 인증과 권한)
+- 수정·삭제 후에도 redirect로 화면 이동 (PRG 패턴)

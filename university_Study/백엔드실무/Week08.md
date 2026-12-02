@@ -183,6 +183,12 @@ Spring Boot는 위 설정을 사용해 DataSource를 구성할 수 있다.
 
 실제 운영 환경에서는 비밀번호를 Git에 올리지 않고 환경변수나 비밀 관리 시스템으로 관리한다.
 
+### HikariCP
+
+- Spring Boot가 기본으로 사용하는 커넥션 풀 구현체 (Week06 커넥션 풀)
+- `spring-boot-starter-jdbc`·`spring-boot-starter-data-jpa`를 추가하면 DataSource로 자동 설정
+- 주요 설정: `spring.datasource.hikari.maximum-pool-size` (기본값 10)
+
 # 5. Spring MVC와 REST API
 
 녹취 11:45\~19:20
@@ -438,6 +444,15 @@ void additionTest() {
 
 다만 다른 계층과의 실제 연동을 검증하는 테스트는 단위 테스트보다는 통합 테스트에 해당할 수 있다.
 
+### Spring Boot 테스트 종류
+
+| 종류 | 대상 | 특징 |
+|---|---|---|
+| 단위 테스트 | 클래스 하나 | Spring 없이 실행, 가장 빠름 |
+| `@WebMvcTest` | Controller | 웹 계층 Bean만 로드 |
+| `@DataJpaTest` | Repository | JPA 관련 Bean만 로드, 테스트 후 자동 롤백 |
+| `@SpringBootTest` | 애플리케이션 전체 | 모든 Bean 로드, 가장 느림 |
+
 ## 8-3. static과 templates
 
 static
@@ -524,6 +539,62 @@ spring:
 CORS를 설정한다고 클라이언트의 신원이 인증되거나 메시지의 무결성이 보장되는 것은 아니다.
 
 React와 Spring 사이의 통신을 안전하게 구현하려면 HTTPS, 인증·인가, CSRF 방어 등 필요한 보안 수단을 별도로 적용해야 한다.
+
+### CORS 허용 범위
+
+- 허용 출처는 프론트엔드 주소만 지정: `allowedOrigins("http://localhost:5173")`
+- `allowedOrigins("*")`: 모든 사이트의 요청 허용
+- 쿠키·인증 정보를 함께 보내는 요청(`allowCredentials(true)`)에는 `*` 사용 불가
+- 설정 코드: Week13 CORS
+
+## 프로필과 외부 설정
+
+> **쉬운 정의:** 개발용·운영용 설정을 파일로 나눠 두고, 실행할 때 어떤 설정을 쓸지 고르는 기능
+
+- **프로필(Profile)**: 실행 환경별 설정 묶음 (`dev`, `prod`)
+- 파일 규칙: `application-{프로필}.yml`
+- 비밀번호·API 키는 설정 파일에 직접 쓰지 않고 환경변수로 주입
+
+```yaml
+# application-prod.yml
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+```
+
+```bash
+# prod 프로필로 실행
+java -jar app.jar --spring.profiles.active=prod
+```
+
+## 로그와 로그 레벨
+
+> **쉬운 정의:** 로그 레벨은 기록의 중요도. 설정한 레벨 이상의 기록만 출력
+
+- Spring Boot 기본 로깅: SLF4J(인터페이스) + Logback(구현체)
+- 레벨: `TRACE` < `DEBUG` < `INFO` < `WARN` < `ERROR`
+- `System.out.println()`과 차이: 레벨 구분, 파일 저장, 시간·클래스 정보 자동 기록
+
+```java
+@Slf4j // Lombok: log 객체 자동 생성
+@Controller
+public class ArticleController {
+    // 글 저장 요청의 제목을 로그로 기록
+    @PostMapping("/article/new")
+    public String createArticle(ArticleDTO dto) {
+        log.info("글 저장 요청: title={}", dto.getTitle());
+        return "redirect:/";
+    }
+}
+```
+
+```properties
+logging.level.root=INFO
+# JPA가 실행하는 SQL 확인
+logging.level.org.hibernate.SQL=DEBUG
+```
 
 # 10. DispatcherServlet과 ViewResolver
 
@@ -799,6 +870,19 @@ Student student = new Student();
 - Spring Container: 직원 관리 시스템
 - 어노테이션: 직원의 담당 업무 표시
 
+### Bean 스코프
+
+- **스코프(Scope)**: Bean 객체가 만들어지고 유지되는 범위
+
+| 스코프 | 의미 |
+|---|---|
+| `singleton` (기본값) | 컨테이너에 객체 하나만 생성해 모든 요청이 공유 |
+| `prototype` | 요청할 때마다 새 객체 생성 |
+| `request` | HTTP 요청 하나마다 새 객체 |
+| `session` | HTTP 세션마다 새 객체 |
+
+- 기본값이 singleton → Controller·Service 필드에 요청별 값을 저장하면 사용자끼리 값이 섞임 (Week03 스레드)
+
 ## 14-2. 핵심 어노테이션 4개
 
 | 어노테이션         | 의미               | 계층           |
@@ -839,6 +923,12 @@ public class UserRepository {
 `@Repository`는 단순한 역할 표시 외에도 특정 데이터 접근 예외를 Spring 예외 체계로 변환하는 데 관여할 수 있다.
 
 Spring Data JPA의 Repository 인터페이스는 일반적으로 `@Repository`를 직접 붙이지 않아도 자동으로 구현체가 등록될 수 있다.
+
+### 컴포넌트 스캔 범위
+
+- `@SpringBootApplication`이 붙은 메인 클래스의 패키지와 그 하위 패키지만 스캔
+- 예: 메인 클래스가 `com.example.article`이면 `com.example.article.controller`는 스캔, `com.example.other`는 제외
+- 스캔 범위 밖의 클래스: `@Controller`를 붙여도 Bean으로 등록되지 않음 → 404 또는 주입 실패
 
 ## 14-3. @Controller와 @RestController
 

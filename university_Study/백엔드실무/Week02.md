@@ -246,6 +246,21 @@ flowchart LR
 HTML의 `<form>`은 기본적으로 `GET`과 `POST`를 사용한다.  
 `PUT`, `PATCH`, `DELETE`는 JavaScript의 `fetch()` 또는 Framework 기능을 사용해서 전송한다.
 
+### 멱등성
+
+> **쉬운 정의:** 같은 요청을 여러 번 보내도 결과가 한 번 보낸 것과 같은 성질
+
+- **멱등성(idempotency)**: 동일한 요청을 반복해도 서버 상태가 처음 한 번 요청한 결과와 같게 유지되는 성질
+
+| 메서드 | 멱등 | 이유 |
+|---|---|---|
+| GET | O | 조회만 하고 데이터를 바꾸지 않음 |
+| PUT | O | 같은 값으로 여러 번 덮어써도 결과 동일 |
+| DELETE | O | 이미 삭제된 뒤 다시 삭제해도 상태 동일 |
+| POST | X | 보낼 때마다 새 데이터 생성 |
+
+- 네트워크 오류로 응답을 받지 못했을 때: 멱등 요청은 다시 보내도 안전, POST는 중복 등록 위험
+
 ---
 
 ## 5. Servlet Controller와 Package
@@ -386,6 +401,16 @@ flowchart TD
 
 진행한 변경 내용을 취소하고 이전 상태로 복구
 
+### ACID
+
+> **쉬운 정의:** 트랜잭션이 믿을 수 있게 동작하려면 지켜야 하는 네 가지 성질
+
+- **원자성(Atomicity)**: 전부 성공하거나 전부 취소. 송금에서 출금만 되고 입금이 안 되는 상황 방지
+- **일관성(Consistency)**: 트랜잭션 전후로 데이터 규칙 유지 (잔액은 음수 불가 등)
+- **격리성(Isolation)**: 동시에 실행되는 트랜잭션끼리 서로의 중간 결과를 보지 않음
+- **지속성(Durability)**: COMMIT된 결과는 서버가 꺼져도 유지
+- Spring에서는 `@Transactional`로 적용 (Week13)
+
 ---
 
 ## 7. Java 클래스와 객체
@@ -461,6 +486,33 @@ flowchart LR
 ```
 
 `p1`과 `p2`는 서로 다른 객체를 참조한다.
+
+### 컬렉션과 제네릭
+
+> **쉬운 정의:** 컬렉션은 여러 객체를 담는 상자, 제네릭은 그 상자에 담을 타입을 `<>`로 정해 두는 문법
+
+- **컬렉션(Collection)**: 여러 객체를 저장·조회하는 Java 표준 자료구조 모음
+- **제네릭(Generic)**: 클래스나 메서드가 다룰 타입을 사용하는 시점에 지정하는 문법. 잘못된 타입을 컴파일 단계에서 차단
+
+| 종류 | 특징 | 대표 구현체 | 예 |
+|---|---|---|---|
+| `List` | 순서 있음, 중복 허용 | `ArrayList` | 게시글 목록 |
+| `Set` | 순서 없음, 중복 불가 | `HashSet` | 태그 목록 |
+| `Map` | 키-값 쌍, 키 중복 불가 | `HashMap` | 아이디 → 회원 정보 |
+
+**아주 간단한 핵심 예시**
+
+```java
+List<String> names = new ArrayList<>();
+names.add("kim");
+names.add(1);                  // 컴파일 오류: String만 저장 가능
+
+Map<String, Integer> scores = new HashMap<>();
+scores.put("kim", 90);
+int score = scores.get("kim"); // 형 변환 없이 바로 사용
+```
+
+- Week06의 `ArrayList<UsersDTO>`, Week10의 `CrudRepository<ArticleEntity, Long>`도 같은 제네릭 문법
 
 ---
 
@@ -1021,6 +1073,22 @@ Student : eat(int)
 ```
 
 매개변수가 다르기 때문에 오버라이딩이 아니라 상속 관계에서 새로운 오버로드 메서드를 추가한 것이다.
+
+### `equals()`와 `hashCode()` 오버라이딩
+
+> **쉬운 정의:** 두 객체의 내용이 같은지 판단하는 기준을 직접 정하는 메서드
+
+- **`==`**: 두 참조 변수가 같은 객체를 가리키는지 비교 (주소 비교)
+- **`equals()`**: 객체의 내용이 같은지 비교. `Object`의 기본 구현은 `==`와 동일 → 필요하면 오버라이딩
+- **`hashCode()`**: `HashMap`·`HashSet`이 객체를 빠르게 찾을 때 쓰는 정수값
+- 규칙: `equals()`로 같다고 판단한 두 객체는 `hashCode()`도 같아야 함 → 두 메서드를 함께 오버라이딩
+
+```java
+String a = new String("hi");
+String b = new String("hi");
+System.out.println(a == b);      // false: 서로 다른 객체
+System.out.println(a.equals(b)); // true: 내용이 같음
+```
 
 ---
 

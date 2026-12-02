@@ -110,6 +110,13 @@ flowchart TB
 4. Service Layer가 로그인 성공 여부 판단
 5. Presentation Layer가 성공 화면 또는 실패 결과 응답
 
+### 계층 간 의존 방향
+
+- 호출 방향: Controller → Service → Repository(DAO) → DB, 한 방향만 허용
+- 아래 계층은 위 계층을 모름: Repository가 Service를, Service가 Controller를 호출하지 않음
+- Controller가 Repository를 직접 호출하면 비즈니스 규칙이 여러 Controller에 흩어짐
+- 효과: DB 기술을 바꾸면 Repository만, 화면을 JSON API로 바꾸면 Controller만 수정
+
 ---
 
 ## 3. Presentation Layer
@@ -281,6 +288,13 @@ Controller → Service → Repository
 ### 시험 기준
 
 > DTO 또는 VO는 이동해야 할 데이터를 담아 계층 사이에 전달하는 객체이다.
+
+### Entity를 응답에 그대로 쓰지 않는 이유
+
+- **내부 필드 노출**: 비밀번호·내부 상태 컬럼까지 JSON으로 전송
+- **순환 참조**: 서로를 참조하는 Entity를 JSON으로 바꾸면 무한 반복
+- **강한 결합**: DB 컬럼을 바꾸면 API 응답 형식도 함께 바뀜
+- 해결: 응답 전용 DTO로 변환해서 반환
 
 ---
 
@@ -600,6 +614,16 @@ Maven 기본 저장소: ~/.m2/repository
 ```
 
 Gradle이 항상 `.m2` 폴더에 라이브러리를 저장하는 것은 아님
+
+### 의존성 범위
+
+| 키워드 | 사용 시점 | 예 |
+|---|---|---|
+| `implementation` | 컴파일 + 실행 | `spring-boot-starter-web` |
+| `runtimeOnly` | 실행할 때만 | DB 드라이버 `mysql-connector-j` |
+| `compileOnly` | 컴파일할 때만 | Lombok |
+| `annotationProcessor` | 컴파일 중 코드 생성 | Lombok |
+| `testImplementation` | 테스트 코드에서만 | `spring-boot-starter-test` |
 
 ---
 

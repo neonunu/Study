@@ -792,6 +792,42 @@ try {
 }
 ```
 
+### checked 예외와 unchecked 예외
+
+> **쉬운 정의:** 컴파일러가 처리를 강제하는 예외(checked)와 강제하지 않는 예외(unchecked)
+
+```mermaid
+flowchart TD
+    T["Throwable"] --> E["Error<br/>복구 불가 오류"]
+    T --> EX["Exception"]
+    EX --> C["SQLException, IOException<br/>checked"]
+    EX --> R["RuntimeException"]
+    R --> U["NullPointerException,<br/>IllegalArgumentException<br/>unchecked"]
+```
+
+| 구분 | checked | unchecked |
+|---|---|---|
+| 기준 | `Exception` 상속 (`RuntimeException` 제외) | `RuntimeException` 상속 |
+| 처리 강제 | `try-catch` 또는 `throws` 필수 | 강제 없음 |
+| 예 | `SQLException`, `IOException` | `NullPointerException`, `IllegalArgumentException` |
+
+- JDBC의 `SQLException`이 checked라서 DAO 메서드마다 `try-catch`·`throws` 필요
+- Spring은 DB 예외를 unchecked 예외(`DataAccessException`)로 바꿔 던짐 → 코드가 간결
+- `@Transactional`은 기본적으로 unchecked 예외에서만 롤백 (Week13)
+
+### 예외를 처리하지 않고 넘기는 코드의 문제
+
+```java
+try {
+    dao.register(dto);
+} catch (SQLException e) {
+    // 비어 있음: 실패했는데 다음 코드가 성공처럼 진행
+}
+```
+
+- 실패 원인 기록이 남지 않음, 사용자에게는 성공 화면 표시
+- 최소 처리: 로그 기록 + 실패 응답 또는 예외 다시 던지기
+
 ---
 
 ## 10. JDBC 4단계
@@ -995,6 +1031,15 @@ try (
 - 중첩된 `try-finally` 감소
 - 수업의 `finally + close()` 구조를 이해한 뒤 적용할 개선 방식
 
+### 커넥션 풀
+
+> **쉬운 정의:** DB 연결을 미리 여러 개 만들어 두고, 요청이 올 때 빌려 썼다가 돌려받는 방식
+
+- **커넥션 풀(Connection Pool)**: 생성해 둔 DB 연결을 재사용하는 저장소
+- `DriverManager.getConnection()`으로 매번 연결 → 연결 생성 비용이 커서 요청이 많으면 느려짐
+- 풀을 쓰면 `close()`가 연결을 끊지 않고 풀에 반납
+- Spring Boot 기본 커넥션 풀: HikariCP (Week08 DataSource)
+
 ---
 
 ## 11. PreparedStatement
@@ -1059,6 +1104,27 @@ pstmt.setString(2, dto.getPassword());
 - 필드 자료형과 setter 메서드의 일치 필요
 - SQL 문자열에 사용자 입력값을 직접 이어 붙이는 방식 지양
 
+### SQL 인젝션
+
+> **쉬운 정의:** 입력칸에 SQL 조각을 넣어 개발자가 의도하지 않은 쿼리를 실행시키는 공격
+
+- **SQL 인젝션(SQL Injection)**: 사용자 입력이 SQL 문법의 일부로 해석되어 쿼리 구조가 바뀌는 취약점
+
+```java
+// 문자열 이어 붙이기: 입력값이 SQL 문법이 됨
+String sql = "SELECT * FROM users WHERE id='" + id + "' AND pw='" + pw + "'";
+```
+
+```text
+아이디 입력:   admin
+비밀번호 입력: ' OR '1'='1
+완성된 SQL:   SELECT * FROM users WHERE id='admin' AND pw='' OR '1'='1'
+결과:         '1'='1'이 항상 참 → 비밀번호 없이 조회 성공
+```
+
+- `PreparedStatement`: SQL 구조를 먼저 확정하고 `?`에 값만 넣음 → 입력값이 문법으로 해석되지 않음
+- JPA `@Query`에서도 문자열을 이어 붙이면 같은 문제 → 파라미터 바인딩(`:title`) 사용
+
 ---
 
 ## 12. SQL 실행 메서드
@@ -1098,6 +1164,45 @@ ResultSet rs = pstmt.executeQuery();
 | `INSERT` | `executeUpdate()` | 추가된 행 수 |
 | `UPDATE` | `executeUpdate()` | 변경된 행 수 |
 | `DELETE` | `executeUpdate()` | 삭제된 행 수 |
+
+### SQL 기본 문법 보강
+
+- **JOIN**: 여러 테이블을 공통 컬럼으로 연결해 조회
+
+```sql
+-- 게시글 제목과 작성자 이름을 함께 조회
+SELECT a.title, u.name
+FROM article a
+JOIN users u ON a.user_id = u.id;
+```
+
+- **GROUP BY**: 같은 값끼리 묶어 집계 (`COUNT`, `SUM`, `AVG`)
+
+```sql
+-- 작성자별 게시글 수
+SELECT user_id, COUNT(*) FROM article GROUP BY user_id;
+```
+
+### 인덱스
+
+> **쉬운 정의:** 책 뒤의 색인처럼, 원하는 행을 처음부터 끝까지 훑지 않고 바로 찾게 해 주는 자료구조
+
+- `WHERE`·`JOIN`·`ORDER BY`에 자주 쓰는 컬럼에 생성
+- 기본키(PK)와 `UNIQUE` 컬럼에는 자동 생성
+- 단점: 저장 공간 사용, INSERT·UPDATE 때 인덱스도 함께 갱신 → 모든 컬럼에 만들지 않음
+
+```sql
+CREATE INDEX idx_article_title ON article(title);
+```
+
+- `LIKE '%검색어%'`처럼 앞에 `%`가 붙으면 인덱스 사용 불가 (Week12 검색)
+
+### 정규화
+
+> **쉬운 정의:** 같은 데이터가 여러 곳에 중복 저장되지 않도록 테이블을 나누는 설계 방법
+
+- 게시글마다 작성자 이름·이메일을 저장 → 이메일이 바뀌면 그 사람의 모든 게시글 수정 필요
+- 작성자 정보는 `users` 테이블에 한 번만 저장, 게시글에는 `user_id`만 저장 → JOIN으로 함께 조회
 
 ---
 
@@ -1429,6 +1534,28 @@ if (result != null) {
 - 오류 메시지를 request 영역에 저장
 - 로그인 화면으로 forward
 
+### 비밀번호 해시 저장
+
+> **쉬운 정의:** 비밀번호를 원래대로 되돌릴 수 없는 값으로 바꿔 저장하는 방식
+
+- **해시(Hash)**: 입력을 고정 길이 값으로 바꾸는 단방향 변환. 결과값으로 원래 입력 복원 불가
+- **BCrypt**: 비밀번호 저장용 해시 알고리즘. 같은 비밀번호도 매번 다른 결과(솔트 포함), 계산을 일부러 느리게 해서 무작위 대입 공격 방어
+- 평문 저장의 문제: DB가 유출되면 모든 비밀번호 노출, 같은 비밀번호를 쓰는 다른 사이트까지 위험
+
+```java
+BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+String hash = encoder.encode("1234");      // 회원가입: 해시값을 DB에 저장
+boolean ok = encoder.matches("1234", hash); // 로그인: 입력값과 저장된 해시 비교
+```
+
+- 로그인 흐름 변화: `WHERE id=? AND pw=?` → `WHERE id=?`로 조회 후 `matches()`로 비교
+- `BCryptPasswordEncoder`: Spring Security 라이브러리의 클래스
+
+### 로그인 실패 메시지
+
+- "아이디 없음"과 "비밀번호 틀림"을 구분해 알려 주면 가입된 아이디를 알아내는 데 악용
+- 실무: "아이디 또는 비밀번호가 올바르지 않습니다."처럼 하나로 통일
+
 ---
 
 ## 16. 세션과 메뉴 처리
@@ -1727,6 +1854,19 @@ public class UsersDAO {
 - 전체 회원 SELECT
 - `List<UsersDTO>`와 `while (rs.next())`
 - 관리자 권한 기반 회원 목록 메뉴
+
+### 마이페이지·탈퇴의 사용자 기준
+
+- 수정·탈퇴 대상: 요청 파라미터가 아니라 세션의 로그인 사용자에서 가져옴
+- 파라미터로 받으면 `id` 값만 바꿔 다른 사람 계정을 수정·삭제 가능
+
+```java
+// 세션에 저장된 로그인 사용자 기준으로 탈퇴 처리
+UsersDTO loginUser = (UsersDTO) request.getSession().getAttribute("loginUser");
+dao.delete(loginUser.getId());
+```
+
+- **IDOR(Insecure Direct Object Reference)**: 요청 값만 바꿔 다른 사용자의 데이터에 접근할 수 있는 취약점 (Week13 인증과 권한)
 
 ---
 

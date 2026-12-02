@@ -610,6 +610,20 @@ Bootstrap `Forms` → `Form controls`의 첫 번째 예제(Email address + Examp
 - 이유: HTTP 메서드가 다르면 서로 다른 핸들러로 매핑
 - Servlet의 같은 클래스 안 `doGet()`·`doPost()` 구분과 같은 원리
 
+### CSRF 토큰
+
+> **쉬운 정의:** 폼이 우리 사이트에서 만들어진 것인지 확인하려고 폼 안에 넣어 두는 비밀값
+
+- **CSRF(Cross-Site Request Forgery)**: 로그인한 사용자의 브라우저가 다른 사이트에서 몰래 만든 요청을 보내게 하는 공격
+- Spring Security를 추가하면 CSRF 토큰이 없는 POST 요청 거부(`403`)
+
+```html
+<input type="hidden" name="_csrf" value="{{_csrf.token}}">
+```
+
+- Mustache에서 `_csrf`를 쓰려면 `spring.mustache.servlet.expose-request-attributes=true` 설정 필요
+- 세션 쿠키 대신 JWT로 인증하는 REST API는 보통 CSRF 보호를 끔
+
 ---
 
 ## 9. 파라미터의 두 종류
@@ -772,6 +786,66 @@ sequenceDiagram
     U->>DS: GET /
 ```
 
+### `@ModelAttribute`와 `@RequestBody`
+
+> **쉬운 정의:** 폼으로 온 데이터는 `@ModelAttribute`, JSON으로 온 데이터는 `@RequestBody`로 받음
+
+| 구분 | `@ModelAttribute` | `@RequestBody` |
+|---|---|---|
+| 요청 형식 | `application/x-www-form-urlencoded` (폼) | `application/json` |
+| 바인딩 방식 | 파라미터 이름 → setter·생성자 | Jackson이 JSON → 객체 변환 |
+| 어노테이션 생략 | DTO 매개변수에서 생략 가능 | 생략 불가 |
+| 주 사용처 | Mustache·JSP 폼 | React·앱의 REST API |
+
+```java
+// React에서 JSON으로 보낸 글 저장 요청 (@RestController 안의 메서드)
+@PostMapping("/api/article")
+public ArticleDTO createArticle(@RequestBody ArticleDTO dto) {
+    return dto;
+}
+```
+
+- **Jackson**: Spring Boot에 포함된 JSON ↔ Java 객체 변환 라이브러리. `@RestController`가 반환한 객체를 JSON으로 바꾸는 것도 Jackson
+
+### 입력값 검증 (Bean Validation)
+
+> **쉬운 정의:** DTO 필드에 규칙을 적어 두면 Spring이 요청을 받을 때 자동으로 검사하는 기능
+
+- 의존성: `spring-boot-starter-validation`
+
+| 어노테이션 | 검사 내용 |
+|---|---|
+| `@NotNull` | null 불가 |
+| `@NotBlank` | null·빈 문자열·공백만 있는 문자열 불가 |
+| `@Size(min, max)` | 문자열 길이 범위 |
+| `@Email` | 이메일 형식 |
+| `@Min`, `@Max` | 숫자 범위 |
+
+```java
+public class ArticleDTO {
+    @NotBlank
+    private String title;
+
+    @Size(max = 1000)
+    private String content;
+}
+```
+
+```java
+// @Valid가 있어야 검사 실행, 검사 결과는 BindingResult에 저장
+@PostMapping("/article/new")
+public String createArticle(@Valid ArticleDTO dto, BindingResult result) {
+    // 검사에 실패하면 글쓰기 화면으로 복귀
+    if (result.hasErrors()) {
+        return "articles/new";
+    }
+    return "redirect:/";
+}
+```
+
+- `@Valid`가 없으면 필드에 어노테이션이 있어도 검사하지 않음
+- 입력칸의 `required` 속성은 브라우저 검사일 뿐 우회 가능 → 서버 검증 필요
+
 ---
 
 ## 11. DTO와 getter·setter·Lombok
@@ -863,6 +937,19 @@ public class ArticleDTO {
 - 지금은 원리 이해를 위해 IntelliJ 기능으로 직접 생성
 - 이후 실습에서 Lombok으로 대체 예정
 - IntelliJ에서 Lombok 플러그인과 Annotation Processing 활성화 필요할 수 있음
+
+### record로 만드는 DTO
+
+- **record**: 값을 담는 용도의 불변 클래스를 짧게 선언하는 문법 (Java 16 이상)
+
+```java
+public record ArticleDTO(String title, String content) {}
+// 생성자, title()·content(), equals(), hashCode(), toString() 자동 생성
+```
+
+- setter 없음 → 생성 후 값 변경 불가
+- 값을 꺼내는 메서드 이름이 `getTitle()`이 아니라 `title()`
+- 폼 바인딩·JSON 변환 모두 record 지원 (Spring Boot 3)
 
 ---
 
@@ -1135,6 +1222,36 @@ CREATE TABLE article_entity (
 
 - 테이블 이름: Entity 클래스 이름 기반 (`ArticleEntity` → `article_entity`)
 - 다른 이름 사용: `@Table(name = "board")` 같은 어노테이션 추가 (다음 주 예정)
+
+### Entity 작성 규칙
+
+- **기본 생성자**: JPA가 조회 결과로 객체를 만들 때 필요 → `protected`로 두어 외부의 무분별한 생성 방지
+- **setter 최소화**: 값 변경은 의미 있는 메서드로 표현 → 어디서 왜 바뀌는지 추적 가능
+- **`@Data` 지양**: 모든 필드에 setter 생성, 연관관계가 있으면 `toString()`·`equals()`가 서로를 계속 호출
+
+```java
+@Entity
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+public class ArticleEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String title;
+    private String content;
+
+    public ArticleEntity(String title, String content) {
+        this.title = title;
+        this.content = content;
+    }
+
+    // 제목·내용 수정: setter 대신 의미 있는 메서드
+    public void update(String title, String content) {
+        this.title = title;
+        this.content = content;
+    }
+}
+```
 
 ---
 

@@ -64,6 +64,40 @@ public class WebConfig implements WebMvcConfigurer {
 - **예상 결과 (실행 전)**: 5173에서 보낸 `/api` 요청이 차단 없이 통과
 - **주의**: 스프링 시큐리티 사용 시 시큐리티 설정에도 CORS 허용 필요
 
+### 2-3. 인터셉터로 로그인 확인
+
+> **쉬운 정의:** 컨트롤러가 실행되기 직전에 로그인 여부를 확인하고, 로그인하지 않았으면 요청을 멈추는 장치
+
+```java
+public class LoginInterceptor implements HandlerInterceptor {
+    // 컨트롤러 실행 전에 세션의 로그인 사용자 확인
+    @Override
+    public boolean preHandle(HttpServletRequest req, HttpServletResponse res, Object handler)
+            throws IOException {
+        // 로그인 사용자가 없으면 로그인 화면으로 보내고 요청 중단
+        if (req.getSession().getAttribute("loginUser") == null) {
+            res.sendRedirect("/login");
+            return false;
+        }
+        return true;
+    }
+}
+```
+
+```java
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
+    // /article/ 아래 경로에 로그인 확인 적용
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        registry.addInterceptor(new LoginInterceptor())
+                .addPathPatterns("/article/**");
+    }
+}
+```
+
+- `preHandle()`이 `false`를 반환하면 컨트롤러가 실행되지 않음
+
 ---
 
 ## 3. AOP
@@ -149,6 +183,55 @@ public class BankAspect {
 
 - **보충**: 읽기 전용 메서드는 `@Transactional(readOnly = true)` 사용 가능
 
+### 3-3. 프록시와 `@Transactional` 동작 원리
+
+> **쉬운 정의:** Spring이 서비스 객체를 감싼 대리 객체(프록시)를 만들어, 메서드 앞뒤에 트랜잭션 시작·커밋 코드를 끼워 넣는 방식
+
+- **프록시(Proxy)**: 실제 객체 대신 호출을 받아 부가 기능을 실행한 뒤 실제 객체에 전달하는 객체
+- 컨트롤러가 주입받는 서비스 객체는 실제 서비스가 아니라 프록시
+
+```mermaid
+sequenceDiagram
+    participant C as 컨트롤러
+    participant P as 서비스 프록시
+    participant S as 실제 서비스
+    C->>P: save() 호출
+    P->>P: 트랜잭션 시작
+    P->>S: save() 실행
+    S-->>P: 결과 또는 예외
+    P->>P: 성공이면 커밋, 예외면 롤백
+    P-->>C: 결과 반환
+```
+
+### 3-4. `@Transactional`이 적용되지 않는 경우
+
+- **같은 클래스 안에서 호출**: `this.메서드()`는 프록시를 거치지 않아 트랜잭션 미적용
+
+```java
+@Service
+public class ArticleService {
+    public void outer() {
+        inner(); // this.inner(): 프록시를 거치지 않음 → 트랜잭션 없음
+    }
+
+    @Transactional
+    public void inner() { ... }
+}
+```
+
+- **private 메서드**: 프록시가 가로챌 수 없음
+- **checked 예외**: 기본 설정은 `RuntimeException`·`Error`에서만 롤백 → checked 예외도 롤백하려면 `@Transactional(rollbackFor = Exception.class)`
+- **예외를 `catch`로 잡고 끝낸 경우**: 프록시가 예외를 보지 못해 커밋
+
+### 3-5. 전파와 격리
+
+- **전파(Propagation)**: 트랜잭션 메서드가 다른 트랜잭션 메서드를 호출할 때의 규칙
+  - `REQUIRED`(기본값): 진행 중인 트랜잭션이 있으면 합류, 없으면 새로 시작
+  - `REQUIRES_NEW`: 항상 새 트랜잭션 시작 (예: 실패해도 남겨야 하는 로그 저장)
+- **격리 수준(Isolation)**: 동시에 실행되는 트랜잭션끼리 서로의 변경을 얼마나 볼 수 있는지의 단계
+  - 낮을수록 빠르지만 커밋되지 않은 데이터 읽기 같은 문제 발생 가능
+  - 기본값: DB 설정을 따름 (MySQL InnoDB는 `REPEATABLE READ`)
+
 ---
 
 ## 4. 서비스 레이어
@@ -227,6 +310,30 @@ public ResponseEntity<Article> show(@PathVariable Long id) {
 
 - **예상 결과 (실행 전)**: 상태 코드 200, 바디에 글 데이터(JSON)
 
+### REST URI 설계 규칙
+
+- URI는 자원(명사), 행위는 HTTP 메서드로 표현
+- 자원 이름은 복수형 사용이 일반적
+
+| 동작 | 메서드 + URI | 성공 응답 |
+|---|---|---|
+| 목록 조회 | `GET /api/articles` | `200` |
+| 단건 조회 | `GET /api/articles/1` | `200` (없으면 `404`) |
+| 생성 | `POST /api/articles` | `201` |
+| 수정 | `PATCH /api/articles/1` | `200` |
+| 삭제 | `DELETE /api/articles/1` | `204` |
+
+- 피해야 할 형태: `/api/deleteArticle?id=1`처럼 동사가 들어간 URI
+
+```java
+// 생성 성공: 201과 생성된 글 반환
+@PostMapping("/api/articles")
+public ResponseEntity<Article> create(@RequestBody ArticleDTO dto) {
+    Article created = articleService.create(dto);
+    return ResponseEntity.status(HttpStatus.CREATED).body(created);
+}
+```
+
 ---
 
 ## 6. 인증과 권한 (다음 주 주제)
@@ -236,3 +343,28 @@ public ResponseEntity<Article> show(@PathVariable Long id) {
 - **인증**: 허가된 사용자인지 확인
 - **권한**: 허가된 사용자 중 역할(관리자, 일반 회원)에 따라 가능한 행동 구분
 - 인증 통과 후 권한 판단 순서
+
+### 세션 방식과 JWT 방식
+
+> **쉬운 정의:** 세션은 서버가 출입 명부를 들고 있는 방식, JWT는 사용자가 위조할 수 없는 출입증을 들고 다니는 방식
+
+- **JWT(JSON Web Token)**: 사용자 정보와 서명을 담은 토큰. 서버는 서명만 검증하고 상태를 저장하지 않음
+
+| 구분 | 세션 방식 | JWT 방식 |
+|---|---|---|
+| 로그인 정보 저장 | 서버 메모리·저장소 | 토큰 안 (클라이언트 보관) |
+| 요청 시 전송 | `Cookie: JSESSIONID=...` | `Authorization: Bearer 토큰` |
+| 서버 여러 대 | 세션 공유 필요 | 서명 키만 공유하면 됨 |
+| 강제 로그아웃 | 세션 삭제로 즉시 가능 | 토큰 만료 전까지 어려움 |
+| 주 사용처 | Mustache·JSP 서버 렌더링 | React·앱 + REST API |
+
+### 인증·권한 실패 응답
+
+- 인증 실패(로그인 안 함·토큰 없음): `401 Unauthorized`
+- 권한 부족(일반 회원이 관리자 기능 요청): `403 Forbidden`
+
+### 본인 데이터 확인
+
+- 로그인 여부만 확인하고 "본인 소유인지"를 확인하지 않으면 다른 사람의 글·계정 수정 가능
+- **IDOR(Insecure Direct Object Reference)**: 요청의 id 값만 바꿔 다른 사용자의 데이터에 접근하는 취약점
+- 수정·삭제 전: 로그인 사용자 id와 글 작성자 id 비교

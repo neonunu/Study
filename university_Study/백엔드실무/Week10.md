@@ -226,6 +226,37 @@ private ArticleRepository articleRepository;
 
 - `articleRepository.` 입력 시 쿼리 메서드가 자동완성되면 주입 정상
 
+### 생성자 주입
+
+> **쉬운 정의:** 필요한 객체를 생성자의 매개변수로 받아 `final` 필드에 넣는 의존성 주입 방식
+
+| 방식 | 형태 | 특징 |
+|---|---|---|
+| 필드 주입 | 필드에 `@Autowired` | 코드는 짧지만 `final` 불가, 테스트에서 가짜 객체 주입 어려움 |
+| setter 주입 | setter에 `@Autowired` | 실행 중 다른 객체로 바뀔 수 있음 |
+| 생성자 주입 | 생성자 매개변수로 받음 | `final` 가능, 주입 대상이 없으면 애플리케이션 시작 시점에 바로 오류, 권장 방식 |
+
+```java
+@Controller
+public class ArticleController {
+    private final ArticleRepository articleRepository;
+
+    // 생성자가 하나면 @Autowired 생략 가능
+    public ArticleController(ArticleRepository articleRepository) {
+        this.articleRepository = articleRepository;
+    }
+}
+```
+
+```java
+// Lombok: final 필드를 받는 생성자 자동 생성
+@Controller
+@RequiredArgsConstructor
+public class ArticleController {
+    private final ArticleRepository articleRepository;
+}
+```
+
 ## 7. JPA 핵심 객체
 
 > **쉬운 정의:** SQL을 직접 쓰지 않고 자바 객체와 메서드로 DB를 다루게 해주는 도구
@@ -389,6 +420,27 @@ articleRepository.findByTitle("Hello");
 - **DBMS 독립성**: MySQL, Oracle 등 연결된 DB에 맞는 쿼리로 JPA가 재정의하므로 개발자는 DBMS별 문법을 신경 쓰지 않아도 됨
 - **구현 클래스 불필요**: 위 핵심 예시에서 설명한 대로 구현 객체는 스프링이 생성
 
+### 영속성 컨텍스트
+
+> **쉬운 정의:** JPA가 트랜잭션 동안 Entity를 보관하며 변경 사항을 지켜보는 임시 저장소
+
+- **영속성 컨텍스트(Persistence Context)**: Entity를 식별자(id) 기준으로 저장·관리하는 공간. `EntityManager`가 관리
+- **1차 캐시**: 같은 트랜잭션 안에서 같은 id를 다시 조회하면 DB에 가지 않고 보관된 객체 반환
+- **쓰기 지연**: INSERT·UPDATE SQL을 모아 두었다가 트랜잭션 커밋 시점에 DB로 전송
+  - 예외: `GenerationType.IDENTITY`는 DB가 id를 만들어야 하므로 `save()` 시점에 바로 INSERT
+- **변경 감지**: 보관 중인 Entity의 값이 바뀌면 커밋할 때 UPDATE 자동 실행 (Week12)
+
+### Entity 생명주기
+
+| 상태 | 의미 | 예 |
+|---|---|---|
+| 비영속(new) | JPA와 무관한 일반 객체 | `new ArticleEntity(...)` 직후 |
+| 영속(managed) | 영속성 컨텍스트가 관리 중 | `save()` 이후, `findById()`로 조회한 객체 |
+| 준영속(detached) | 관리가 끝난 객체 | 트랜잭션 종료 후 |
+| 삭제(removed) | 삭제 예정 | `delete()` 호출 후 |
+
+- 준영속 객체는 값을 바꿔도 UPDATE가 실행되지 않음
+
 ## 8. 컨트롤러 구현 (DTO → Entity → save)
 
 > **쉬운 정의:** 폼으로 받은 데이터를 DB 저장용 객체로 바꿔서 Repository에 맡기는 처리
@@ -472,6 +524,25 @@ spring.h2.console.enabled=true
 - **운영 시 변경**: 현재 H2는 테스트용, 프로젝트에서는 로컬 DB·클라우드 DB 의존성 추가 필요
   - 데이터 소스(아이디·패스워드 등)는 `application.properties`에 설정
 
+### `ddl-auto` 옵션
+
+> **쉬운 정의:** 애플리케이션을 실행할 때 Entity를 보고 테이블을 어떻게 만들지 정하는 설정
+
+| 값 | 동작 | 사용 환경 |
+|---|---|---|
+| `create` | 실행할 때 기존 테이블 삭제 후 새로 생성 | 학습·테스트 |
+| `create-drop` | `create` + 종료할 때 테이블 삭제 | 테스트 (내장 DB 기본값) |
+| `update` | Entity 변경분만 테이블에 반영 | 개발 |
+| `validate` | Entity와 테이블이 일치하는지 확인만 | 운영 |
+| `none` | 아무것도 하지 않음 | 운영 |
+
+- H2 메모리 DB는 기본값이 `create-drop` → 서버를 재시작하면 데이터가 사라지는 이유
+- 운영 DB에 `create`를 쓰면 실행할 때마다 기존 데이터 삭제
+
+```properties
+spring.jpa.hibernate.ddl-auto=update
+```
+
 ## 10. 파라미터 전달 방식
 
 > **쉬운 정의:** 클라이언트가 요청하면서 서버에 같이 보내는 데이터를 담는 두 가지 방법
@@ -536,6 +607,44 @@ Iterable<ArticleEntity> list = new ArrayList<>();   // 업캐스팅
 **주의점**
 
 - 인터페이스로 객체를 직접 만들 수 없으므로 실제로는 구현한 클래스의 객체가 전달됨
+
+### 함수형 인터페이스와 람다
+
+> **쉬운 정의:** 메서드가 하나뿐인 인터페이스의 구현을 클래스 없이 `(매개변수) -> 실행문` 형태로 짧게 쓰는 문법
+
+- **함수형 인터페이스**: 추상 메서드가 하나뿐인 인터페이스 (`Comparator`, `Runnable`)
+- **람다식**: 함수형 인터페이스의 구현 객체를 식 하나로 만드는 문법
+
+```java
+// 익명 클래스 방식
+Comparator<String> c1 = new Comparator<>() {
+    public int compare(String a, String b) { return a.length() - b.length(); }
+};
+
+// 람다 방식: 같은 동작
+Comparator<String> c2 = (a, b) -> a.length() - b.length();
+```
+
+### 스트림
+
+> **쉬운 정의:** 컬렉션의 데이터를 반복문 없이 "걸러서 → 바꿔서 → 모으는" 흐름으로 처리하는 방법
+
+```java
+// 제목에 "spring"이 들어간 글의 제목만 모으기
+List<String> titles = articles.stream()
+        .filter(a -> a.getTitle().contains("spring"))
+        .map(ArticleEntity::getTitle)
+        .toList();
+```
+
+| 메서드 | 역할 |
+|---|---|
+| `filter()` | 조건에 맞는 요소만 남김 |
+| `map()` | 각 요소를 다른 값으로 변환 (Entity → DTO 등) |
+| `toList()` | 결과를 List로 수집 (Java 16 이상) |
+
+- `ArticleEntity::getTitle`: 메서드 참조, `a -> a.getTitle()`과 같은 의미
+- Entity 목록을 DTO 목록으로 바꿀 때 자주 사용
 
 ## 12. 시험 대비 체크리스트
 

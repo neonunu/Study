@@ -140,6 +140,17 @@ Content-Type: text/html; charset=UTF-8
 - 정적 HTML 요청 → 파일 내용 그대로 응답 바디에 저장
 - JSP 요청 → 서버 실행 결과를 응답 바디에 저장
 
+### 바디 형식별 서버 수신 방법
+
+| Content-Type | 주로 보내는 곳 | Servlet | Spring |
+|---|---|---|---|
+| `application/x-www-form-urlencoded` | HTML 폼 | `request.getParameter()` | `@RequestParam`, `@ModelAttribute` |
+| `multipart/form-data` | 파일 업로드 폼 | `request.getPart()` | `MultipartFile` |
+| `application/json` | JavaScript `fetch`, 앱 | 바디를 직접 읽어 변환 | `@RequestBody` |
+
+- 서버가 처리할 수 없는 형식으로 보내면 `415 Unsupported Media Type`
+- `@RequestBody`: Week09 폼 데이터 처리, 기말 프로젝트(React + Spring)에서 주로 사용
+
 ---
 
 ## 3. GET 방식과 POST 방식
@@ -425,6 +436,49 @@ session.setAttribute("loginUser", user);
 - 브라우저 종료 → 세션 쿠키 소멸 가능 / 서버 세션의 즉시 삭제 보장 X
 - 서버 세션 종료 조건 → 타임아웃·`session.invalidate()`·애플리케이션 종료 등
 
+#### 세션이 동작하는 원리
+
+> **쉬운 정의:** 서버가 사용자마다 번호표(세션 ID)를 쿠키로 나눠 주고, 다음 요청에서 그 번호표로 사용자를 찾는 방식
+
+- **쿠키(Cookie)**: 서버가 브라우저에 저장시키는 작은 데이터. 이후 같은 서버로 요청할 때 브라우저가 자동으로 함께 전송
+- **세션 ID**: 서버가 세션마다 발급하는 식별 문자열. Tomcat에서는 `JSESSIONID` 쿠키로 전달
+
+```mermaid
+sequenceDiagram
+    participant B as 브라우저
+    participant S as 서버
+    B->>S: POST /login.do
+    S->>S: 세션 생성 (ID = abc123)
+    S-->>B: Set-Cookie: JSESSIONID=abc123
+    B->>S: GET /mypage (Cookie: JSESSIONID=abc123)
+    S->>S: abc123 세션에서 로그인 사용자 조회
+    S-->>B: 마이페이지 응답
+```
+
+- `session.setAttribute()`로 저장한 값은 서버 메모리에 있고, 브라우저에는 세션 ID만 저장
+
+#### 쿠키 보안 속성
+
+| 속성 | 의미 |
+|---|---|
+| `HttpOnly` | JavaScript에서 쿠키 읽기 금지 → 스크립트 공격으로 세션 ID를 빼내는 것 방지 |
+| `Secure` | HTTPS 연결에서만 쿠키 전송 |
+| `SameSite` | 다른 사이트에서 시작된 요청에는 쿠키 전송 제한 → CSRF 공격 완화 |
+
+#### 세션 고정 공격
+
+> **쉬운 정의:** 공격자가 미리 알고 있는 세션 ID로 피해자를 로그인시킨 뒤, 같은 세션 ID로 피해자 행세를 하는 공격
+
+- 대책: 로그인 성공 직후 세션 ID 새로 발급
+
+```java
+HttpSession session = request.getSession();
+request.changeSessionId();                 // 로그인 성공 직후 세션 ID 교체 (Servlet 3.1 이상)
+session.setAttribute("loginUser", userId);
+```
+
+- Spring Security는 로그인할 때 자동으로 세션 ID 교체
+
 ### 로그아웃 시 세션 종료
 
 ```java
@@ -468,6 +522,15 @@ application.setAttribute("serviceNotice", "오늘 18시에 점검");
 
 - 네 가지 스코프 → **메모리의 공유 범위** / 영구 저장소 X
 - 세션을 파일·외부 저장소에 보존 → 별도의 세션 영속화 설정 필요
+
+### 서버가 여러 대일 때의 세션
+
+- 세션은 그 세션을 만든 서버의 메모리에만 존재
+- 서버 1에서 로그인 → 다음 요청이 서버 2로 전달되면 세션 없음 → 로그인이 풀린 것처럼 동작
+- 해결 방식
+  - **스티키 세션**: 같은 사용자의 요청을 항상 같은 서버로 전달
+  - **세션 저장소 공유**: Redis 같은 외부 저장소에 세션 저장
+  - **토큰 방식(JWT)**: 서버에 상태를 저장하지 않고 로그인 정보를 담은 토큰을 매 요청에 전송 (Week13)
 
 ---
 

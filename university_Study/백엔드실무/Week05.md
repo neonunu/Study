@@ -62,6 +62,15 @@ Host: example.com
 - DB 구조와 화면 코드의 강한 결합
 - 비즈니스 규칙의 일관된 적용 곤란
 
+### 프론트엔드와 백엔드 분리 시 CORS
+
+> **쉬운 정의:** 브라우저는 다른 주소의 서버로 보내는 요청을 기본적으로 막고, 서버가 허용한 주소만 통과시킴
+
+- **출처(Origin)**: 프로토콜 + 도메인 + 포트 조합 (예: `http://localhost:5173`)
+- **CORS(Cross-Origin Resource Sharing)**: 다른 출처의 요청을 서버가 허용 목록으로 승인하는 방식
+- React 개발 서버(`localhost:5173`)와 Spring(`localhost:8080`)은 포트가 달라 다른 출처 → 서버에서 허용 설정 필요
+- 설정 방법: Week13 CORS
+
 ---
 
 ## 이미지 저장 전략
@@ -106,3 +115,47 @@ CREATE TABLE images (
 ```mermaid
 sequenceDiagram
     actor Client as 클라이언트
+    participant Backend as 백엔드
+    participant DB as 데이터베이스
+
+    Client->>Backend: 이미지 조회 요청
+    Backend->>DB: BLOB과 Content-Type 조회
+    DB-->>Backend: 이미지 Byte와 Metadata
+    Backend-->>Client: 이미지 Byte 응답
+```
+
+### Spring에서 파일 업로드 받기
+
+> **쉬운 정의:** `multipart/form-data`로 전송된 파일을 Spring이 `MultipartFile` 객체로 바꿔 전달하는 기능
+
+```html
+<form action="/upload" method="post" enctype="multipart/form-data">
+    <input type="file" name="file">
+    <button>업로드</button>
+</form>
+```
+
+```java
+// 업로드 파일을 고유 이름으로 저장하고 저장 이름 반환 (@RestController 안의 메서드)
+@PostMapping("/upload")
+public String upload(@RequestParam MultipartFile file) throws IOException {
+    String savedName = UUID.randomUUID().toString(); // 원본 이름 대신 고유 이름 사용
+    file.transferTo(Path.of("/uploads", savedName));
+    return savedName;
+}
+```
+
+- `enctype="multipart/form-data"`가 없으면 파일 내용이 전송되지 않음
+
+### 저장 파일 이름과 업로드 제한
+
+- 원본 파일 이름을 그대로 쓰지 않는 이유
+  - **이름 충돌**: 다른 사용자가 같은 이름(`photo.png`)의 파일을 올리면 덮어씀
+  - **경로 조작(Path Traversal)**: 파일 이름에 `../`를 넣어 저장 폴더 밖의 파일을 덮어쓰는 공격
+  - 해결: UUID 같은 고유 이름으로 저장하고 원본 이름은 DB에 따로 기록
+- 업로드 제한: 확장자·MIME 타입 검사, 파일 크기 제한
+
+```properties
+spring.servlet.multipart.max-file-size=5MB
+spring.servlet.multipart.max-request-size=10MB
+```
