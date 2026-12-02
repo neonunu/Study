@@ -1,5 +1,9 @@
 # JSP/Servlet의 HTTP 요청, 컨트롤러 매핑, 4개 영역 정리
 
+- **이전**: [Week03 · Servlet·URL Mapping](Week03.md)
+- **다음**: [Week05 · 프론트·백엔드·DB 책임과 이미지 저장](Week05.md)
+- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)
+
 ## 0. 전체 흐름부터 보기
 
 ```mermaid
@@ -815,3 +819,9 @@ PRG(Post/Redirect/Get): POST 처리 → redirect → 새 GET 화면 → 새로�
 
 - 『성낙현의 JSP 자바 웹 프로그래밍』 Chapter 02 내장 객체: 내장 객체 타입, request/response, GET/POST, forward/redirect, application 관련 슬라이드
 - 『성낙현의 JSP 자바 웹 프로그래밍』 Chapter 03 내장 객체의 영역: page, request, session, application 영역과 수명주기 관련 슬라이드
+
+---
+
+- **이전**: [Week03 · Servlet·URL Mapping](Week03.md)
+- **다음**: [Week05 · 프론트·백엔드·DB 책임과 이미지 저장](Week05.md)
+- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)

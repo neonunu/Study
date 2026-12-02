@@ -1,5 +1,9 @@
 # Spring 강의 정리: 파라미터 유형·상세 글 페이지·Redirect
 
+- **이전**: [Week10 · IoC·DI·Repository·DB 저장](Week10.md)
+- **다음**: [Week13 · 필터·인터셉터·AOP·서비스 레이어·REST](Week13.md)
+- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)
+
 - **강의 코드**: `articleProjectC` (Spring Boot + Mustache + JPA)
 - **오늘 범위**: 파라미터 유형, 상세 글 보기, 검색 폼, 저장 후 리다이렉트, forward/redirect 비교
 - **프로젝트 공지**: 기획서 제출 (마지막 절)
@@ -276,3 +280,9 @@ public void delete(Long id) {
 - `@Transactional`이 없으면 조회 직후 영속성 컨텍스트가 닫혀 변경 감지 미동작 → `save()`를 다시 호출해야 반영
 - 수정·삭제 전에 로그인 사용자가 작성자인지 확인 필요 (Week13 인증과 권한)
 - 수정·삭제 후에도 redirect로 화면 이동 (PRG 패턴)
+
+---
+
+- **이전**: [Week10 · IoC·DI·Repository·DB 저장](Week10.md)
+- **다음**: [Week13 · 필터·인터셉터·AOP·서비스 레이어·REST](Week13.md)
+- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)

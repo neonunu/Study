@@ -1,5 +1,9 @@
 # 스프링 부트 수업 전체 정리
 
+- **이전**: [Week07 · 3계층·Spring MVC 이론](Week07.md)
+- **다음**: [Week09 · 레이아웃·게시판 폼·JPA Entity](Week09.md)
+- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)
+
 
 ## 1. 수업 전체 흐름
 
@@ -1552,3 +1556,9 @@ main = 실제 코드, test = 테스트, static = 정적 파일, templates = 템�
 다음 수업 전까지는 `index.mustache`, `intro.mustache`, `MainController.java`, `application.properties`가 정상적으로 구성되어 있고 두 페이지가 모두 열리는지 확인하면 된다.
 
 특히 시험 준비에서는 Spring MVC의 요청 처리 순서, 3계층 구조, 어노테이션 역할, HTTP 메시지, 설정 파일의 차이를 최우선으로 복습하는 것이 효율적이다.
+
+---
+
+- **이전**: [Week07 · 3계층·Spring MVC 이론](Week07.md)
+- **다음**: [Week09 · 레이아웃·게시판 폼·JPA Entity](Week09.md)
+- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)

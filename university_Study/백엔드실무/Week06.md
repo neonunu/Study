@@ -1,3 +1,7 @@
+- **이전**: [Week05 · 프론트·백엔드·DB 책임과 이미지 저장](Week05.md)
+- **다음**: [Week07 · 3계층·Spring MVC 이론](Week07.md)
+- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)
+
 ## 1. 수업 목표
 
 - DTO를 이용한 계층 간 데이터 전달 구조 이해
@@ -2084,3 +2088,9 @@ INSERT·UPDATE·DELETE   → executeUpdate() → 영향받은 행 수
 로그인                 → Controller → DTO → DAO → SELECT → DTO 또는 null
 회원 목록              → DAO → List<DTO> → Controller → JSP
 ```
+
+---
+
+- **이전**: [Week05 · 프론트·백엔드·DB 책임과 이미지 저장](Week05.md)
+- **다음**: [Week07 · 3계층·Spring MVC 이론](Week07.md)
+- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)

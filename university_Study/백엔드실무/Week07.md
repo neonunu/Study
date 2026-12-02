@@ -1,5 +1,9 @@
 # 엔터프라이즈 3계층과 Spring MVC
 
+- **이전**: [Week06 · DTO·DAO·JDBC·빌드 도구](Week06.md)
+- **다음**: [Week08 · Spring Boot 프로젝트 생성·첫 화면](Week08.md)
+- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)
+
 ## 1. 학습 범위
 
 - 엔터프라이즈급 시스템의 3계층 구조
@@ -725,3 +729,9 @@ build.gradle → 의존성 확인 → 라이브러리 다운로드
 | Gradle 라이브러리는 항상 `.m2`에 저장 | 기본 Gradle 캐시는 `~/.gradle/caches` |
 | Presentation Layer는 무조건 웹 | 대부분 웹이지만 반드시 웹일 필요는 없음 |
 | Spring Boot는 XML을 사용할 수 없음 | XML보다 자동 설정과 Annotation을 주로 사용 |
+
+---
+
+- **이전**: [Week06 · DTO·DAO·JDBC·빌드 도구](Week06.md)
+- **다음**: [Week08 · Spring Boot 프로젝트 생성·첫 화면](Week08.md)
+- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)

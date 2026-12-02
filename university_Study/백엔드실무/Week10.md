@@ -1,5 +1,9 @@
 # 10주차 Spring 강의 정리
 
+- **이전**: [Week09 · 레이아웃·게시판 폼·JPA Entity](Week09.md)
+- **다음**: [Week12 · 상세 페이지·검색·redirect](Week12.md)
+- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)
+
 - **프로젝트**: `articleProjectC` (Spring Boot, Gradle, Mustache, JPA, H2)
 - **주제**: 게시글 작성 흐름, IoC·DI, JPA Entity·Repository, Lombok
 - **표기 규칙**
@@ -677,3 +681,9 @@ List<String> titles = articles.stream()
 - 4개 영역(page, request, session, application)과 `setAttribute`
 - redirect와 forward
 - `@WebServlet` 매핑
+
+---
+
+- **이전**: [Week09 · 레이아웃·게시판 폼·JPA Entity](Week09.md)
+- **다음**: [Week12 · 상세 페이지·검색·redirect](Week12.md)
+- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)

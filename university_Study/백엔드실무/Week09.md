@@ -1,5 +1,9 @@
 # 게시판 글쓰기와 JPA 기초
 
+- **이전**: [Week08 · Spring Boot 프로젝트 생성·첫 화면](Week08.md)
+- **다음**: [Week10 · IoC·DI·Repository·DB 저장](Week10.md)
+- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)
+
 Bootstrap으로 화면을 꾸미고, Mustache 레이아웃을 분리한 뒤, 게시판 글쓰기 폼의 데이터를 DTO로 받고 JPA Entity를 준비하는 수업 정리
 
 > 자동 전사에서 잘못 인식된 용어를 공식 명칭으로 보정 (`CDM` → CDN, `머스타치` → Mustache, `bto` → DTO, `NTT` → Entity, `레파지토리` → Repository, `자카르타` → `jakarta`, `롬복·원복` → Lombok)
@@ -1440,3 +1444,9 @@ public class ArticleEntity {
 - [ ] 추상 클래스와 인터페이스 차이 설명
 - [ ] `@Entity`, `@Id`, `@GeneratedValue`, `@Column` 의미 설명
 - [ ] auto increment 첫 값과 `id`를 직접 넣지 않는 이유 설명
+
+---
+
+- **이전**: [Week08 · Spring Boot 프로젝트 생성·첫 화면](Week08.md)
+- **다음**: [Week10 · IoC·DI·Repository·DB 저장](Week10.md)
+- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)

@@ -1,3 +1,7 @@
+- **이전**: [Week04 · JSP 스코프·forward·redirect](Week04.md)
+- **다음**: [Week06 · DTO·DAO·JDBC·빌드 도구](Week06.md)
+- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)
+
 ## 전체 구조
 
 일반적인 요청 경로:
@@ -159,3 +163,9 @@ public String upload(@RequestParam MultipartFile file) throws IOException {
 spring.servlet.multipart.max-file-size=5MB
 spring.servlet.multipart.max-request-size=10MB
 ```
+
+---
+
+- **이전**: [Week04 · JSP 스코프·forward·redirect](Week04.md)
+- **다음**: [Week06 · DTO·DAO·JDBC·빌드 도구](Week06.md)
+- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)

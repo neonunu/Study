@@ -1,5 +1,8 @@
 # 13주차: 필터·인터셉터·AOP·서비스 레이어·REST
 
+- **이전**: [Week12 · 상세 페이지·검색·redirect](Week12.md)
+- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)
+
 ## 1. 컨테이너 2종
 
 > **쉬운 정의:** 서블릿 컨테이너는 요청·응답을 받는 문지기, 스프링 컨테이너는 객체(빈)를 만들어 관리하는 창고
@@ -368,3 +371,8 @@ public ResponseEntity<Article> create(@RequestBody ArticleDTO dto) {
 - 로그인 여부만 확인하고 "본인 소유인지"를 확인하지 않으면 다른 사람의 글·계정 수정 가능
 - **IDOR(Insecure Direct Object Reference)**: 요청의 id 값만 바꿔 다른 사용자의 데이터에 접근하는 취약점
 - 수정·삭제 전: 로그인 사용자 id와 글 작성자 id 비교
+
+---
+
+- **이전**: [Week12 · 상세 페이지·검색·redirect](Week12.md)
+- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)
