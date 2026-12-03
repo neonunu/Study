@@ -4,7 +4,7 @@
 
 ## 전체 정리
 
-- [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md): 13주 내용과 Spring 심화 9개 주제를 학습 순서대로 합친 문서, 시험 대비 포함
+- [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md): 13주 내용과 Spring 심화 13개 주제를 학습 순서대로 합친 문서, 시험 대비 포함
 
 ## 주차별 정리
 
@@ -26,7 +26,7 @@
 
 ## Spring 심화
 
-수업 이후 신입 백엔드 개발자 수준을 목표로 정리한 9개 주제, 번호 순서가 추천 학습 순서
+수업 이후 신입 백엔드 개발자 수준을 목표로 정리한 13개 주제, 번호 순서가 추천 학습 순서
 
 | 순서 | 주제 | 핵심 내용 | 이어지는 수업 주차 |
 |---|---|---|---|
@@ -39,6 +39,10 @@
 | [Week07](Spring_Advanced/Week07_Spring_Boot.md) | Spring Boot 심화 | 자동 설정, starter, `@ConfigurationProperties`, Actuator | Week08 |
 | [Week08](Spring_Advanced/Week08_AOP.md) | AOP 심화 | Advice 종류, 포인트컷, 커스텀 어노테이션, 프록시 한계 | Week13 |
 | [Week09](Spring_Advanced/Week09_Spring_Features.md) | Spring 부가 기능 | 스케줄링, 비동기, 이벤트, 캐시, `RestClient` | Week13 |
+| [Week10](Spring_Advanced/Week10_Paging.md) | 페이징·정렬 | `Pageable`, `Page`·`Slice`, Mustache 페이지 번호, count·offset 성능 | Week10·12 |
+| [Week11](Spring_Advanced/Week11_Dynamic_Query.md) | 동적 쿼리 | Specification, QueryDSL, 검색 조건 조합 | Week12 |
+| [Week12](Spring_Advanced/Week12_Logging.md) | 로깅 | SLF4J·Logback 레벨, SQL 로그, 파일 롤링, MDC 요청 ID | Week08·13 |
+| [Week13](Spring_Advanced/Week13_API_Docs.md) | API 문서화 | springdoc-openapi, Swagger UI, 설명 어노테이션, JWT 인증 버튼 | Week13 |
 
 ## 튜터 수업
 

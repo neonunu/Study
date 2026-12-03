@@ -2,7 +2,7 @@
 
 웹 통신의 기초부터 Servlet·JSP·JDBC를 거쳐 Spring Boot·JPA 게시판, 필터·AOP·REST까지, 13주 동안 배운 내용을 학습 순서대로 한 문서에 통합한 정리
 
-15~23부는 수업 이후 신입 백엔드 개발자 수준을 목표로 정리한 Spring 심화 9개 주제 (`Spring_Advanced` 폴더 원문)
+15~27부는 수업 이후 신입 백엔드 개발자 수준을 목표로 정리한 Spring 심화 13개 주제 (`Spring_Advanced` 폴더 원문)
 
 > 이 버전은 기존 내용을 그대로 유지하면서, 처음 배우는 사람이 개념의 역할을 먼저 이해할 수 있도록 주요 용어 아래에 `쉬운 정의`를 추가한 학습용 버전입니다.
 
@@ -131,6 +131,7 @@
   - [74. 예상 문제](#74-예상-문제)
   - [75. 최종 체크리스트](#75-최종-체크리스트)
   - [76. 한눈에 보는 핵심](#76-한눈에-보는-핵심)
+  - [77. Spring 심화 확인 질문 모음](#77-spring-심화-확인-질문-모음)
 - [15부 Spring Data JPA 심화 · Spring 심화 Week01](#15부-spring-data-jpa-심화--spring-심화-week01)
   - [1. 한눈에 보는 내용](#1-한눈에-보는-내용)
   - [2. 연관관계 매핑](#2-연관관계-매핑)
@@ -216,6 +217,42 @@
   - [7. 핵심 정리](#7-핵심-정리-4)
   - [확인 질문](#확인-질문-8)
 
+- [24부 페이징·정렬 · Spring 심화 Week10](#24부-페이징정렬--spring-심화-week10)
+  - [1. 한눈에 보는 내용](#1-한눈에-보는-내용-9)
+  - [2. 페이징 기본 타입](#2-페이징-기본-타입)
+  - [3. 컨트롤러에서 받기](#3-컨트롤러에서-받기)
+  - [4. Mustache로 페이지 번호 표시](#4-mustache로-페이지-번호-표시)
+  - [5. `Page`와 `Slice`](#5-page와-slice)
+  - [6. 성능 주의점](#6-성능-주의점)
+  - [7. 핵심 정리](#7-핵심-정리-5)
+  - [확인 질문](#확인-질문-9)
+- [25부 동적 쿼리 · Spring 심화 Week11](#25부-동적-쿼리--spring-심화-week11)
+  - [1. 한눈에 보는 내용](#1-한눈에-보는-내용-10)
+  - [2. 왜 동적 쿼리가 필요한가](#2-왜-동적-쿼리가-필요한가)
+  - [3. Specification](#3-specification)
+  - [4. QueryDSL](#4-querydsl)
+  - [5. 방식 비교](#5-방식-비교)
+  - [6. 핵심 정리](#6-핵심-정리-1)
+  - [확인 질문](#확인-질문-10)
+- [26부 로깅 · Spring 심화 Week12](#26부-로깅--spring-심화-week12)
+  - [1. 한눈에 보는 내용](#1-한눈에-보는-내용-11)
+  - [2. 왜 `System.out.println` 대신 로그인가](#2-왜-systemoutprintln-대신-로그인가)
+  - [3. SLF4J와 Logback](#3-slf4j와-logback)
+  - [4. 로그 레벨](#4-로그-레벨)
+  - [5. 로그 작성법](#5-로그-작성법)
+  - [6. 파일 로그와 롤링](#6-파일-로그와-롤링)
+  - [7. MDC로 요청 추적](#7-mdc로-요청-추적)
+  - [8. 핵심 정리](#8-핵심-정리-2)
+  - [확인 질문](#확인-질문-11)
+- [27부 API 문서화 · Spring 심화 Week13](#27부-api-문서화--spring-심화-week13)
+  - [1. 한눈에 보는 내용](#1-한눈에-보는-내용-12)
+  - [2. API 문서가 필요한 이유](#2-api-문서가-필요한-이유)
+  - [3. 설정과 기본 동작](#3-설정과-기본-동작)
+  - [4. 설명 추가하기](#4-설명-추가하기)
+  - [5. 실무 설정](#5-실무-설정)
+  - [6. 다른 방식과 비교](#6-다른-방식과-비교)
+  - [7. 핵심 정리](#7-핵심-정리-6)
+  - [확인 질문](#확인-질문-12)
 ---
 
 ## 학습 로드맵
@@ -296,12 +333,13 @@ flowchart TD
 | Bean·계층 어노테이션 | Week08, 09 | 55장 |
 | `@Controller`·`@RestController` | Week07, 08, 09 | 56장 |
 
-#### 0.5 Spring 심화 학습 순서 (15~23부)
+#### 0.5 Spring 심화 학습 순서 (15~27부)
 
 ```mermaid
 flowchart LR
     A[JPA 심화] --> B[Security] --> C[테스트] --> D[MVC 심화] --> E[트랜잭션 심화]
     E --> F[Core 심화] --> G[Boot 심화] --> H[AOP 심화] --> I[부가 기능]
+    I --> J[페이징] --> K[동적 쿼리] --> L[로깅] --> M[API 문서화]
 ```
 
 | 순서 | 주제 | 이어지는 수업 주차 |
@@ -315,6 +353,10 @@ flowchart LR
 | 21부 | 자동 설정, starter, `@ConfigurationProperties`, Actuator | Week08 |
 | 22부 | Advice 종류, 포인트컷, 커스텀 어노테이션, 프록시 한계 | Week13 |
 | 23부 | 스케줄링, 비동기, 이벤트, 캐시, `RestClient` | Week13 |
+| 24부 | `Pageable`, `Page`·`Slice`, Mustache 페이지 번호, count·offset 성능 | Week10·12 |
+| 25부 | Specification, QueryDSL, 검색 조건 조합 | Week12 |
+| 26부 | SLF4J·Logback 레벨, SQL 로그, 파일 롤링, MDC 요청 ID | Week08·13 |
+| 27부 | springdoc-openapi, Swagger UI, 설명 어노테이션, JWT 인증 버튼 | Week13 |
 
 ---
 
@@ -10054,6 +10096,45 @@ DTO → Entity      = Repository가 Entity만 받기 때문에 변환
 Entity            = @Entity + @Id + @GeneratedValue + @Column
 ```
 
+### 77. Spring 심화 확인 질문 모음
+
+> 15~27부 각 부 끝의 확인 질문을 한곳에 모은 복습용 목록, 자세한 설명은 해당 부 참고
+
+| 부 | 질문 |
+| --- | --- |
+| 15부 JPA | 게시글 10개 목록에서 각 글의 댓글 수를 `article.getComments().size()`로 출력하면 SQL은 몇 번 실행되는지? |
+| 16부 Security | 로그인하지 않은 사용자와 `USER` 권한 사용자가 `hasRole("ADMIN")` 경로를 요청하면 각각 어떤 응답인지? |
+| 17부 테스트 | `@SpringBootTest` + `@Transactional` 테스트에서 저장한 데이터는 테스트가 끝난 뒤 DB에 남는지? |
+| 18부 MVC | `@RestController`가 반환한 객체를 JSON으로 바꾸는 구성요소는? ViewResolver를 거치는지? |
+| 19부 트랜잭션 | `REQUIRES_NEW`로 로그를 저장한 뒤 바깥 트랜잭션이 `RuntimeException`으로 실패하면 로그와 글은? |
+| 20부 Core | `PaymentService` 구현체 2개가 모두 Bean이고 `@Primary`·`@Qualifier`가 없을 때 생성자 주입 결과는? |
+| 21부 Boot | `spring.datasource.url`을 설정하고 `@Bean DataSource`도 직접 등록하면 어느 것이 쓰이는지? |
+| 22부 AOP | `@Around`에서 `proceed()`를 호출하지 않고 `null`을 반환하면? |
+| 23부 부가 기능 | 환영 메일을 `@EventListener`로 보낸 뒤 가입 트랜잭션이 롤백되면? |
+| 24부 페이징 | 글 25개, `PageRequest.of(2, 10)`의 `getContent().size()`, `getTotalPages()`, `hasNext()`는? |
+| 25부 동적 쿼리 | QueryDSL `where(keyword(null), createdFrom(11월 1일), createdTo(null))`의 조건은? |
+| 26부 로깅 | `logging.level.root: info`일 때 `log.debug(...)`는 출력되는지? |
+| 27부 API 문서화 | Swagger UI 접속 시 로그인 페이지로 이동하는 원인과 해결은? |
+
+<details>
+<summary>정답 보기</summary>
+
+- **15부 JPA**: 11번 (목록 1번 + 글마다 댓글 1번) → N+1 문제, fetch join·`@EntityGraph`·batch size로 해결
+- **16부 Security**: 비로그인: 로그인 페이지로 `302` 이동 (API는 `401`), USER: `403` 접근 거부
+- **17부 테스트**: 남지 않음 → 테스트의 `@Transactional`은 끝날 때 기본으로 롤백
+- **18부 MVC**: `HttpMessageConverter`(Jackson), ViewResolver는 거치지 않음
+- **19부 트랜잭션**: 로그는 남음(별도 commit), 글은 롤백
+- **20부 Core**: 시작 시 `NoUniqueBeanDefinitionException`
+- **21부 Boot**: 직접 등록한 Bean → 자동 설정은 `@ConditionalOnMissingBean`으로 건너뜀
+- **22부 AOP**: 실제 메서드가 실행되지 않고 호출한 쪽은 `null`을 받음
+- **23부 부가 기능**: 메일은 이미 발송됨 → `@TransactionalEventListener(AFTER_COMMIT)`로 변경
+- **24부 페이징**: 5, 3, `false` → 페이지 번호는 0부터
+- **25부 동적 쿼리**: `created_at >= '2026-11-01 00:00:00'` 하나 → `null` 조건은 무시
+- **26부 로깅**: 출력되지 않음 → 패키지 레벨을 `debug`로 낮춰야 출력
+- **27부 API 문서화**: Security가 문서 경로도 인증 대상으로 처리 → `/swagger-ui/**`, `/v3/api-docs/**` `permitAll()`
+
+</details>
+
 ---
 
 ## 15부 Spring Data JPA 심화 · Spring 심화 Week01
@@ -13729,5 +13810,1017 @@ public record WeatherResponse(String city, double temperature) {}
 
 - 회원은 저장되지 않았는데 환영 메일은 이미 발송됨 → `@EventListener`는 `publishEvent()` 시점에 바로 실행
 - `@TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)`으로 바꾸면 commit 성공 후에만 발송
+
+</details>
+
+---
+
+## 24부 페이징·정렬 · Spring 심화 Week10
+
+> Spring 심화 노트를 그대로 수록 (제목 단계만 이 문서 구조에 맞게 조정)
+> 이 부의 장 번호는 원문 번호이며 이 부 안에서만 유효, `수업 노트 WeekNN`은 1~14부의 주차, 그 외 `WeekNN`은 Spring 심화 주차
+
+- **이어지는 수업 노트**: Week10 Repository, Week12 쿼리 메서드·페이징 보충, Spring 심화 Week01 fetch join과 페이징
+- **예제 기준**: `articleProjectC` 게시글 목록 `/articles?page=0&size=10`, 템플릿 `articles/index`
+- **Repository 변경**: 수업의 `CrudRepository` 대신 페이징 메서드가 있는 `JpaRepository` 사용
+- **표기 규칙**: 코드는 직접 실행하지 않은 예시이며 결과는 모두 `예상 결과 (실행 전)`
+
+---
+
+### 1. 한눈에 보는 내용
+
+| 구분 | 내용 |
+|---|---|
+| 기본 타입 | `Pageable`, `PageRequest`, `Sort`, `Page`, `Slice` |
+| 컨트롤러 | `?page=&size=&sort=` 자동 바인딩, `@PageableDefault` |
+| 화면 | Mustache로 페이지 번호·이전·다음 표시 |
+| 성능 | count 쿼리, offset 방식의 한계, 정렬 컬럼 제한 |
+
+---
+
+### 2. 페이징 기본 타입
+
+> **쉬운 정의:** "몇 번째 페이지를, 몇 개씩, 어떤 순서로" 달라고 요청하는 쪽지(`Pageable`)와, 그 결과 상자(`Page`)
+
+| 타입 | 정의 |
+|---|---|
+| **`Pageable`** | 페이지 번호·크기·정렬을 담은 요청 정보 인터페이스 |
+| **`PageRequest`** | `Pageable` 구현체, `PageRequest.of(page, size, sort)`로 생성 |
+| **`Sort`** | 정렬 조건, `Sort.by("id").descending()` |
+| **`Page<T>`** | 현재 페이지 데이터 + 전체 개수·전체 페이지 수 |
+| **`Slice<T>`** | 현재 페이지 데이터 + 다음 페이지 존재 여부만 (전체 개수 없음) |
+
+**아주 간단한 핵심 예시**
+
+```java
+public interface ArticleRepository extends JpaRepository<ArticleEntity, Long> {
+    // 메서드 이름 규칙 + Pageable → 검색 결과도 페이징
+    Page<ArticleEntity> findByTitleContaining(String keyword, Pageable pageable);
+}
+```
+
+```java
+// 글 25개가 저장된 상태에서 3번째 페이지(page=2), 10개씩, 최신순
+Page<ArticleEntity> page = articleRepository.findAll(
+        PageRequest.of(2, 10, Sort.by("id").descending()));
+
+System.out.println(page.getContent().size());   // 현재 페이지 글 수
+System.out.println(page.getTotalElements());    // 전체 글 수
+System.out.println(page.getTotalPages());       // 전체 페이지 수
+System.out.println(page.getNumber());           // 현재 페이지 번호
+System.out.println(page.hasNext());             // 다음 페이지 존재 여부
+```
+
+**예상 결과 (실행 전)**
+
+```text
+5
+25
+3
+2
+false
+```
+
+**그 결과가 나온 이유**
+
+- 페이지 번호는 **0부터 시작** → `page=2`는 3번째 페이지, 21~25번째 글 5개
+- 전체 25개 ÷ 10개 → 3페이지, 마지막 페이지이므로 `hasNext()`는 `false`
+- 실행 SQL은 2개: 데이터 조회 `select ... order by id desc limit 10 offset 20`, 전체 개수 `select count(*) from article`
+
+---
+
+### 3. 컨트롤러에서 받기
+
+> **쉬운 정의:** URL의 `page`, `size`, `sort` 값을 Spring이 `Pageable` 객체로 바꿔 매개변수에 넣어 주는 기능
+
+```java
+@Controller
+@RequiredArgsConstructor
+public class ArticleController {
+    private final ArticleService articleService;
+
+    // 값이 없으면 0페이지, 10개, id 내림차순
+    @GetMapping("/articles")
+    public String index(@PageableDefault(size = 10, sort = "id", direction = Sort.Direction.DESC)
+                        Pageable pageable, Model model) {
+        Page<ArticleDTO> page = articleService.list(pageable);
+        model.addAttribute("articles", page.getContent());
+        model.addAttribute("paging", PageInfo.of(page));   // 4장의 화면용 정보
+        return "articles/index";
+    }
+}
+```
+
+```java
+@Service
+@RequiredArgsConstructor
+@Transactional(readOnly = true)
+public class ArticleService {
+    private final ArticleRepository articleRepository;
+
+    // Entity 페이지 → DTO 페이지 (페이지 정보는 그대로 유지)
+    public Page<ArticleDTO> list(Pageable pageable) {
+        return articleRepository.findAll(pageable).map(ArticleDTO::from);
+    }
+}
+```
+
+| 요청 URL | 바인딩 결과 |
+|---|---|
+| `/articles` | 0페이지, 10개, `id DESC` (`@PageableDefault`) |
+| `/articles?page=1&size=20` | 1페이지, 20개, `id DESC` |
+| `/articles?sort=title,asc` | 0페이지, 10개, `title ASC` |
+
+**주의점**
+
+- 사용자가 `size=100000`을 보내면 대량 조회 → 최대 크기 제한 `spring.data.web.pageable.max-page-size=100` (기본값 2000)
+- `sort`에 Entity에 없는 필드 이름이 오면 `PropertyReferenceException` → 정렬 가능한 필드만 허용하도록 검사
+- `Page.map()`으로 DTO 변환 → Entity를 화면·JSON에 직접 노출하지 않음 (수업 노트 Week09 DTO)
+
+---
+
+### 4. Mustache로 페이지 번호 표시
+
+> **쉬운 정의:** 목록 아래에 `« 1 2 3 »` 같은 페이지 번호 링크를 만드는 일
+
+- Mustache는 로직이 없는 템플릿 → `if (번호 == 현재)` 같은 계산을 할 수 없음
+- 계산은 Java에서 끝내고, 템플릿은 값만 출력
+
+```java
+// 화면에 필요한 값만 담은 객체 (번호는 사람이 읽는 1부터)
+public record PageInfo(List<PageLink> pages, boolean hasPrev, boolean hasNext,
+                       int prevPage, int nextPage) {
+
+    public record PageLink(int index, int display, boolean current) {}
+
+    // 현재 페이지 주변 최대 5개 번호 생성
+    public static PageInfo of(Page<?> page) {
+        int current = page.getNumber();
+        int total = Math.max(page.getTotalPages(), 1);
+        int start = Math.max(0, Math.min(current - 2, total - 5));
+        int end = Math.min(total, start + 5);
+
+        List<PageLink> links = new ArrayList<>();
+        for (int i = start; i < end; i++) {
+            links.add(new PageLink(i, i + 1, i == current));
+        }
+        return new PageInfo(links, page.hasPrevious(), page.hasNext(), current - 1, current + 1);
+    }
+}
+```
+
+```html
+<!-- templates/articles/index.mustache -->
+<table class="table">
+  {{#articles}}
+  <tr>
+    <td>{{id}}</td>
+    <td><a href="/article/{{id}}">{{title}}</a></td>
+  </tr>
+  {{/articles}}
+</table>
+
+{{#paging}}
+<ul class="pagination">
+  {{#hasPrev}}<li class="page-item"><a class="page-link" href="/articles?page={{prevPage}}">«</a></li>{{/hasPrev}}
+  {{#pages}}
+  <li class="page-item {{#current}}active{{/current}}">
+    <a class="page-link" href="/articles?page={{index}}">{{display}}</a>
+  </li>
+  {{/pages}}
+  {{#hasNext}}<li class="page-item"><a class="page-link" href="/articles?page={{nextPage}}">»</a></li>{{/hasNext}}
+</ul>
+{{/paging}}
+```
+
+**예상 결과 (실행 전)**: 글 25개, `/articles?page=1` 요청 → 목록 아래 `« 1 [2] 3 »`, 2번이 강조(Bootstrap `active`)
+
+**그 결과가 나온 이유**
+
+- `page=1` → `current = 1`, 전체 3페이지 → `start = 0`, `end = 3` → 링크 3개
+- `{{#current}}active{{/current}}`: `current`가 `true`인 항목에만 `active` 출력
+- `{{#hasPrev}}...{{/hasPrev}}`: 값이 `true`일 때만 블록 출력 → 첫 페이지에서는 `«` 없음
+
+**주의점**
+
+- 검색과 함께 쓰면 페이지 링크에 검색어도 넣어야 함 → `/search?mainSearch={{keyword}}&page={{index}}`
+- 화면 번호(1부터)와 요청 번호(0부터)를 섞어 쓰면 한 페이지씩 밀림 → `display`·`index`를 분리한 이유
+
+---
+
+### 5. `Page`와 `Slice`
+
+> **쉬운 정의:** 전체 페이지 수가 필요하면 `Page`, "더 보기" 버튼처럼 다음 페이지가 있는지만 알면 되면 `Slice`
+
+```java
+// 무한 스크롤용: count 쿼리 없이 size + 1개 조회해 다음 페이지 여부 판단
+Slice<ArticleEntity> findSliceBy(Pageable pageable);
+```
+
+| 구분 | `Page` | `Slice` |
+|---|---|---|
+| 실행 쿼리 | 데이터 + `count(*)` | 데이터만 (`size + 1`개 조회) |
+| 전체 개수·페이지 수 | 제공 | 없음 |
+| 적합한 화면 | 페이지 번호 게시판 | 더 보기, 무한 스크롤 |
+
+---
+
+### 6. 성능 주의점
+
+#### 6.1 count 쿼리
+
+- `Page`는 매번 `count(*)` 실행 → 조인이 많은 `@Query`에서는 count도 같은 조인을 하며 느려짐
+- `@Query(value = "...", countQuery = "select count(a) from ArticleEntity a")`로 가벼운 count 쿼리 분리
+
+#### 6.2 offset 방식의 한계
+
+> **쉬운 정의:** 뒤쪽 페이지일수록 앞의 행을 전부 세고 버려야 해서 느려지는 문제
+
+- `limit 10 offset 100000` → DB가 100,010행을 읽고 앞의 100,000행을 버림
+- 해결: 마지막으로 본 id 기준 조회(커서·keyset 방식)
+
+```java
+// 마지막으로 본 글의 id보다 작은 글 10개 → offset 없이 인덱스로 바로 찾음
+List<ArticleEntity> findTop10ByIdLessThanOrderByIdDesc(Long lastId);
+```
+
+#### 6.3 기타
+
+- 정렬 컬럼에 인덱스가 없으면 전체 정렬 발생 → 자주 정렬하는 컬럼에 인덱스
+- 컬렉션 fetch join + 페이징은 메모리 페이징 경고 (Spring 심화 Week01)
+
+---
+
+### 7. 핵심 정리
+
+| 주제 | 기억할 것 |
+|---|---|
+| 기본 | `PageRequest.of(page, size, sort)`, 페이지 번호는 0부터 |
+| 컨트롤러 | `Pageable` 매개변수 자동 바인딩, `@PageableDefault`, 최대 크기 제한 |
+| 변환 | `Page.map(DTO::from)` |
+| 화면 | Mustache는 계산 불가 → Java에서 번호·현재 여부 계산 |
+| `Page`·`Slice` | 번호 게시판은 `Page`, 무한 스크롤은 `Slice` |
+| 성능 | count 쿼리 분리, 깊은 offset은 커서 방식 |
+
+---
+
+### 확인 질문
+
+글이 25개일 때 `PageRequest.of(2, 10)`으로 조회한 `Page`의 `getContent().size()`, `getTotalPages()`, `hasNext()` 값은?
+
+<details>
+<summary>정답 보기</summary>
+
+- `getContent().size()`: 5 → 0부터 시작하므로 3번째 페이지, 21~25번째 글
+- `getTotalPages()`: 3
+- `hasNext()`: `false` → 마지막 페이지
+
+</details>
+
+---
+
+## 25부 동적 쿼리 · Spring 심화 Week11
+
+> Spring 심화 노트를 그대로 수록 (제목 단계만 이 문서 구조에 맞게 조정)
+> 이 부의 장 번호는 원문 번호이며 이 부 안에서만 유효, `수업 노트 WeekNN`은 1~14부의 주차, 그 외 `WeekNN`은 Spring 심화 주차
+
+- **이어지는 수업 노트**: Week12 검색 폼·쿼리 메서드, Spring 심화 Week01 JPQL·`@Query`, Week10 페이징
+- **예제 기준**: `articleProjectC` 게시글 검색 (검색어, 작성일 기간, 정렬·페이징)
+- **Entity 기준**: `ArticleEntity`(`title`, `content`) + Auditing `BaseEntity`(`createdAt`)
+- **표기 규칙**: 코드는 직접 실행하지 않은 예시이며 결과는 모두 `예상 결과 (실행 전)`
+
+---
+
+### 1. 한눈에 보는 내용
+
+| 구분 | 내용 |
+|---|---|
+| 문제 | 검색 조건이 있을 때만 `WHERE`에 넣어야 하는 상황 |
+| Specification | Spring Data JPA 기본 제공, 조건을 객체로 만들어 조합 |
+| QueryDSL | Java 코드로 타입 안전하게 쿼리 작성, 별도 설정 필요 |
+| 선택 기준 | 방식별 장단점 비교 |
+
+---
+
+### 2. 왜 동적 쿼리가 필요한가
+
+> **쉬운 정의:** 사용자가 입력한 검색 조건만 골라서 SQL의 `WHERE`를 그때그때 조립하는 것
+
+- 검색 화면: 검색어(선택), 시작일(선택), 종료일(선택)
+- 조건 3개 → 입력 조합 8가지
+
+**쿼리 메서드로 하면**
+
+```java
+// 조합마다 메서드가 필요 → 조건이 늘면 감당 불가
+Page<ArticleEntity> findByTitleContaining(String keyword, Pageable p);
+Page<ArticleEntity> findByCreatedAtAfter(LocalDateTime from, Pageable p);
+Page<ArticleEntity> findByTitleContainingAndCreatedAtAfter(String keyword, LocalDateTime from, Pageable p);
+// ... 5개 더
+```
+
+**JPQL 문자열로 하면**
+
+```java
+// 문자열 이어 붙이기 → 공백·AND 누락 같은 오류가 실행할 때에야 드러남
+String jpql = "select a from ArticleEntity a where 1=1";
+if (keyword != null) jpql += " and a.title like :keyword";
+if (from != null) jpql += "and a.createdAt >= :from";   // 앞 공백 누락 → 실행 시 문법 오류
+```
+
+- 해결: 조건을 **코드 조각(객체)**으로 만들어 필요한 것만 조합 → Specification, QueryDSL
+
+---
+
+### 3. Specification
+
+#### 3.1 개념
+
+> **쉬운 정의:** "제목에 검색어 포함", "작성일이 언제 이후" 같은 조건 하나하나를 레고 블록으로 만들고, 필요한 블록만 끼워 맞추는 방식
+
+**`Specification<T>`**: JPA Criteria API의 조건(`Predicate`) 하나를 만드는 함수형 인터페이스
+
+```java
+// Repository에 JpaSpecificationExecutor 추가 → findAll(spec, pageable) 사용 가능
+public interface ArticleRepository extends JpaRepository<ArticleEntity, Long>,
+                                           JpaSpecificationExecutor<ArticleEntity> { }
+```
+
+#### 3.2 조건 블록 만들기
+
+```java
+public final class ArticleSpecs {
+    private ArticleSpecs() {}
+
+    // 제목 또는 내용에 검색어 포함
+    public static Specification<ArticleEntity> keyword(String keyword) {
+        return (root, query, cb) -> cb.or(
+                cb.like(root.get("title"), "%" + keyword + "%"),
+                cb.like(root.get("content"), "%" + keyword + "%"));
+    }
+
+    // 작성일이 from 이후
+    public static Specification<ArticleEntity> createdFrom(LocalDate from) {
+        return (root, query, cb) -> cb.greaterThanOrEqualTo(root.get("createdAt"), from.atStartOfDay());
+    }
+
+    // 작성일이 to 이전 (to 당일 포함)
+    public static Specification<ArticleEntity> createdTo(LocalDate to) {
+        return (root, query, cb) -> cb.lessThan(root.get("createdAt"), to.plusDays(1).atStartOfDay());
+    }
+}
+```
+
+| 매개변수 | 의미 |
+|---|---|
+| `root` | 조회 대상 Entity (`ArticleEntity a`의 `a`) |
+| `query` | 쿼리 전체 (`distinct`, 정렬 등) |
+| `cb` | 조건을 만드는 도구 (`like`, `equal`, `and`, `or`) |
+
+#### 3.3 입력된 조건만 조합하기
+
+```java
+public record ArticleSearch(String keyword, LocalDate from, LocalDate to) {}
+```
+
+```java
+@Service
+@RequiredArgsConstructor
+@Transactional(readOnly = true)
+public class ArticleService {
+    private final ArticleRepository articleRepository;
+
+    public Page<ArticleDTO> search(ArticleSearch cond, Pageable pageable) {
+        List<Specification<ArticleEntity>> specs = new ArrayList<>();
+
+        // 값이 들어온 조건만 목록에 추가
+        if (StringUtils.hasText(cond.keyword())) specs.add(ArticleSpecs.keyword(cond.keyword()));
+        if (cond.from() != null) specs.add(ArticleSpecs.createdFrom(cond.from()));
+        if (cond.to() != null) specs.add(ArticleSpecs.createdTo(cond.to()));
+
+        // 모두 AND로 연결 (조건이 없으면 전체 조회)
+        return articleRepository.findAll(Specification.allOf(specs), pageable)
+                .map(ArticleDTO::from);
+    }
+}
+```
+
+```java
+// /articles/search?keyword=점심&from=2026-11-01&page=0
+@GetMapping("/articles/search")
+public String search(@ModelAttribute ArticleSearch cond, Pageable pageable, Model model) { ... }
+```
+
+**예상 결과 (실행 전)**: `keyword=점심`, `from=2026-11-01`, `to` 없음 → 실행 SQL
+
+```sql
+select ... from article a
+where (a.title like '%점심%' or a.content like '%점심%')
+  and a.created_at >= '2026-11-01 00:00:00'
+order by a.id desc limit 10
+```
+
+**그 결과가 나온 이유**
+
+- `to`가 비어 있어 `createdTo` 블록은 목록에 들어가지 않음
+- `Specification.allOf()`가 남은 두 블록을 `and`로 연결
+- `like` 값은 실제로 바인딩 파라미터(`?`)로 전달 → 문자열을 이어 붙인 SQL이 아니므로 SQL 인젝션 걱정 없음
+
+**주의점**
+
+- `root.get("title")`처럼 필드 이름을 문자열로 씀 → 필드 이름을 바꾸면 컴파일 오류 없이 실행 시 실패
+- `like '%검색어%'`는 앞에 `%`가 있어 일반 인덱스를 쓰지 못함 → 데이터가 많으면 전문 검색(Full-Text) 고려
+- 조건이 복잡해지면 람다 안 코드가 길어져 읽기 어려움 → 이 지점에서 QueryDSL 검토
+
+---
+
+### 4. QueryDSL
+
+#### 4.1 개념
+
+> **쉬운 정의:** 쿼리를 문자열이 아니라 Java 메서드 체인으로 쓰고, 오타는 컴파일 단계에서 잡아 주는 쿼리 작성 도구
+
+- 빌드할 때 Entity마다 **Q클래스**(`QArticleEntity`) 자동 생성 → `article.title`처럼 필드를 코드로 참조
+- 필드 이름이 바뀌면 Q클래스도 바뀌어 컴파일 오류 → 실행 전에 발견
+
+#### 4.2 설정 (Spring Boot 3, Gradle)
+
+```groovy
+dependencies {
+    implementation 'com.querydsl:querydsl-jpa:5.1.0:jakarta'
+    annotationProcessor 'com.querydsl:querydsl-apt:5.1.0:jakarta'
+    annotationProcessor 'jakarta.annotation:jakarta.annotation-api'
+    annotationProcessor 'jakarta.persistence:jakarta.persistence-api'
+}
+```
+
+```java
+@Configuration
+public class QuerydslConfig {
+    // QueryDSL 쿼리를 만드는 객체를 Bean으로 등록
+    @Bean
+    public JPAQueryFactory jpaQueryFactory(EntityManager em) {
+        return new JPAQueryFactory(em);
+    }
+}
+```
+
+- Spring Boot 3은 `jakarta` 패키지 → 의존성 끝의 `:jakarta` 필수 (빠지면 `javax` 버전이 들어와 Q클래스 생성 실패)
+- 원래 QueryDSL 프로젝트는 업데이트가 느려져, 관리가 이어지는 포크(OpenFeign QueryDSL)를 쓰는 곳도 있음
+
+#### 4.3 같은 검색을 QueryDSL로
+
+```java
+@Repository
+@RequiredArgsConstructor
+public class ArticleQueryRepository {
+    private final JPAQueryFactory query;
+    private static final QArticleEntity article = QArticleEntity.articleEntity;
+
+    public List<ArticleEntity> search(ArticleSearch cond, Pageable pageable) {
+        return query.selectFrom(article)
+                .where(keyword(cond.keyword()),      // null이면 조건에서 자동 제외
+                       createdFrom(cond.from()),
+                       createdTo(cond.to()))
+                .orderBy(article.id.desc())
+                .offset(pageable.getOffset())
+                .limit(pageable.getPageSize())
+                .fetch();
+    }
+
+    // 검색어가 없으면 null 반환 → where()가 무시
+    private BooleanExpression keyword(String keyword) {
+        if (!StringUtils.hasText(keyword)) return null;
+        return article.title.contains(keyword).or(article.content.contains(keyword));
+    }
+
+    private BooleanExpression createdFrom(LocalDate from) {
+        return from == null ? null : article.createdAt.goe(from.atStartOfDay());
+    }
+
+    private BooleanExpression createdTo(LocalDate to) {
+        return to == null ? null : article.createdAt.lt(to.plusDays(1).atStartOfDay());
+    }
+}
+```
+
+**예상 결과 (실행 전)**: 3장 Specification과 같은 SQL
+
+**그 결과가 나온 이유**
+
+- `where(a, b, c)`는 여러 조건을 `and`로 연결하고, `null`인 조건은 건너뜀
+- `article.title.contains(...)`는 `like '%...%'`로 변환
+
+**주의점**
+
+- 위 예시는 목록만 반환 → `Page`가 필요하면 count 쿼리(`select(article.count())`)를 따로 작성해 `PageImpl`로 묶음
+- Q클래스는 빌드 결과물 → `build/generated` 폴더는 Git에 올리지 않음
+
+---
+
+### 5. 방식 비교
+
+| 구분 | 쿼리 메서드 | `@Query` (JPQL) | Specification | QueryDSL |
+|---|---|---|---|---|
+| 동적 조건 | 불가 | 어려움 | 가능 | 가능 |
+| 오타 발견 | 시작 시 | 시작 시 | 실행 시 (필드 문자열) | 컴파일 시 |
+| 추가 설정 | 없음 | 없음 | 없음 | 의존성·Q클래스 |
+| 읽기 쉬움 | 조건 2~3개까지 좋음 | 좋음 | 조건이 늘면 나빠짐 | 좋음 |
+| 적합한 곳 | 단순 조회 | 고정된 복잡 쿼리 | 검색 조건 몇 개 | 검색·통계 화면이 많은 프로젝트 |
+
+- 수업 규모 게시판: 쿼리 메서드 + Specification으로 충분
+- 실무 채용 공고에서 자주 보이는 것: QueryDSL → 읽을 수 있는 수준은 필요
+
+---
+
+### 6. 핵심 정리
+
+| 주제 | 기억할 것 |
+|---|---|
+| 동적 쿼리 | 입력된 조건만 `WHERE`에 넣기, 문자열 이어 붙이기 금지 |
+| Specification | `JpaSpecificationExecutor` + 조건 블록 + `Specification.allOf()` |
+| QueryDSL | Q클래스로 컴파일 시 오류 발견, `where()`는 `null` 조건 무시 |
+| 공통 | 값은 바인딩 파라미터로 전달, `%검색어%`는 인덱스 사용 불가 |
+
+---
+
+### 확인 질문
+
+QueryDSL `where(keyword(null), createdFrom(LocalDate.of(2026, 11, 1)), createdTo(null))`이 만드는 `WHERE` 조건은?
+
+<details>
+<summary>정답 보기</summary>
+
+- `where a.created_at >= '2026-11-01 00:00:00'` 하나만 남음
+- `keyword(null)`, `createdTo(null)`은 `null`을 반환하고, `where()`는 `null` 조건을 건너뜀
+
+</details>
+
+---
+
+## 26부 로깅 · Spring 심화 Week12
+
+> Spring 심화 노트를 그대로 수록 (제목 단계만 이 문서 구조에 맞게 조정)
+> 이 부의 장 번호는 원문 번호이며 이 부 안에서만 유효, `수업 노트 WeekNN`은 1~14부의 주차, 그 외 `WeekNN`은 Spring 심화 주차
+
+- **이어지는 수업 노트**: Week08 `@Slf4j`·`log.info()`, Week13 필터·인터셉터, Spring 심화 Week04 전역 예외 처리
+- **예제 기준**: `articleProjectC`의 서비스 로그, SQL 로그, 요청별 추적 ID
+- **표기 규칙**: 코드는 직접 실행하지 않은 예시이며 결과는 모두 `예상 결과 (실행 전)`
+
+---
+
+### 1. 한눈에 보는 내용
+
+| 구분 | 내용 |
+|---|---|
+| 구조 | SLF4J(사용하는 API)와 Logback(실제 출력) |
+| 레벨 | TRACE·DEBUG·INFO·WARN·ERROR, 패키지별 설정 |
+| 작성법 | `{}` 자리 표시자, 예외 로그 |
+| 파일 로그 | 파일 저장, 롤링(크기·날짜별 분리) |
+| 요청 추적 | MDC로 요청마다 ID 붙이기 |
+
+---
+
+### 2. 왜 `System.out.println` 대신 로그인가
+
+> **쉬운 정의:** 로그는 "언제, 어느 클래스에서, 얼마나 중요한 일이 있었는지"를 남기는 서버의 일기장
+
+| 구분 | `System.out.println` | 로그 (`log.info`) |
+|---|---|---|
+| 시간·스레드·클래스 | 없음 | 자동으로 붙음 |
+| 중요도 구분 | 불가 | 레벨로 구분 |
+| 운영에서 끄기 | 코드 삭제 | 설정만 변경 |
+| 파일 저장 | 직접 구현 | 설정만 추가 |
+
+- 수업 노트 Week12의 `System.out.println(keyword)` 같은 확인 코드는 실무에서 `log.debug()`로 대체
+
+---
+
+### 3. SLF4J와 Logback
+
+> **쉬운 정의:** 코드는 "로그 남겨 줘"라는 공통 창구(SLF4J)에만 말하고, 실제로 화면·파일에 쓰는 일은 뒤에 있는 구현체(Logback)가 하는 구조
+
+- **SLF4J**: 로그 API(인터페이스) → 코드가 의존하는 대상
+- **Logback**: SLF4J 구현체 → Spring Boot 기본 포함 (`spring-boot-starter-logging`)
+- 구현체를 바꿔도(예: Log4j2) 코드 수정 없음
+
+```java
+@Slf4j          // Lombok: private static final Logger log = LoggerFactory.getLogger(ArticleService.class);
+@Service
+public class ArticleService { ... }
+```
+
+---
+
+### 4. 로그 레벨
+
+> **쉬운 정의:** 로그마다 "얼마나 중요한가" 등급을 붙이고, 설정한 등급 이상만 출력하는 필터
+
+| 레벨 | 용도 | 예 |
+|---|---|---|
+| `TRACE` | 아주 자세한 흐름 | SQL 바인딩 값 |
+| `DEBUG` | 개발 중 확인용 | 검색 조건, 분기 결과 |
+| `INFO` | 정상 동작의 중요한 사건 | 서버 시작, 글 저장 완료 |
+| `WARN` | 문제는 아니지만 주의 | 재시도 발생, 느린 요청 |
+| `ERROR` | 처리 실패, 확인 필요 | 예상하지 못한 예외 |
+
+- 순서: `TRACE < DEBUG < INFO < WARN < ERROR`, 기본 레벨 `INFO` → `DEBUG`·`TRACE`는 출력되지 않음
+
+```yaml
+# application.yml
+logging:
+  level:
+    root: info
+    com.dongyang.articleProjectC: debug        # 내 코드는 debug까지
+    org.hibernate.SQL: debug                   # 실행 SQL
+    org.hibernate.orm.jdbc.bind: trace         # SQL 바인딩 값 (Hibernate 6)
+```
+
+**아주 간단한 핵심 예시**
+
+```java
+public Long create(ArticleDTO dto) {
+    log.debug("글 저장 요청: title={}", dto.getTitle());
+    Long id = articleRepository.save(dto.toEntity()).getId();
+    log.info("글 저장 완료: id={}", id);
+    return id;
+}
+```
+
+**예상 결과 (실행 전)**: 위 설정에서 `create()` 호출
+
+```text
+2026-12-03T10:15:30.120+09:00 DEBUG 8123 --- [nio-8080-exec-1] c.d.a.service.ArticleService : 글 저장 요청: title=첫 글
+2026-12-03T10:15:30.180+09:00 DEBUG 8123 --- [nio-8080-exec-1] org.hibernate.SQL : insert into article (content,title) values (?,?)
+2026-12-03T10:15:30.190+09:00  INFO 8123 --- [nio-8080-exec-1] c.d.a.service.ArticleService : 글 저장 완료: id=7
+```
+
+**그 결과가 나온 이유**
+
+- `com.dongyang.articleProjectC` 패키지 레벨이 `debug` → `log.debug()`도 출력
+- `org.hibernate.SQL`이 `debug` → Hibernate가 SQL을 로그로 남김
+- 형식: 시간, 레벨, 프로세스 ID, 스레드 이름, 클래스(줄임), 메시지
+
+**주의점**
+
+- `spring.jpa.show-sql=true`는 `System.out`으로 출력 → 레벨·파일 설정을 따르지 않으므로 `org.hibernate.SQL` 로그 레벨 방식 권장
+- 운영에서 `root: debug`는 로그 양이 폭증 → 운영은 `info`, 필요할 때만 특정 패키지를 잠시 낮춤
+
+---
+
+### 5. 로그 작성법
+
+#### 5.1 `{}` 자리 표시자
+
+```java
+log.debug("검색: keyword=" + keyword + ", page=" + page);   // 레벨이 꺼져 있어도 문자열 연결 실행
+log.debug("검색: keyword={}, page={}", keyword, page);       // 레벨이 꺼져 있으면 문자열 생성 안 함
+```
+
+- `{}` 방식: 출력할 때만 값을 끼워 넣음 → 불필요한 연산 없음
+
+#### 5.2 예외 로그
+
+```java
+try {
+    fileService.save(file);
+} catch (IOException e) {
+    log.error("파일 저장 실패: name={}", file.getOriginalFilename(), e);   // 예외는 마지막 인자
+}
+```
+
+**예상 결과 (실행 전)**: 메시지 한 줄 + 예외 스택 트레이스 전체 출력
+
+- 마지막 인자가 예외 객체면 `{}`에 쓰이지 않고 스택 트레이스로 출력
+- `log.error("실패: " + e.getMessage())`는 스택 트레이스가 없어 원인 위치를 찾기 어려움
+
+#### 5.3 남기면 안 되는 값
+
+- 비밀번호, JWT·세션 토큰, 카드 번호, 주민등록번호
+- DTO를 통째로 로그에 남기면 `toString()`에 비밀번호 필드가 포함될 수 있음 → Lombok `@ToString.Exclude`로 제외
+- 개인정보(이메일·전화번호)는 필요하면 일부 가림 (`ma***@...`)
+
+---
+
+### 6. 파일 로그와 롤링
+
+> **쉬운 정의:** 로그를 파일에 저장하되, 파일 하나가 끝없이 커지지 않도록 크기·날짜별로 잘라 보관하는 설정
+
+```yaml
+logging:
+  file:
+    name: logs/article.log                 # 저장 위치
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB                  # 10MB가 넘으면 새 파일
+      max-history: 30                      # 30일 지난 파일 삭제
+      file-name-pattern: logs/article-%d{yyyy-MM-dd}.%i.log
+```
+
+**예상 결과 (실행 전)**: `logs/article.log`에 기록, 날짜가 바뀌거나 10MB를 넘으면 `logs/article-2026-12-03.0.log`처럼 분리
+
+- 더 세밀한 설정(레벨별 파일 분리, JSON 형식 출력)은 `src/main/resources/logback-spring.xml` 작성
+- `logs/` 폴더는 `.gitignore`에 추가
+
+---
+
+### 7. MDC로 요청 추적
+
+> **쉬운 정의:** 요청 하나에 번호표를 붙여, 동시에 들어온 여러 요청의 로그가 섞여도 같은 번호끼리 모아 볼 수 있게 하는 방법
+
+**MDC (Mapped Diagnostic Context)**: 현재 스레드에 키·값을 저장해 두고 로그 출력 형식에서 꺼내 쓰는 SLF4J 기능
+
+```java
+@Component
+public class RequestIdFilter extends OncePerRequestFilter {
+
+    // 요청마다 짧은 ID를 만들어 MDC에 저장, 요청이 끝나면 삭제
+    @Override
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
+                                    FilterChain chain) throws ServletException, IOException {
+        String requestId = UUID.randomUUID().toString().substring(0, 8);
+        MDC.put("requestId", requestId);
+        response.setHeader("X-Request-Id", requestId);
+        try {
+            chain.doFilter(request, response);
+        } finally {
+            MDC.clear();   // 스레드는 재사용되므로 반드시 정리
+        }
+    }
+}
+```
+
+```yaml
+logging:
+  pattern:
+    level: "%5p [%X{requestId:-}]"   # 레벨 옆에 requestId 출력, 없으면 빈칸
+```
+
+**예상 결과 (실행 전)**: 동시에 두 요청이 들어와도 ID로 구분
+
+```text
+ INFO [3f9a1c2e] ... ArticleService : 글 저장 완료: id=7
+ INFO [b71d004a] ... ArticleService : 검색: keyword=점심
+ WARN [3f9a1c2e] ... FileService    : 첨부파일 용량 초과
+```
+
+**그 결과가 나온 이유**
+
+- 필터가 모든 요청의 맨 앞에서 ID를 MDC에 저장 (수업 노트 Week13 Filter)
+- 같은 요청을 처리하는 동안 같은 스레드이므로 서비스·Repository 로그에도 같은 ID 출력
+- `finally`에서 삭제하지 않으면 스레드 풀에서 재사용된 스레드에 이전 요청 ID가 남음
+
+**주의점**
+
+- `@Async`처럼 다른 스레드로 넘어가면 MDC 값이 전달되지 않음 → `TaskDecorator`로 복사 필요
+- 오류 응답 바디에 `requestId`를 넣으면 사용자 문의 시 로그를 바로 찾을 수 있음 (Spring 심화 Week04 `ErrorResponse`)
+
+---
+
+### 8. 핵심 정리
+
+| 주제 | 기억할 것 |
+|---|---|
+| 구조 | 코드는 SLF4J, 출력은 Logback, `@Slf4j`로 사용 |
+| 레벨 | 기본 `INFO`, 패키지별 `logging.level.패키지` |
+| SQL 로그 | `org.hibernate.SQL: debug`, `show-sql`보다 권장 |
+| 작성법 | `{}` 자리 표시자, 예외는 마지막 인자, 민감 정보 금지 |
+| 파일 | `logging.file.name` + 롤링 정책 |
+| MDC | 필터에서 요청 ID 저장, `finally`에서 정리 |
+
+---
+
+### 확인 질문
+
+`logging.level.root: info`이고 다른 설정이 없을 때, 서비스의 `log.debug("검색: keyword={}", keyword)`는 출력되는지?
+
+<details>
+<summary>정답 보기</summary>
+
+- 출력되지 않음 → `DEBUG`는 `INFO`보다 낮은 레벨
+- 출력하려면 `logging.level.com.dongyang.articleProjectC: debug` 추가
+- `{}` 방식이라 출력되지 않을 때는 문자열도 만들어지지 않음
+
+</details>
+
+---
+
+## 27부 API 문서화 · Spring 심화 Week13
+
+> Spring 심화 노트를 그대로 수록 (제목 단계만 이 문서 구조에 맞게 조정)
+> 이 부의 장 번호는 원문 번호이며 이 부 안에서만 유효, `수업 노트 WeekNN`은 1~14부의 주차, 그 외 `WeekNN`은 Spring 심화 주차
+
+- **이어지는 수업 노트**: Week13 REST 컨트롤러·CORS(프론트 5173 포트), Spring 심화 Week02 Security·JWT, Week04 예외 응답, Week10 페이징
+- **예제 기준**: `articleProjectC` 게시글 REST API (`/api/articles`)
+- **표기 규칙**: 코드는 직접 실행하지 않은 예시이며 결과는 모두 `예상 결과 (실행 전)`
+
+---
+
+### 1. 한눈에 보는 내용
+
+| 구분 | 내용 |
+|---|---|
+| 개념 | OpenAPI 명세, Swagger UI |
+| 설정 | springdoc-openapi 의존성 하나로 자동 문서 |
+| 설명 추가 | `@Tag`, `@Operation`, `@ApiResponse`, `@Schema`, `@Parameter` |
+| 실무 설정 | JWT 인증 버튼, Security 허용 경로, 운영 환경 비공개 |
+
+---
+
+### 2. API 문서가 필요한 이유
+
+> **쉬운 정의:** 프론트엔드 개발자가 "어느 주소로, 무엇을 보내면, 무엇이 돌아오는지"를 코드를 열지 않고 알 수 있게 정리한 설명서
+
+- REST API를 만들면 화면(프론트엔드)은 다른 사람·다른 프로젝트가 담당하는 경우가 많음 (수업 노트 Week13 CORS 예제)
+- 문서를 손으로 쓰면 코드가 바뀔 때 문서가 따라가지 못함 → 코드에서 자동 생성
+
+**용어**
+
+- **OpenAPI**: REST API를 설명하는 표준 형식(JSON·YAML), 경로·매개변수·요청·응답 구조를 기술
+- **Swagger UI**: OpenAPI 명세를 웹 화면으로 보여 주고, 화면에서 API를 직접 호출해 볼 수 있는 도구
+- **springdoc-openapi**: Spring 컨트롤러를 분석해 OpenAPI 명세와 Swagger UI를 자동으로 만들어 주는 라이브러리
+
+---
+
+### 3. 설정과 기본 동작
+
+```groovy
+dependencies {
+    // Spring Boot 버전에 맞는 springdoc 버전 확인 (Boot 3.4 → 2.8.x)
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.0'
+}
+```
+
+**아주 간단한 핵심 예시**: 의존성만 추가하고 아래 컨트롤러 실행
+
+```java
+@RestController
+@RequestMapping("/api/articles")
+@RequiredArgsConstructor
+public class ArticleApiController {
+    private final ArticleService articleService;
+
+    @GetMapping("/{id}")
+    public ArticleResponse show(@PathVariable Long id) {
+        return articleService.show(id);
+    }
+
+    @PostMapping
+    public ResponseEntity<ArticleResponse> create(@RequestBody @Valid ArticleRequest req) { ... }
+}
+```
+
+**예상 결과 (실행 전)**
+
+- `http://localhost:8080/swagger-ui/index.html` → `article-api-controller` 아래 `GET /api/articles/{id}`, `POST /api/articles` 표시
+- `http://localhost:8080/v3/api-docs` → 같은 내용의 OpenAPI JSON
+
+**그 결과가 나온 이유**
+
+- springdoc이 시작할 때 `@RestController`의 매핑 어노테이션·매개변수·반환 타입을 분석
+- `ArticleRequest`의 `@NotBlank`·`@Size` 같은 검증 어노테이션도 문서의 필수·길이 조건으로 반영
+- 설명 문구가 없으므로 클래스 이름·메서드 이름이 그대로 표시 → 4장에서 설명 추가
+
+**Swagger UI 사용 순서**
+
+1. API 항목 클릭 → **Try it out**
+2. 매개변수·요청 바디 입력 → **Execute**
+3. 실제 요청 URL(curl), 응답 코드, 응답 바디 확인 → Postman 없이 테스트 가능
+
+---
+
+### 4. 설명 추가하기
+
+> **쉬운 정의:** 자동 문서에 "이 API는 무엇을 하는지, 어떤 응답이 올 수 있는지"를 사람이 읽을 문장으로 덧붙이는 어노테이션
+
+```java
+@Tag(name = "게시글", description = "게시글 조회·작성 API")
+@RestController
+@RequestMapping("/api/articles")
+public class ArticleApiController {
+
+    @Operation(summary = "게시글 단건 조회", description = "id로 게시글 1개 조회")
+    @ApiResponse(responseCode = "200", description = "조회 성공")
+    @ApiResponse(responseCode = "404", description = "글 없음",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @GetMapping("/{id}")
+    public ArticleResponse show(@Parameter(description = "게시글 id", example = "1")
+                                @PathVariable Long id) { ... }
+
+    @Operation(summary = "게시글 목록", description = "최신순 페이징 조회")
+    @GetMapping
+    public Page<ArticleResponse> list(@ParameterObject Pageable pageable) { ... }
+}
+```
+
+```java
+@Schema(description = "게시글 작성 요청")
+public record ArticleRequest(
+        @Schema(description = "제목", example = "오늘 점심 메뉴")
+        @NotBlank String title,
+
+        @Schema(description = "내용", example = "학식 돈가스", maxLength = 1000)
+        @Size(max = 1000) String content) {}
+```
+
+| 어노테이션 | 붙이는 곳 | 역할 |
+|---|---|---|
+| `@Tag` | 컨트롤러 | API 묶음 이름 |
+| `@Operation` | 메서드 | 요약·설명 |
+| `@ApiResponse` | 메서드 | 응답 코드별 설명·바디 형식 |
+| `@Parameter` | 매개변수 | 경로·쿼리 값 설명, 예시 |
+| `@Schema` | DTO·필드 | 필드 설명, 예시 값 |
+| `@ParameterObject` | `Pageable` 등 객체 매개변수 | 필드를 `page`, `size`, `sort` 쿼리 파라미터로 펼쳐 표시 |
+
+**예상 결과 (실행 전)**: Swagger UI에 `게시글` 묶음, `게시글 단건 조회` 요약, `404` 응답 형식(`code`, `message`), 요청 바디 예시 `{"title": "오늘 점심 메뉴", "content": "학식 돈가스"}` 표시
+
+**주의점**
+
+- 어노테이션이 많아지면 컨트롤러 코드가 길어짐 → 꼭 필요한 설명(요약, 오류 응답, 예시 값) 위주로
+- 응답에 Entity를 직접 반환하면 연관관계·내부 필드까지 문서에 노출 → 응답 DTO 사용 (Spring 심화 Week04)
+
+---
+
+### 5. 실무 설정
+
+#### 5.1 전체 정보와 JWT 인증 버튼
+
+```java
+@Configuration
+@SecurityScheme(name = "bearerAuth", type = SecuritySchemeType.HTTP,
+                scheme = "bearer", bearerFormat = "JWT")
+public class OpenApiConfig {
+
+    // 문서 상단 제목·버전, 모든 API에 bearerAuth 적용
+    @Bean
+    public OpenAPI openAPI() {
+        return new OpenAPI()
+                .info(new Info().title("Article API").version("v1"))
+                .addSecurityItem(new SecurityRequirement().addList("bearerAuth"));
+    }
+}
+```
+
+- Swagger UI 오른쪽 위 **Authorize** 버튼 → 토큰 입력 → 이후 요청에 `Authorization: Bearer 토큰` 자동 포함 (Spring 심화 Week02 JWT)
+
+#### 5.2 Spring Security 허용 경로
+
+```java
+// SecurityConfig 안: 문서 경로는 로그인 없이 접근 (개발 환경)
+.requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
+```
+
+- 허용하지 않으면 Swagger UI 접속 시 로그인 페이지로 이동하거나 `401`
+
+#### 5.3 운영 환경에서 숨기기
+
+```yaml
+# application-prod.yml
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+```
+
+- 운영 서버에 문서가 공개되면 전체 API 구조가 외부에 노출 → 운영에서는 끄거나 관리자만 접근
+- 프로파일별 설정 파일 활용 (Spring 심화 Week07 설정 우선순위)
+
+---
+
+### 6. 다른 방식과 비교
+
+| 구분 | springdoc (Swagger) | Spring REST Docs |
+|---|---|---|
+| 문서 생성 방식 | 실행 중인 코드를 분석 | 테스트가 통과해야 문서 조각 생성 |
+| 장점 | 설정이 쉽고 화면에서 바로 호출 | 문서와 실제 동작이 항상 일치, 컨트롤러 코드 깔끔 |
+| 단점 | 설명 어노테이션이 컨트롤러에 섞임 | 테스트 작성 필수, 설정이 복잡 |
+| 적합한 곳 | 학습·소규모·빠른 협업 | 테스트 문화가 있는 팀 |
+
+- REST Docs는 MockMvc 테스트 기반 (Spring 심화 Week03)
+
+---
+
+### 7. 핵심 정리
+
+| 주제 | 기억할 것 |
+|---|---|
+| 개념 | OpenAPI = 명세 형식, Swagger UI = 화면, springdoc = 자동 생성 |
+| 주소 | `/swagger-ui/index.html`, `/v3/api-docs` |
+| 설명 | `@Tag`·`@Operation`·`@ApiResponse`·`@Schema`, `Pageable`은 `@ParameterObject` |
+| 인증 | `@SecurityScheme` + Authorize 버튼 |
+| 보안 | Security에서 문서 경로 허용, 운영에서는 비공개 |
+
+---
+
+### 확인 질문
+
+springdoc 의존성을 추가했는데 Swagger UI 주소에 접속하면 로그인 페이지로 이동한다. 원인과 해결 방법은?
+
+<details>
+<summary>정답 보기</summary>
+
+- 원인: Spring Security가 `/swagger-ui/**`, `/v3/api-docs/**`도 인증이 필요한 경로로 처리
+- 해결: `SecurityConfig`에서 두 경로를 `permitAll()`로 허용 (운영 환경에서는 문서를 끄거나 관리자만 허용)
 
 </details>

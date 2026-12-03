@@ -334,4 +334,5 @@ public record WeatherResponse(String city, double temperature) {}
 ---
 
 - **이전**: [Week08 · AOP 심화](Week08_AOP.md)
+- **다음**: [Week10 · 페이징·정렬](Week10_Paging.md)
 - **전체 정리**: [백엔드 실무 Week01~13 + Spring 심화 통합 정리](../Week01~13+Spring심화.md)
