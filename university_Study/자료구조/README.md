@@ -28,7 +28,7 @@
 
 ## 자료구조 심화
 
-수업에서 다루지 않았거나 짧게 지나간 핵심 자료구조 4개, 번호 순서가 추천 학습 순서 (C 예제 + Java 컬렉션 대응표)
+수업에서 다루지 않았거나 짧게 지나간 핵심 자료구조·알고리즘 8개, 번호 순서가 추천 학습 순서 (C 예제 + Java 대응, Week05부터 코딩테스트 문제 포함)
 
 | 순서 | 주제 | 핵심 내용 | 이어지는 수업 주차 |
 |---|---|---|---|
@@ -36,3 +36,7 @@
 | [Week02](DataStructure_Advanced/Week02_Queue.md) | 큐 | FIFO, 원형 큐, 덱 | Week09·10·11 |
 | [Week03](DataStructure_Advanced/Week03_Hash_Table.md) | 해시 테이블 | 해시 함수, 체이닝, 선형 조사, 적재율 | Week06·10 |
 | [Week04](DataStructure_Advanced/Week04_Graph_BFS.md) | 그래프 표현과 BFS | 인접 행렬·리스트, BFS, 최단 경로 | Week03·09 |
+| [Week05](DataStructure_Advanced/Week05_Dynamic_Programming.md) | 동적 계획법 | 메모이제이션·타뷸레이션, 배낭, LIS, 동전 | Week03·04 |
+| [Week06](DataStructure_Advanced/Week06_Dijkstra_Union_Find.md) | 다익스트라·유니온 파인드 | 최단 경로, 우선순위 큐, 연결 요소, Kruskal 구현 | Week03·11 |
+| [Week07](DataStructure_Advanced/Week07_Topological_Sort_Two_Pointers.md) | 위상 정렬·투 포인터 | 진입 차수, 구간 합, 슬라이딩 윈도우 | Week06·09 |
+| [Week08](DataStructure_Advanced/Week08_Counting_Radix_Sort.md) | 계수·기수 정렬 | 비교 없는 정렬, 안정 정렬, 최빈값 | Week12·13·14 |

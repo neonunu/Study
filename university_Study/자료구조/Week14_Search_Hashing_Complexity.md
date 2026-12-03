@@ -212,6 +212,7 @@ int sum_array(const int a[], int n) {
 | 합병 정렬 | `O(n log n)` | `O(n log n)` | `O(n log n)` | 보조 배열 `O(n)` |
 | 힙 정렬 | `O(n log n)` | `O(n log n)` | `O(n log n)` | 추가 메모리 거의 없음 |
 
+- 비교 없이 `O(n)`에 정렬하는 계수·기수 정렬: [자료구조 심화 Week08](DataStructure_Advanced/Week08_Counting_Radix_Sort.md)
 - 정렬별 코드와 추적: [Week05 선택](Week05_Stepwise_Selection_Sort.md), [Week12 버블·삽입·퀵](Week12_Bubble_Insertion_Quick_Sort.md), [Week13 합병·힙](Week13_Merge_Heap_Sort.md)
 
 ---
