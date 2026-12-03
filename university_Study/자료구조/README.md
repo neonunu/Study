@@ -1,0 +1,37 @@
+# 자료구조
+
+컴퓨팅 사고와 알고리즘 기초부터 분할정복·그리디·재귀, 탐색과 성능 분석, 스택·트리·힙, 정렬까지의 주차별 강의 정리 (C 실습 중심)
+
+## 전체 정리
+
+- [자료구조 Week01~13 통합 정리](Week01~13.md): 13주 내용을 학습 순서대로 합친 문서
+
+## 주차별 정리
+
+| 주차 | 핵심 주제 |
+|---|---|
+| [Week01](Week01.md) | 컴퓨팅 사고: 문제 분해·패턴 인식·추상화·알고리즘 설계 |
+| [Week02](Week02.md) | 알고리즘 조건·표현, 설계 방법론, 배열, C 함수 |
+| [Week03 개념](Week03_Concept.md) | 분할정복, 그리디, 최소 비용 신장 트리(Kruskal), 백트래킹 |
+| [Week03 실습](Week03_Lab.md) | 성적 함수, Kruskal, 거스름돈, 미로 찾기, 배수 찾기 (C·Python) |
+| [Week04](Week04.md) | 재귀: 팩토리얼, 수열, 피보나치, 유클리드, 하노이 탑 |
+| [Week05](Week05.md) | 단계적 개선, 선택 정렬, k번째 수 찾기 |
+| [Week06](Week06.md) | 순차·이진 탐색, 시간 복잡도, 빅오 표기법 |
+| [Week07](Week07.md) | 이차원 배열, 홀수 차수 마방진 |
+| Week08 | 중간고사 |
+| [Week09](Week09.md) | 상태 전이도 계산기, 스택, 후위표기식, 회문, DFS |
+| [Week10](Week10.md) | 이진 트리 순회, 이진 탐색 트리(BST) |
+| [Week11](Week11.md) | 힙, 우선순위 큐 |
+| [Week12](Week12.md) | 버블·삽입·퀵 정렬, 성능 비교 |
+| [Week13](Week13.md) | 합병·힙 정렬, 정렬 비교, `qsort` |
+
+## 자료구조 심화
+
+수업에서 다루지 않았거나 짧게 지나간 핵심 자료구조 4개, 번호 순서가 추천 학습 순서 (C 예제 + Java 컬렉션 대응표)
+
+| 순서 | 주제 | 핵심 내용 | 이어지는 수업 주차 |
+|---|---|---|---|
+| [Week01](DataStructure_Advanced/Week01_Linked_List.md) | 연결 리스트 | 노드·링크, 삽입·삭제·해제, 배열과 비교 | Week02·05·10 |
+| [Week02](DataStructure_Advanced/Week02_Queue.md) | 큐 | FIFO, 원형 큐, 덱 | Week09·10·11 |
+| [Week03](DataStructure_Advanced/Week03_Hash_Table.md) | 해시 테이블 | 해시 함수, 체이닝, 선형 조사, 적재율 | Week06·10 |
+| [Week04](DataStructure_Advanced/Week04_Graph_BFS.md) | 그래프 표현과 BFS | 인접 행렬·리스트, BFS, 최단 경로 | Week03·09 |
