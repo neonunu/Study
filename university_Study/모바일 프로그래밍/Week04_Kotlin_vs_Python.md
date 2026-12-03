@@ -1,3 +1,5 @@
+# Week04 Kotlin과 Python 비교
+
 ## 파이썬과 한눈에 비교
 
 | Kotlin | Python에서 가까운 표현 | 기억할 점 |
@@ -192,3 +194,9 @@ for fruit in mutable_fruits:
 for name, score in scores.items():
     print(f"{name} scored {score}")
 ```
+
+---
+
+- **이전**: [Week03 · Kotlin 변수와 함수](Week03_Kotlin_Variables_Functions.md)
+- **다음**: [Week05 · 구구단·인사말 앱](Week05_Android_Gugudan_Greeting.md)
+- **전체 정리**: [모바일 프로그래밍 Week02~14 통합 정리](Week02~14.md)

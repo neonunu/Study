@@ -400,3 +400,9 @@ git push --set-upstream origin week07/shopping-cart
 6. `lateinit` 변수에 값이 들어가기 전에 접근하면 어떻게 되는가?
 7. 짧은 클릭과 긴 클릭은 각각 어떤 리스너로 처리하는가?
 8. 기능 브랜치를 통합할 때 `DataModels.kt`에서 충돌이 발생하는 이유는 무엇인가?
+
+---
+
+- **이전**: [Week05 · 구구단·인사말 앱](Week05_Android_Gugudan_Greeting.md)
+- **다음**: [Week09 · 멀티 모드 앱과 ListView](Week09_Multi_Mode_ListView.md)
+- **전체 정리**: [모바일 프로그래밍 Week02~14 통합 정리](Week02~14.md)

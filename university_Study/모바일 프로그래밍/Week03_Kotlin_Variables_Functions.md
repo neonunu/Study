@@ -1,3 +1,5 @@
+# Week03 Kotlin 변수와 함수
+
 ## 1. 변수 선언: `val`과 `var`
 
 | 키워드 | 의미 | 다시 대입할 수 있나요? |
@@ -163,3 +165,9 @@ My name is Park and I'm 19 years old
 ```
 
 Android 앱에서 실행할 때는 `MainActivity`의 `onCreate()`에서 `week03Variables()`와 `week03Functions()`를 호출합니다. `println()` 결과는 앱 화면이 아닌 Android Studio의 **Logcat**에서 확인할 수 있습니다. Logcat 검색창에 `tag:System.out`을 입력해 보세요.
+
+---
+
+- **이전**: [Week02 · Kotlin 소개와 Git](Week02_Kotlin_Intro_Git.md)
+- **다음**: [Week04 · Kotlin과 Python 비교](Week04_Kotlin_vs_Python.md)
+- **전체 정리**: [모바일 프로그래밍 Week02~14 통합 정리](Week02~14.md)

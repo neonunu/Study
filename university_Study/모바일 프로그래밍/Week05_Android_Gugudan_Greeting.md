@@ -623,3 +623,9 @@ class MainActivity : AppCompatActivity() {
 - 검색 태그: `KotlinWeek05App`
 - 출력 코드: `Log.d("KotlinWeek05App", greeting)`
 - 버튼 클릭 시 화면 출력과 동일한 인사말 확인
+
+---
+
+- **이전**: [Week04 · Kotlin과 Python 비교](Week04_Kotlin_vs_Python.md)
+- **다음**: [Week07 · ListView와 Git 브랜치](Week07_ListView_Git_Branch.md)
+- **전체 정리**: [모바일 프로그래밍 Week02~14 통합 정리](Week02~14.md)

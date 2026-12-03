@@ -342,3 +342,8 @@ git add .
 git commit -m "first commit"
 git push -u origin main
 ```
+
+---
+
+- **다음**: [Week03 · Kotlin 변수와 함수](Week03_Kotlin_Variables_Functions.md)
+- **전체 정리**: [모바일 프로그래밍 Week02~14 통합 정리](Week02~14.md)
