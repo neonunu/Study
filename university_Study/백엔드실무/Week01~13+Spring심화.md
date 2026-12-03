@@ -1,6 +1,8 @@
-# 백엔드 실무 Week01~13 통합 정리
+# 백엔드 실무 Week01~13 + Spring 심화 통합 정리
 
 웹 통신의 기초부터 Servlet·JSP·JDBC를 거쳐 Spring Boot·JPA 게시판, 필터·AOP·REST까지, 13주 동안 배운 내용을 학습 순서대로 한 문서에 통합한 정리
+
+15~23부는 수업 이후 신입 백엔드 개발자 수준을 목표로 정리한 Spring 심화 9개 주제 (`Spring_Advanced` 폴더 원문)
 
 > 이 버전은 기존 내용을 그대로 유지하면서, 처음 배우는 사람이 개념의 역할을 먼저 이해할 수 있도록 주요 용어 아래에 `쉬운 정의`를 추가한 학습용 버전입니다.
 
@@ -129,6 +131,90 @@
   - [74. 예상 문제](#74-예상-문제)
   - [75. 최종 체크리스트](#75-최종-체크리스트)
   - [76. 한눈에 보는 핵심](#76-한눈에-보는-핵심)
+- [15부 Spring Data JPA 심화 · Spring 심화 Week01](#15부-spring-data-jpa-심화--spring-심화-week01)
+  - [1. 한눈에 보는 내용](#1-한눈에-보는-내용)
+  - [2. 연관관계 매핑](#2-연관관계-매핑)
+  - [3. 로딩 전략과 N+1 문제](#3-로딩-전략과-n1-문제)
+  - [4. 영속성 전이와 고아 객체](#4-영속성-전이와-고아-객체)
+  - [5. JPQL과 `@Query`](#5-jpql과-query)
+  - [6. JPA Auditing](#6-jpa-auditing)
+  - [7. OSIV](#7-osiv)
+  - [8. 핵심 정리](#8-핵심-정리)
+  - [확인 질문](#확인-질문)
+- [16부 Spring Security · Spring 심화 Week02](#16부-spring-security--spring-심화-week02)
+  - [1. 한눈에 보는 내용](#1-한눈에-보는-내용-1)
+  - [2. Spring Security 구조](#2-spring-security-구조)
+  - [3. 인증 흐름](#3-인증-흐름)
+  - [4. 인가](#4-인가)
+  - [5. 로그인 방식](#5-로그인-방식)
+  - [6. CSRF·CORS 설정](#6-csrfcors-설정)
+  - [7. 핵심 정리](#7-핵심-정리)
+  - [확인 질문](#확인-질문-1)
+- [17부 테스트 · Spring 심화 Week03](#17부-테스트--spring-심화-week03)
+  - [1. 한눈에 보는 내용](#1-한눈에-보는-내용-2)
+  - [2. 테스트가 필요한 이유](#2-테스트가-필요한-이유)
+  - [3. JUnit5 기본](#3-junit5-기본)
+  - [4. AssertJ](#4-assertj)
+  - [5. Mockito로 서비스 단위 테스트](#5-mockito로-서비스-단위-테스트)
+  - [6. `@WebMvcTest` + MockMvc](#6-webmvctest--mockmvc)
+  - [7. `@DataJpaTest`](#7-datajpatest)
+  - [8. `@SpringBootTest`와 테스트 롤백](#8-springboottest와-테스트-롤백)
+  - [9. 핵심 정리](#9-핵심-정리)
+  - [확인 질문](#확인-질문-2)
+- [18부 Spring MVC 심화 · Spring 심화 Week04](#18부-spring-mvc-심화--spring-심화-week04)
+  - [1. 한눈에 보는 내용](#1-한눈에-보는-내용-3)
+  - [2. 요청 처리 전체 흐름](#2-요청-처리-전체-흐름)
+  - [3. 예외 처리 3단계](#3-예외-처리-3단계)
+  - [4. 검증 심화](#4-검증-심화)
+  - [5. `ResponseEntity` 헤더와 파일 다운로드](#5-responseentity-헤더와-파일-다운로드)
+  - [6. 핵심 정리](#6-핵심-정리)
+  - [확인 질문](#확인-질문-3)
+- [19부 트랜잭션 심화 · Spring 심화 Week05](#19부-트랜잭션-심화--spring-심화-week05)
+  - [1. 한눈에 보는 내용](#1-한눈에-보는-내용-4)
+  - [2. 물리 트랜잭션과 논리 트랜잭션](#2-물리-트랜잭션과-논리-트랜잭션)
+  - [3. 전파 (Propagation)](#3-전파-propagation)
+  - [4. 롤백 규칙과 readOnly](#4-롤백-규칙과-readonly)
+  - [5. 격리 수준 (Isolation)](#5-격리-수준-isolation)
+  - [6. 동시 수정과 락](#6-동시-수정과-락)
+  - [7. 핵심 정리](#7-핵심-정리-1)
+  - [확인 질문](#확인-질문-4)
+- [20부 Spring Core 심화 · Spring 심화 Week06](#20부-spring-core-심화--spring-심화-week06)
+  - [1. 한눈에 보는 내용](#1-한눈에-보는-내용-5)
+  - [2. ApplicationContext](#2-applicationcontext)
+  - [3. Bean 등록 방식 2가지](#3-bean-등록-방식-2가지)
+  - [4. 같은 타입의 Bean이 여러 개일 때](#4-같은-타입의-bean이-여러-개일-때)
+  - [5. `@Profile`: 환경별 Bean](#5-profile-환경별-bean)
+  - [6. Bean 생명주기](#6-bean-생명주기)
+  - [7. 핵심 정리](#7-핵심-정리-2)
+  - [확인 질문](#확인-질문-5)
+- [21부 Spring Boot 심화 · Spring 심화 Week07](#21부-spring-boot-심화--spring-심화-week07)
+  - [1. 한눈에 보는 내용](#1-한눈에-보는-내용-6)
+  - [2. `@SpringBootApplication`](#2-springbootapplication)
+  - [3. 자동 설정 (Auto Configuration)](#3-자동-설정-auto-configuration)
+  - [4. starter와 실행 방식](#4-starter와-실행-방식)
+  - [5. 설정값 다루기](#5-설정값-다루기)
+  - [6. Actuator](#6-actuator)
+  - [7. 핵심 정리](#7-핵심-정리-3)
+  - [확인 질문](#확인-질문-6)
+- [22부 AOP 심화 · Spring 심화 Week08](#22부-aop-심화--spring-심화-week08)
+  - [1. 한눈에 보는 내용](#1-한눈에-보는-내용-7)
+  - [2. AOP 용어](#2-aop-용어)
+  - [3. Advice 5종](#3-advice-5종)
+  - [4. 포인트컷 표현식](#4-포인트컷-표현식)
+  - [5. 커스텀 어노테이션으로 적용](#5-커스텀-어노테이션으로-적용)
+  - [6. Aspect 순서와 한계](#6-aspect-순서와-한계)
+  - [7. 실무에서 쓰는 곳](#7-실무에서-쓰는-곳)
+  - [8. 핵심 정리](#8-핵심-정리-1)
+  - [확인 질문](#확인-질문-7)
+- [23부 Spring 부가 기능 · Spring 심화 Week09](#23부-spring-부가-기능--spring-심화-week09)
+  - [1. 한눈에 보는 내용](#1-한눈에-보는-내용-8)
+  - [2. 스케줄링 `@Scheduled`](#2-스케줄링-scheduled)
+  - [3. 비동기 `@Async`](#3-비동기-async)
+  - [4. 이벤트](#4-이벤트)
+  - [5. 캐시](#5-캐시)
+  - [6. 외부 API 호출 `RestClient`](#6-외부-api-호출-restclient)
+  - [7. 핵심 정리](#7-핵심-정리-4)
+  - [확인 질문](#확인-질문-8)
 
 ---
 
@@ -209,6 +295,26 @@ flowchart TD
 | Spring MVC 처리 흐름·ViewResolver | Week07, 08, 09 | 48장 |
 | Bean·계층 어노테이션 | Week08, 09 | 55장 |
 | `@Controller`·`@RestController` | Week07, 08, 09 | 56장 |
+
+#### 0.5 Spring 심화 학습 순서 (15~23부)
+
+```mermaid
+flowchart LR
+    A[JPA 심화] --> B[Security] --> C[테스트] --> D[MVC 심화] --> E[트랜잭션 심화]
+    E --> F[Core 심화] --> G[Boot 심화] --> H[AOP 심화] --> I[부가 기능]
+```
+
+| 순서 | 주제 | 이어지는 수업 주차 |
+| --- | --- | --- |
+| 15부 | 연관관계, N+1, fetch join, JPQL, Auditing, OSIV | Week09·10 |
+| 16부 | 필터 체인, 인증·인가, 세션·JWT·OAuth2, CSRF·CORS | Week06·13 |
+| 17부 | JUnit5, Mockito, MockMvc, `@DataJpaTest`, `@SpringBootTest` | Week10·13 |
+| 18부 | ArgumentResolver, MessageConverter, 전역 예외 처리, 검증 심화 | Week07·09·13 |
+| 19부 | 전파, 롤백 규칙, 격리 수준, 낙관적·비관적 락 | Week13 |
+| 20부 | ApplicationContext, 여러 Bean 주입, `@Profile`, 생명주기 | Week07·10 |
+| 21부 | 자동 설정, starter, `@ConfigurationProperties`, Actuator | Week08 |
+| 22부 | Advice 종류, 포인트컷, 커스텀 어노테이션, 프록시 한계 | Week13 |
+| 23부 | 스케줄링, 비동기, 이벤트, 캐시, `RestClient` | Week13 |
 
 ---
 
@@ -9947,3 +10053,3681 @@ Spring 요청       = DispatcherServlet → HandlerMapping → Controller → Vi
 DTO → Entity      = Repository가 Entity만 받기 때문에 변환
 Entity            = @Entity + @Id + @GeneratedValue + @Column
 ```
+
+---
+
+## 15부 Spring Data JPA 심화 · Spring 심화 Week01
+
+> Spring 심화 노트를 그대로 수록 (제목 단계만 이 문서 구조에 맞게 조정)
+> 이 부의 장 번호는 원문 번호이며 이 부 안에서만 유효, `수업 노트 WeekNN`은 1~14부의 주차, 그 외 `WeekNN`은 Spring 심화 주차
+
+- **이어지는 수업 노트**: Week09 Entity 작성, Week10 Repository·영속성 컨텍스트, Week12 변경 감지·페이징
+- **예제 기준**: 수업의 `articleProjectC` 게시판에 회원(`MemberEntity`)과 댓글(`CommentEntity`)을 추가한 구조
+- **Repository 변경**: 수업의 `CrudRepository` 대신 페이징·`@EntityGraph` 예제를 위해 `JpaRepository` 사용
+- **표기 규칙**: 코드는 직접 실행하지 않은 예시이며 결과는 모두 `예상 결과 (실행 전)`
+
+---
+
+### 1. 한눈에 보는 내용
+
+| 구분 | 내용 |
+|---|---|
+| 연관관계 매핑 | `@ManyToOne`, `@OneToMany`, `@JoinColumn`, `mappedBy`, 연관관계의 주인 |
+| 로딩 전략 | 지연 로딩·즉시 로딩, N+1 문제, fetch join, `@EntityGraph` |
+| 영속성 전이 | `cascade`, `orphanRemoval` |
+| 조회 심화 | JPQL, `@Query`, DTO 프로젝션, `@Modifying` 벌크 연산 |
+| 공통 필드 | JPA Auditing, `BaseEntity` |
+| 영속성 컨텍스트 범위 | OSIV(Open Session In View) |
+
+예제에서 사용하는 테이블 관계:
+
+```mermaid
+erDiagram
+    MEMBER_ENTITY ||--o{ ARTICLE_ENTITY : "작성"
+    ARTICLE_ENTITY ||--o{ COMMENT_ENTITY : "포함"
+    MEMBER_ENTITY ||--o{ COMMENT_ENTITY : "작성"
+```
+
+- 회원 1명 → 게시글 여러 개, 게시글 1개 → 댓글 여러 개
+
+---
+
+### 2. 연관관계 매핑
+
+#### 2.1 연관관계가 필요한 이유
+
+> **쉬운 정의:** 테이블끼리 외래키로 연결된 관계를, 객체끼리 서로를 가리키는 참조로 표현하는 것
+
+**연관관계 매핑**: 테이블의 외래키(FK) 관계를 Entity의 필드 참조로 연결하는 JPA 설정
+
+- **테이블**: `comment_entity.article_id` 외래키 컬럼으로 게시글과 연결
+- **객체**: `comment.getArticle()`처럼 참조로 게시글에 접근
+- 연관관계 매핑이 없으면: 댓글 Entity에 `Long articleId`만 저장 → 게시글 제목이 필요할 때마다 `articleRepository.findById(articleId)`를 직접 호출
+
+| 구분 | 테이블 | 객체 |
+|---|---|---|
+| 연결 방법 | 외래키 컬럼 (`article_id`) | 참조 필드 (`ArticleEntity article`) |
+| 방향 | 양쪽 모두 JOIN 가능 (방향 없음) | 참조를 가진 쪽에서만 접근 가능 (방향 있음) |
+| 다른 쪽 찾기 | `JOIN ... ON` | `comment.getArticle()` |
+
+#### 2.2 `@ManyToOne`: 다대일 단방향
+
+> **쉬운 정의:** "댓글 여러 개가 게시글 하나에 속함"을 댓글 쪽에 적어 두는 설정
+
+**`@ManyToOne`**: 현재 Entity 여러 개가 상대 Entity 하나를 참조하는 다대일 관계 지정
+
+**`@JoinColumn`**: 외래키 컬럼 이름 지정
+
+**아주 간단한 핵심 예시**
+
+```java
+@Entity
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+public class CommentEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String content;
+
+    @ManyToOne(fetch = FetchType.LAZY)   // 댓글 N : 게시글 1
+    @JoinColumn(name = "article_id")     // 외래키 컬럼 이름
+    private ArticleEntity article;
+
+    public CommentEntity(String content, ArticleEntity article) {
+        this.content = content;
+        this.article = article;
+    }
+}
+```
+
+**예상 결과 (실행 전)**: `ddl-auto=create`일 때 생성되는 테이블
+
+```sql
+CREATE TABLE comment_entity (
+    id         BIGINT AUTO_INCREMENT PRIMARY KEY,
+    content    VARCHAR(255),
+    article_id BIGINT,
+    FOREIGN KEY (article_id) REFERENCES article_entity (id)
+);
+```
+
+**그 결과가 나온 이유**
+
+- `@ManyToOne` 필드 → 테이블에는 객체가 아니라 상대 Entity의 기본키(`id`)가 저장
+- `@JoinColumn(name = "article_id")` → 외래키 컬럼 이름이 `article_id`로 결정
+- 외래키는 항상 "N" 쪽 테이블(댓글)에 생성
+
+**주의점**
+
+- `@JoinColumn`을 생략하면 `필드명_상대기본키`(`article_id`)로 자동 생성되지만, 명시하는 편이 읽기 쉬움
+- `fetch = FetchType.LAZY`는 3장에서 설명. `@ManyToOne`의 기본값은 즉시 로딩이라 항상 직접 지정
+
+#### 2.3 `@OneToMany`와 양방향 연관관계
+
+> **쉬운 정의:** 게시글 쪽에서도 "내 댓글 목록"을 꺼낼 수 있게 반대 방향 참조를 추가하는 것
+
+**양방향 연관관계**: 두 Entity가 서로를 참조하는 관계. 실제로는 단방향 두 개를 합친 구조
+
+**`@OneToMany`**: 현재 Entity 하나가 상대 Entity 여러 개를 가지는 일대다 관계 지정
+
+**`mappedBy`**: 외래키를 관리하지 않고, 상대 Entity의 어떤 필드에 의해 매핑되는지만 알려 주는 속성
+
+**아주 간단한 핵심 예시**
+
+```java
+@Entity
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+public class ArticleEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String title;
+    private String content;
+    // 생성자·update()는 수업 노트 Week09 Entity 작성 규칙과 동일
+
+    // CommentEntity의 article 필드가 외래키를 관리 → 여기는 읽기 전용
+    @OneToMany(mappedBy = "article")
+    private List<CommentEntity> comments = new ArrayList<>();
+}
+```
+
+**예상 결과 (실행 전)**
+
+- `article_entity` 테이블에 새 컬럼 생성 없음
+- `article.getComments()` 호출 시 `SELECT * FROM comment_entity WHERE article_id = ?` 실행
+
+**그 결과가 나온 이유**
+
+- 외래키는 이미 `comment_entity.article_id`에 존재
+- `mappedBy = "article"` → "이 목록은 `CommentEntity.article` 필드가 관리하는 관계를 반대편에서 보는 것"이라는 의미
+
+**주의점**
+
+- 컬렉션은 선언과 동시에 `new ArrayList<>()`로 초기화 → `NullPointerException` 방지
+- 양방향은 필요할 때만 추가. 게시글에서 댓글 목록을 꺼낼 일이 없으면 `@ManyToOne` 단방향으로 충분
+
+#### 2.4 연관관계의 주인
+
+> **쉬운 정의:** 양방향 관계에서 외래키 값을 실제로 바꿀 수 있는 쪽 하나
+
+**연관관계의 주인(Owner)**: 양방향 관계에서 외래키를 등록·수정하는 Entity 필드. 주인이 아닌 쪽은 조회만 가능
+
+- 주인 결정 규칙: **외래키가 있는 테이블의 Entity** = "N" 쪽 = `@ManyToOne` 쪽
+- 주인 표시: `mappedBy`가 **없는** 쪽이 주인
+
+| 구분 | `CommentEntity.article` | `ArticleEntity.comments` |
+|---|---|---|
+| 어노테이션 | `@ManyToOne` + `@JoinColumn` | `@OneToMany(mappedBy = "article")` |
+| 역할 | 연관관계의 주인 | 주인이 아님 (읽기 전용) |
+| 값을 넣으면 | `article_id`에 저장 | DB에 반영 안 됨 |
+
+**작동 원리**
+
+```mermaid
+flowchart LR
+    A["comment.article = article<br/>(주인 쪽에 값 설정)"] -->|"INSERT 시 반영"| DB[("comment_entity.article_id")]
+    B["article.comments.add(comment)<br/>(주인 아닌 쪽에 값 설정)"] -.->|"반영 안 됨"| DB
+```
+
+**아주 간단한 핵심 예시**
+
+```java
+// 잘못된 예: 주인이 아닌 쪽에만 값 설정
+CommentEntity comment = new CommentEntity("좋은 글");
+article.getComments().add(comment);
+commentRepository.save(comment);
+```
+
+**예상 결과 (실행 전)**: `comment_entity.article_id`가 `NULL`로 저장
+
+**그 결과가 나온 이유**
+
+- JPA는 외래키 값을 주인인 `comment.article`에서만 읽음
+- `article.getComments()` 목록은 객체 안에서만 바뀌고 SQL에는 사용되지 않음
+
+**연관관계 편의 메서드**: 양쪽 값을 한 번에 맞춰 주는 메서드
+
+```java
+// ArticleEntity 안: 댓글 추가 시 양쪽 참조를 함께 설정
+public void addComment(CommentEntity comment) {
+    comments.add(comment);
+    comment.setArticle(this);  // 주인 쪽에 값 설정 → 외래키 저장
+}
+```
+
+```java
+// CommentEntity 안: 내용만 받는 생성자 (게시글은 편의 메서드에서 설정)
+public CommentEntity(String content) {
+    this.content = content;
+}
+
+// CommentEntity 안: 편의 메서드에서만 사용하는 설정 메서드
+void setArticle(ArticleEntity article) {
+    this.article = article;
+}
+```
+
+**주의점**
+
+- 주인 쪽에만 값을 넣어도 DB는 정상 저장되지만, 같은 트랜잭션 안의 `article.getComments()`에는 새 댓글이 보이지 않음 → 편의 메서드로 양쪽을 함께 설정
+- 양방향 Entity에 Lombok `@ToString`·`@Data`를 쓰면 `article.toString()` → `comments.toString()` → `article.toString()` 무한 반복
+
+---
+
+### 3. 로딩 전략과 N+1 문제
+
+#### 3.1 지연 로딩과 즉시 로딩
+
+> **쉬운 정의:** 연결된 Entity를 처음부터 같이 가져올지(즉시), 실제로 사용하는 순간에 가져올지(지연) 정하는 설정
+
+**즉시 로딩(EAGER)**: Entity를 조회할 때 연관 Entity도 함께 조회
+
+**지연 로딩(LAZY)**: 연관 Entity 자리에 가짜 객체(프록시)를 두고, 실제 필드를 사용하는 순간 조회
+
+**프록시(Proxy)**: 실제 Entity를 상속해 만든 대리 객체. 처음 사용할 때 DB에서 실제 값을 채움
+
+| 구분 | 즉시 로딩 `EAGER` | 지연 로딩 `LAZY` |
+|---|---|---|
+| 조회 시점 | 부모 조회와 함께 | 연관 필드를 실제로 사용할 때 |
+| 연관 필드에 들어가는 것 | 실제 Entity | 프록시 객체 |
+| 기본값 | `@ManyToOne`, `@OneToOne` | `@OneToMany`, `@ManyToMany` |
+| 문제 | 필요 없는 JOIN, 예상 못 한 N+1 | 트랜잭션 밖에서 사용하면 예외 |
+
+**아주 간단한 핵심 예시**
+
+```java
+CommentEntity comment = commentRepository.findById(1L).orElseThrow();
+System.out.println(comment.getArticle().getClass());  // ①
+System.out.println(comment.getArticle().getTitle());  // ②
+```
+
+**예상 결과 (실행 전)**: `fetch = FetchType.LAZY`일 때
+
+```text
+SELECT * FROM comment_entity WHERE id = 1            ← findById
+class ArticleEntity$HibernateProxy$...               ← ① 프록시 클래스
+SELECT * FROM article_entity WHERE id = ?            ← ② getTitle() 순간 실행
+첫 번째 글
+```
+
+**그 결과가 나온 이유**
+
+- 지연 로딩 → `article` 필드에 프록시가 들어감, 이 시점에는 게시글 SQL 없음
+- `getTitle()`로 실제 값이 필요해지는 순간 프록시가 게시글을 조회
+
+**주의점**
+
+- 실무 원칙: **모든 연관관계를 `LAZY`로 설정**하고, 함께 필요한 경우에만 fetch join으로 한 번에 조회
+- 트랜잭션이 끝난 뒤 프록시를 사용하면 `LazyInitializationException` 발생 (7장 OSIV)
+
+#### 3.2 N+1 문제
+
+> **쉬운 정의:** 목록을 1번 조회했는데, 목록 안의 항목 수(N)만큼 추가 조회가 더 실행되는 문제
+
+**N+1 문제**: 첫 조회 1번의 결과 N건 각각에 대해 연관 Entity 조회가 1번씩 추가로 실행되는 성능 문제
+
+**왜 문제인가**
+
+- 댓글 100개 목록 → SQL 101번 실행
+- 데이터가 적은 개발 환경에서는 티가 나지 않다가, 실제 데이터가 쌓이면 응답이 급격히 느려짐
+
+**아주 간단한 핵심 예시**
+
+```java
+// 댓글 목록과 각 댓글의 게시글 제목 출력
+@Transactional(readOnly = true)
+public void printComments() {
+    List<CommentEntity> comments = commentRepository.findAll();  // 1번
+
+    // 댓글마다 게시글 제목에 접근 → 지연 로딩 프록시 초기화
+    for (CommentEntity c : comments) {
+        System.out.println(c.getContent() + " / " + c.getArticle().getTitle());
+    }
+}
+```
+
+**예상 결과 (실행 전)**: 댓글 3개가 서로 다른 게시글 3개에 달려 있을 때
+
+```text
+SELECT * FROM comment_entity                     ← 1
+SELECT * FROM article_entity WHERE id = 1        ← N (게시글마다 1번)
+SELECT * FROM article_entity WHERE id = 2
+SELECT * FROM article_entity WHERE id = 3
+```
+
+**그 결과가 나온 이유**
+
+```mermaid
+sequenceDiagram
+    participant S as 서비스
+    participant JPA as JPA
+    participant DB as DB
+    S->>JPA: findAll()
+    JPA->>DB: 댓글 전체 조회 (1번)
+    loop 댓글마다
+        S->>JPA: c.getArticle().getTitle()
+        JPA->>DB: 게시글 조회 (N번)
+    end
+```
+
+- `findAll()`은 댓글 테이블만 조회, 게시글은 프록시 상태
+- 반복문에서 프록시를 하나씩 초기화할 때마다 SELECT 실행
+- 같은 게시글이면 1차 캐시 덕분에 다시 조회하지 않지만, 게시글이 모두 다르면 N번
+
+**주의점**
+
+- 즉시 로딩으로 바꿔도 해결되지 않음 → `findAll()`이 JPQL로 실행된 뒤 연관 Entity를 다시 하나씩 조회
+- SQL 확인 설정: `spring.jpa.show-sql=true` 또는 `logging.level.org.hibernate.SQL=debug`
+
+#### 3.3 fetch join
+
+> **쉬운 정의:** "댓글을 가져올 때 게시글도 같이 JOIN해서 한 번에 가져와"라고 JPQL에 명시하는 방법
+
+**fetch join**: JPQL에서 연관 Entity를 SQL JOIN으로 함께 조회해 영속성 컨텍스트에 한 번에 올리는 기능
+
+**아주 간단한 핵심 예시**
+
+```java
+public interface CommentRepository extends JpaRepository<CommentEntity, Long> {
+
+    // 댓글과 게시글을 한 번의 SQL로 조회
+    @Query("SELECT c FROM CommentEntity c JOIN FETCH c.article")
+    List<CommentEntity> findAllWithArticle();
+}
+```
+
+**예상 결과 (실행 전)**: 3.2 예제에서 `findAll()` 대신 `findAllWithArticle()` 사용
+
+```text
+SELECT c.*, a.* FROM comment_entity c
+INNER JOIN article_entity a ON a.id = c.article_id   ← 1번으로 끝
+```
+
+**그 결과가 나온 이유**
+
+- `JOIN FETCH c.article` → 게시글 컬럼까지 함께 SELECT
+- `article` 필드에 프록시가 아닌 실제 Entity가 채워짐 → 반복문에서 추가 SQL 없음
+
+**일반 JOIN과 fetch join**
+
+| 구분 | `JOIN` | `JOIN FETCH` |
+|---|---|---|
+| SELECT 대상 | `c`(댓글)만 | 댓글 + 게시글 |
+| `article` 필드 | 여전히 프록시 → N+1 발생 | 실제 Entity |
+| 용도 | 조인 조건으로 필터링만 할 때 | 연관 Entity를 함께 사용할 때 |
+
+**주의점**
+
+- **컬렉션(`@OneToMany`) fetch join + 페이징 금지**: 게시글 1개 × 댓글 N개로 행이 늘어나 DB 페이징이 불가능 → Hibernate가 전체를 메모리로 가져와 페이징(경고 로그 출력)
+- 컬렉션 + 페이징이 필요하면 batch size 설정으로 N+1을 "1 + 1"로 줄임
+
+```properties
+# 지연 로딩 시 IN 절로 최대 100개씩 묶어서 조회
+spring.jpa.properties.hibernate.default_batch_fetch_size=100
+```
+
+#### 3.4 `@EntityGraph`
+
+> **쉬운 정의:** JPQL을 직접 쓰지 않고, 어노테이션으로 "이 필드도 같이 가져와"라고 지정하는 방법
+
+**`@EntityGraph`**: Repository 메서드에 함께 조회할 연관 필드를 지정해 fetch join과 같은 효과를 내는 어노테이션
+
+**아주 간단한 핵심 예시**
+
+```java
+public interface CommentRepository extends JpaRepository<CommentEntity, Long> {
+
+    // 쿼리 메서드 + 게시글 함께 조회
+    @EntityGraph(attributePaths = "article")
+    List<CommentEntity> findByContentContaining(String keyword);
+}
+```
+
+**예상 결과 (실행 전)**
+
+```text
+SELECT c.*, a.* FROM comment_entity c
+LEFT OUTER JOIN article_entity a ON a.id = c.article_id
+WHERE c.content LIKE ?
+```
+
+**그 결과가 나온 이유**
+
+- `attributePaths = "article"` → `article` 필드를 함께 조회
+- `@EntityGraph`는 LEFT OUTER JOIN 사용 → 게시글이 없는 댓글도 결과에 포함
+
+| 구분 | fetch join (`@Query`) | `@EntityGraph` |
+|---|---|---|
+| 작성 방법 | JPQL 직접 작성 | 어노테이션 + 쿼리 메서드 |
+| JOIN 종류 | 직접 지정 (기본 INNER) | LEFT OUTER JOIN |
+| 적합한 경우 | 조건이 복잡한 조회 | 단순 조회에 연관 필드만 추가 |
+
+---
+
+### 4. 영속성 전이와 고아 객체
+
+#### 4.1 `cascade`
+
+> **쉬운 정의:** 부모 Entity를 저장·삭제할 때 자식 Entity도 함께 저장·삭제되게 하는 설정
+
+**영속성 전이(Cascade)**: 부모 Entity에 적용한 영속성 작업(저장·삭제 등)을 연관된 자식 Entity에도 전파하는 기능
+
+| 옵션 | 전파되는 작업 |
+|---|---|
+| `CascadeType.PERSIST` | 저장 |
+| `CascadeType.REMOVE` | 삭제 |
+| `CascadeType.ALL` | 저장·삭제·병합 등 모든 작업 |
+
+**아주 간단한 핵심 예시**
+
+```java
+// ArticleEntity 안
+@OneToMany(mappedBy = "article", cascade = CascadeType.ALL)
+private List<CommentEntity> comments = new ArrayList<>();
+```
+
+```java
+ArticleEntity article = new ArticleEntity("제목", "내용");
+article.addComment(new CommentEntity("댓글1"));
+article.addComment(new CommentEntity("댓글2"));
+articleRepository.save(article);  // 게시글만 저장 호출
+```
+
+**예상 결과 (실행 전)**
+
+```text
+INSERT INTO article_entity ...
+INSERT INTO comment_entity ... (댓글1)
+INSERT INTO comment_entity ... (댓글2)
+```
+
+**그 결과가 나온 이유**
+
+- `cascade = CascadeType.ALL` → `save(article)`의 저장 작업이 `comments` 목록의 댓글에도 전파
+- 편의 메서드로 `comment.article`이 설정되어 있어 `article_id`도 정상 저장
+
+#### 4.2 `orphanRemoval`
+
+> **쉬운 정의:** 부모의 목록에서 빠진 자식을 DB에서도 자동으로 삭제하는 설정
+
+**고아 객체(Orphan)**: 부모와의 연관관계가 끊어진 자식 Entity
+
+**`orphanRemoval = true`**: 고아 객체를 자동으로 DELETE하는 옵션
+
+```java
+// ArticleEntity 안
+@OneToMany(mappedBy = "article", cascade = CascadeType.ALL, orphanRemoval = true)
+private List<CommentEntity> comments = new ArrayList<>();
+```
+
+```java
+// 트랜잭션 안에서 첫 번째 댓글을 목록에서 제거
+article.getComments().remove(0);
+```
+
+**예상 결과 (실행 전)**: 커밋 시점에 `DELETE FROM comment_entity WHERE id = ?` 실행
+
+**주의점**
+
+- **자식의 부모가 하나일 때만 사용**: 게시글-댓글은 적합, 회원-댓글처럼 자식을 다른 Entity도 참조하면 의도치 않은 삭제 발생
+- `@ManyToOne` 쪽(자식 → 부모)에 `CascadeType.REMOVE` 금지 → 댓글 하나를 지우면 게시글까지 삭제
+- 부모 삭제 시 자식 수만큼 DELETE가 따로 실행 → 자식이 매우 많으면 벌크 삭제(5.4) 고려
+
+---
+
+### 5. JPQL과 `@Query`
+
+#### 5.1 JPQL
+
+> **쉬운 정의:** 테이블이 아니라 Entity 클래스와 필드 이름으로 쓰는 SQL 비슷한 조회 언어
+
+**JPQL(Java Persistence Query Language)**: Entity 객체를 대상으로 하는 JPA 표준 객체 지향 쿼리 언어. 실행 시 SQL로 변환
+
+| 구분 | SQL | JPQL |
+|---|---|---|
+| 대상 | 테이블·컬럼 (`article_entity.title`) | Entity·필드 (`ArticleEntity.title`) |
+| 대소문자 | 키워드·이름 구분 안 함 (DB 설정에 따름) | Entity·필드 이름은 구분 |
+| 별칭 | 생략 가능 | 필수 (`ArticleEntity a`) |
+
+```java
+// JPQL: Entity 이름과 필드 이름 사용
+@Query("SELECT a FROM ArticleEntity a WHERE a.title = :title")
+List<ArticleEntity> findByTitleJpql(@Param("title") String title);
+```
+
+#### 5.2 `@Query`와 파라미터 바인딩
+
+> **쉬운 정의:** 메서드 이름 규칙으로 표현하기 어려운 조회를 직접 쿼리로 적고, 값은 `:이름` 자리에 안전하게 넣는 방법
+
+```java
+public interface ArticleRepository extends JpaRepository<ArticleEntity, Long> {
+
+    // 제목 또는 내용에 검색어가 포함된 글을 최신순으로 조회
+    @Query("SELECT a FROM ArticleEntity a " +
+           "WHERE a.title LIKE %:keyword% OR a.content LIKE %:keyword% " +
+           "ORDER BY a.id DESC")
+    List<ArticleEntity> search(@Param("keyword") String keyword);
+}
+```
+
+**예상 결과 (실행 전)**: `search("spring")` → 제목이나 내용에 `spring`이 포함된 글 목록
+
+**주의점**
+
+- 값은 반드시 `:keyword` 바인딩 사용. 문자열 이어 붙이기는 SQL 인젝션 위험 (수업 노트 Week06)
+- JPQL 문법 오류는 애플리케이션 **시작 시점**에 발견 → 실행 전에 오타를 잡을 수 있음
+- DB 고유 기능이 필요하면 `nativeQuery = true`로 SQL 직접 작성 가능
+
+#### 5.3 DTO 프로젝션
+
+> **쉬운 정의:** Entity 전체가 아니라 화면에 필요한 필드만 골라 DTO로 바로 받는 조회 방법
+
+**프로젝션(Projection)**: 조회 결과에서 필요한 필드만 선택해 받는 것
+
+**왜 필요한가**
+
+- 목록 화면에 제목만 필요한데 내용(긴 본문)까지 전부 조회 → 불필요한 데이터 전송
+- Entity를 그대로 응답에 쓰지 않고 DTO로 반환 (수업 노트 Week07)
+
+**아주 간단한 핵심 예시**
+
+```java
+// 목록 화면용 DTO
+public record ArticleSummary(Long id, String title, Long commentCount) {}
+```
+
+```java
+// 게시글별 댓글 수를 DTO로 바로 조회
+@Query("SELECT new com.dongyang.articleProjectC.dto.ArticleSummary(a.id, a.title, COUNT(c)) " +
+       "FROM ArticleEntity a LEFT JOIN a.comments c " +
+       "GROUP BY a.id, a.title")
+List<ArticleSummary> findSummaries();
+```
+
+**예상 결과 (실행 전)**
+
+```text
+ArticleSummary[id=1, title=첫 번째 글, commentCount=3]
+ArticleSummary[id=2, title=두 번째 글, commentCount=0]
+```
+
+**그 결과가 나온 이유**
+
+- `SELECT new 패키지.클래스(...)` → 조회 결과로 DTO 생성자를 바로 호출
+- `LEFT JOIN` → 댓글이 없는 글도 `commentCount=0`으로 포함
+
+**주의점**
+
+- `new` 뒤에는 패키지를 포함한 전체 클래스 이름 필요
+- DTO로 조회한 결과는 Entity가 아니라서 영속성 컨텍스트가 관리하지 않음 → 값을 바꿔도 UPDATE 없음
+
+#### 5.4 `@Modifying` 벌크 연산
+
+> **쉬운 정의:** 여러 행을 하나씩 바꾸지 않고, UPDATE·DELETE 쿼리 한 번으로 한꺼번에 바꾸는 방법
+
+**벌크 연산(Bulk Operation)**: 여러 행을 한 번의 UPDATE·DELETE로 처리하는 쿼리
+
+**`@Modifying`**: `@Query`가 조회가 아닌 변경 쿼리임을 알리는 어노테이션
+
+**아주 간단한 핵심 예시**: 게시글에 조회수 필드 `viewCount`가 있다고 가정
+
+```java
+// 조회수 1 증가: Entity를 조회하지 않고 UPDATE 한 번
+@Modifying(clearAutomatically = true)
+@Query("UPDATE ArticleEntity a SET a.viewCount = a.viewCount + 1 WHERE a.id = :id")
+int increaseViewCount(@Param("id") Long id);
+```
+
+**예상 결과 (실행 전)**: `UPDATE article_entity SET view_count = view_count + 1 WHERE id = ?` 1번 실행, 반환값 = 변경된 행 수(1)
+
+**그 결과가 나온 이유**
+
+- 변경 감지 방식: 조회 → 값 변경 → UPDATE (SQL 2번 + 동시에 요청하면 값이 덮어써질 위험)
+- 벌크 연산: DB에서 직접 `+ 1` 계산 → SQL 1번
+
+**주의점**
+
+- 벌크 연산은 **영속성 컨텍스트를 거치지 않고** DB에 바로 실행 → 이미 조회해 둔 Entity는 옛날 값 유지
+- `clearAutomatically = true` → 실행 후 영속성 컨텍스트를 비워 다음 조회에서 DB의 새 값을 읽음
+- `@Transactional` 안에서 실행해야 함
+
+---
+
+### 6. JPA Auditing
+
+> **쉬운 정의:** 작성일·수정일처럼 모든 Entity에 반복되는 시간 기록을 JPA가 자동으로 채우게 하는 기능
+
+**JPA Auditing**: Entity의 생성·수정 시점(또는 작성자)을 자동으로 기록하는 Spring Data JPA 기능
+
+**`@MappedSuperclass`**: 테이블 없이 필드만 자식 Entity에 물려주는 부모 클래스 지정
+
+**왜 필요한가**
+
+- 게시글·댓글·회원마다 `createdAt`, `updatedAt` 필드와 값 설정 코드를 반복 작성
+- 저장·수정할 때 `LocalDateTime.now()`를 깜빡하면 값이 비어 있음
+
+**아주 간단한 핵심 예시**
+
+```java
+// 생성일·수정일 공통 필드
+@MappedSuperclass
+@EntityListeners(AuditingEntityListener.class)
+@Getter
+public abstract class BaseEntity {
+    @CreatedDate
+    @Column(updatable = false)
+    private LocalDateTime createdAt;
+
+    @LastModifiedDate
+    private LocalDateTime updatedAt;
+}
+```
+
+```java
+@EnableJpaAuditing  // Auditing 기능 켜기
+@SpringBootApplication
+public class ArticleProjectCApplication { ... }
+```
+
+```java
+@Entity
+public class ArticleEntity extends BaseEntity { ... }  // 상속만으로 두 필드 추가
+```
+
+**예상 결과 (실행 전)**
+
+- `article_entity` 테이블에 `created_at`, `updated_at` 컬럼 추가
+- 저장 시 두 값 모두 현재 시각, 변경 감지로 수정 시 `updated_at`만 갱신
+
+**그 결과가 나온 이유**
+
+- `AuditingEntityListener` → 저장 직전(`@PrePersist`)·수정 직전(`@PreUpdate`)에 시간 값 설정
+- `@Column(updatable = false)` → 수정 SQL에서 `created_at` 제외
+
+**주의점**
+
+- `@EnableJpaAuditing`을 빠뜨리면 오류 없이 값만 `null`로 저장
+- 5.4의 벌크 UPDATE는 Entity를 거치지 않아 `updatedAt`이 갱신되지 않음
+
+---
+
+### 7. OSIV
+
+> **쉬운 정의:** 영속성 컨텍스트(와 DB 연결)를 서비스 계층에서 끝낼지, 응답이 나갈 때까지 열어 둘지 정하는 설정
+
+**OSIV(Open Session In View)**: HTTP 요청이 끝날 때까지 영속성 컨텍스트를 유지하는 기능. Spring Boot 설정 이름은 `spring.jpa.open-in-view`
+
+**작동 원리**
+
+```mermaid
+flowchart TB
+    subgraph TRUE["open-in-view = true: 영속성 컨텍스트 범위"]
+        direction LR
+        C1["컨트롤러"] --> S1["서비스<br/>@Transactional"] --> V1["뷰·JSON 변환"]
+    end
+    C2["컨트롤러"] --> FALSE
+    subgraph FALSE["open-in-view = false: 영속성 컨텍스트 범위"]
+        S2["서비스<br/>@Transactional"]
+    end
+    FALSE --> V2["뷰·JSON 변환"]
+```
+
+- 상자 안이 영속성 컨텍스트가 열려 있는 구간, 상자 밖에서는 지연 로딩 불가
+
+| 구분 | `true` (기본값) | `false` |
+|---|---|---|
+| 영속성 컨텍스트 범위 | 요청 시작 ~ 응답 완료 | 트랜잭션(서비스 메서드) 안 |
+| 컨트롤러·뷰에서 지연 로딩 | 가능 | `LazyInitializationException` |
+| DB 연결 사용 시간 | 응답이 끝날 때까지 점유 | 트랜잭션이 끝나면 반납 |
+| 적합한 경우 | 트래픽이 적은 서버 렌더링 화면 | 트래픽이 많은 API 서버 |
+
+**아주 간단한 핵심 예시**: `open-in-view=false`일 때
+
+```java
+// 컨트롤러: 트랜잭션 밖에서 지연 로딩 프록시 사용
+@GetMapping("/comment/{id}")
+public String show(@PathVariable Long id, Model model) {
+    CommentEntity comment = commentService.find(id);        // 트랜잭션 종료
+    model.addAttribute("title", comment.getArticle().getTitle());
+    return "comments/show";
+}
+```
+
+**예상 결과 (실행 전)**: `LazyInitializationException: could not initialize proxy - no Session`
+
+**그 결과가 나온 이유**
+
+- `commentService.find()`가 끝나면서 영속성 컨텍스트 종료
+- 컨트롤러에서 `getTitle()` 호출 → 프록시가 DB를 조회해야 하지만 연결할 영속성 컨텍스트가 없음
+
+**해결 방법**
+
+- 서비스 안에서 필요한 데이터를 모두 조회: fetch join·`@EntityGraph`로 함께 조회
+- 서비스에서 DTO로 변환해 반환 → 컨트롤러는 Entity를 직접 다루지 않음
+
+**주의점**
+
+- 기본값이 `true`라서 애플리케이션 시작 시 경고 로그 출력: `spring.jpa.open-in-view is enabled by default`
+- `true`로 두고 컨트롤러에서 지연 로딩을 쓰면 편하지만, 요청이 많아지면 DB 연결이 부족해짐
+- REST API + DTO 반환 구조라면 `false` 설정 권장
+
+```properties
+spring.jpa.open-in-view=false
+```
+
+---
+
+### 8. 핵심 정리
+
+| 주제 | 기억할 것 |
+|---|---|
+| 연관관계 주인 | 외래키가 있는 쪽(`@ManyToOne`)이 주인, `mappedBy` 쪽은 읽기 전용 |
+| 로딩 전략 | 모든 연관관계는 `LAZY`, 함께 필요할 때만 fetch join |
+| N+1 | 목록 1번 + 항목마다 1번. fetch join·`@EntityGraph`·batch size로 해결 |
+| cascade·orphanRemoval | 부모가 하나뿐인 자식(게시글-댓글)에만 사용 |
+| `@Query` | 값은 `:이름` 바인딩, 필요한 필드만 DTO 프로젝션 |
+| 벌크 연산 | 영속성 컨텍스트를 거치지 않음 → `clearAutomatically = true` |
+| Auditing | `BaseEntity` 상속 + `@EnableJpaAuditing` |
+| OSIV | API 서버는 `false` + 서비스에서 DTO 변환 |
+
+---
+
+### 확인 질문
+
+댓글 10개를 `findAll()`로 조회한 뒤 반복문에서 각 댓글의 게시글 제목을 출력함. 댓글 10개가 모두 서로 다른 게시글에 달려 있고 `@ManyToOne(fetch = FetchType.LAZY)`일 때, 실행되는 SQL 수와 이를 1번으로 줄이는 방법 두 가지는?
+
+<details>
+<summary>정답 보기</summary>
+
+- SQL 수: 11번 (댓글 목록 1번 + 게시글 10번, N+1 문제)
+- 방법 1: `@Query("SELECT c FROM CommentEntity c JOIN FETCH c.article")` fetch join
+- 방법 2: `@EntityGraph(attributePaths = "article")`
+- 참고: `default_batch_fetch_size` 설정은 1 + 1 = 2번으로 줄이는 방법
+
+</details>
+
+---
+
+## 16부 Spring Security · Spring 심화 Week02
+
+> Spring 심화 노트를 그대로 수록 (제목 단계만 이 문서 구조에 맞게 조정)
+> 이 부의 장 번호는 원문 번호이며 이 부 안에서만 유효, `수업 노트 WeekNN`은 1~14부의 주차, 그 외 `WeekNN`은 Spring 심화 주차
+
+- **이어지는 수업 노트**: Week04 세션·쿠키, Week06 BCrypt, Week13 필터·인터셉터·인증과 권한
+- **예제 기준**: `articleProjectC` 게시판에 회원(`MemberEntity`) 로그인 추가, Spring Boot 3 · Spring Security 6
+- **표기 규칙**: 코드는 직접 실행하지 않은 예시이며 결과는 모두 `예상 결과 (실행 전)`
+
+---
+
+### 1. 한눈에 보는 내용
+
+| 구분 | 내용 |
+|---|---|
+| 구조 | 필터 체인, `SecurityFilterChain` 설정 |
+| 인증 흐름 | `AuthenticationManager` → `UserDetailsService` → `PasswordEncoder` → `SecurityContext` |
+| 인가 | URL별 권한, `hasRole`, `@PreAuthorize`, 401과 403 |
+| 로그인 방식 | 세션 로그인(`formLogin`), JWT 필터, OAuth2 소셜 로그인 |
+| 보안 설정 | CSRF, CORS |
+
+- **인증(Authentication)**: 요청한 사용자가 누구인지 확인
+- **인가(Authorization)**: 확인된 사용자가 이 작업을 해도 되는지 판단
+
+---
+
+### 2. Spring Security 구조
+
+#### 2.1 필터 체인
+
+> **쉬운 정의:** 요청이 컨트롤러에 도착하기 전에 여러 보안 검문소(필터)를 차례로 통과시키는 구조
+
+**Spring Security**: 서블릿 필터를 이용해 인증·인가·보안 공격 방어를 처리하는 Spring 프레임워크
+
+**`SecurityFilterChain`**: 보안 필터들을 순서대로 묶은 목록. 요청 URL에 맞는 체인 하나가 선택되어 실행
+
+**작동 원리**
+
+```mermaid
+flowchart LR
+    C["클라이언트"] --> F["서블릿 필터<br/>DelegatingFilterProxy"]
+    F --> P["FilterChainProxy"]
+    P --> S["SecurityFilterChain"]
+    S --> F1["인증 필터<br/>(로그인 처리)"]
+    F1 --> F2["예외 처리 필터"]
+    F2 --> F3["인가 필터<br/>(권한 확인)"]
+    F3 --> D["DispatcherServlet"]
+    D --> CT["컨트롤러"]
+```
+
+- **`DelegatingFilterProxy`**: 서블릿 컨테이너의 필터와 Spring Bean인 보안 필터를 연결하는 다리
+- **`FilterChainProxy`**: 요청에 맞는 `SecurityFilterChain`을 골라 실행
+- 수업 노트 Week13의 필터 위치(클라이언트 ↔ DispatcherServlet)에서 동작 → 인증되지 않은 요청은 컨트롤러까지 가지 못함
+
+| 필터 | 역할 |
+|---|---|
+| `UsernamePasswordAuthenticationFilter` | 폼 로그인 요청(`POST /login`)의 아이디·비밀번호로 인증 |
+| `SecurityContextHolderFilter` | 세션 등에 저장된 인증 정보를 요청마다 불러옴 |
+| `ExceptionTranslationFilter` | 인증·인가 예외를 401·403 응답이나 로그인 페이지 이동으로 변환 |
+| `AuthorizationFilter` | URL별 접근 권한 확인 |
+
+#### 2.2 의존성만 추가했을 때
+
+```gradle
+implementation 'org.springframework.boot:spring-boot-starter-security'
+```
+
+**예상 결과 (실행 전)**
+
+- 모든 URL이 로그인 필요 상태로 바뀜 → `/`에 접속해도 `/login` 기본 로그인 화면으로 이동
+- 실행 로그에 임시 비밀번호 출력: `Using generated security password: 8f3c...`
+- 아이디 `user` + 임시 비밀번호로 로그인 가능
+
+**그 결과가 나온 이유**
+
+- Spring Boot 자동 설정이 "모든 요청 인증 필요 + 기본 로그인 폼 + 메모리 사용자 1명" 설정을 등록
+- 직접 `SecurityFilterChain` Bean을 만들면 이 기본 설정은 사라짐
+
+#### 2.3 `SecurityFilterChain` 설정
+
+> **쉬운 정의:** "어떤 주소는 누구나, 어떤 주소는 로그인한 사람만, 어떤 주소는 관리자만" 같은 규칙을 코드로 적는 곳
+
+**아주 간단한 핵심 예시**
+
+```java
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+    // 요청별 접근 규칙과 로그인·로그아웃 방식 설정
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/", "/login", "/signup", "/css/**").permitAll()
+                .requestMatchers("/admin/**").hasRole("ADMIN")
+                .anyRequest().authenticated())
+            .formLogin(form -> form
+                .loginPage("/login")         // 직접 만든 로그인 화면
+                .defaultSuccessUrl("/"))     // 로그인 성공 후 이동
+            .logout(logout -> logout
+                .logoutSuccessUrl("/"));
+        return http.build();
+    }
+
+    // 비밀번호 해시 도구를 Bean으로 등록
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+}
+```
+
+**예상 결과 (실행 전)**
+
+| 요청 | 로그인 안 함 | 일반 회원(`USER`) | 관리자(`ADMIN`) |
+|---|---|---|---|
+| `GET /` | 통과 | 통과 | 통과 |
+| `GET /article/new` | `/login`으로 이동 | 통과 | 통과 |
+| `GET /admin/members` | `/login`으로 이동 | `403` | 통과 |
+
+**그 결과가 나온 이유**
+
+- 규칙은 **위에서부터 차례로** 비교, 처음 일치한 규칙 적용
+- `/article/new`는 앞의 두 규칙과 맞지 않아 마지막 `anyRequest().authenticated()` 적용
+
+**주의점**
+
+- `anyRequest()`는 반드시 마지막에 작성. 앞에 두면 뒤의 규칙이 모두 무시되어 시작 시 오류
+- `permitAll()` 경로에 정적 파일(`/css/**`, `/js/**`)과 오류 페이지(`/error`)를 빠뜨리면 화면이 깨지거나 오류 응답이 로그인 페이지로 바뀜
+
+---
+
+### 3. 인증 흐름
+
+#### 3.1 전체 흐름
+
+> **쉬운 정의:** 입력한 아이디로 회원을 찾고, 비밀번호 해시를 비교해서 맞으면 "로그인한 사용자" 정보를 보관하는 과정
+
+```mermaid
+sequenceDiagram
+    participant F as 인증 필터
+    participant M as AuthenticationManager
+    participant P as AuthenticationProvider
+    participant U as UserDetailsService
+    participant E as PasswordEncoder
+    participant C as SecurityContext
+    F->>M: 아이디·비밀번호 전달
+    M->>P: 인증 위임
+    P->>U: loadUserByUsername(아이디)
+    U-->>P: UserDetails (해시된 비밀번호, 권한)
+    P->>E: matches(입력 비밀번호, 해시)
+    E-->>P: true
+    P-->>M: 인증 완료 Authentication
+    M-->>F: Authentication
+    F->>C: 저장 (세션 방식이면 세션에도 저장)
+```
+
+| 구성요소 | 역할 |
+|---|---|
+| `AuthenticationManager` | 인증 요청을 받아 알맞은 Provider에 맡기는 관리자 |
+| `AuthenticationProvider` | 실제 인증 수행 (기본: `DaoAuthenticationProvider`) |
+| `UserDetailsService` | 아이디로 회원 정보를 DB에서 조회 (직접 구현) |
+| `PasswordEncoder` | 입력 비밀번호와 저장된 해시 비교 |
+| `SecurityContext` | 인증된 사용자 정보(`Authentication`) 보관 |
+
+#### 3.2 `UserDetailsService` 구현
+
+**`UserDetailsService`**: 로그인 아이디로 사용자 정보를 찾아 `UserDetails`로 돌려주는 인터페이스
+
+**`UserDetails`**: Spring Security가 이해하는 사용자 정보 형식 (아이디, 비밀번호, 권한, 계정 상태)
+
+**아주 간단한 핵심 예시**
+
+```java
+@Service
+@RequiredArgsConstructor
+public class MemberDetailsService implements UserDetailsService {
+    private final MemberRepository memberRepository;
+
+    // 로그인 아이디로 회원을 찾아 Spring Security용 사용자 정보로 변환
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        MemberEntity member = memberRepository.findByUsername(username)
+                .orElseThrow(() -> new UsernameNotFoundException(username));
+
+        return User.builder()
+                .username(member.getUsername())
+                .password(member.getPassword())  // BCrypt 해시값
+                .roles(member.getRole())         // "USER" → 권한 "ROLE_USER"
+                .build();
+    }
+}
+```
+
+**예상 결과 (실행 전)**: `kim` / `1234`로 로그인 → `MemberDetailsService`가 `kim` 회원 조회 → 해시 비교 성공 → `/`로 이동
+
+**그 결과가 나온 이유**
+
+- `UserDetailsService` Bean이 하나 있으면 Spring Security가 자동으로 인증에 사용
+- `PasswordEncoder` Bean(`BCryptPasswordEncoder`)으로 비밀번호 비교
+
+**주의점**
+
+- 회원가입 때 `passwordEncoder.encode()`로 해시한 값을 저장해야 로그인 가능 (평문 저장 시 항상 실패)
+- 아이디가 없을 때와 비밀번호가 틀릴 때 모두 같은 "로그인 실패"로 처리됨 → 가입 여부 노출 방지 (수업 노트 Week06)
+
+#### 3.3 회원가입 시 비밀번호 해시
+
+```java
+@Service
+@RequiredArgsConstructor
+public class MemberService {
+    private final MemberRepository memberRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    // 비밀번호를 해시해서 회원 저장
+    @Transactional
+    public Long join(String username, String rawPassword) {
+        String hash = passwordEncoder.encode(rawPassword);
+        return memberRepository.save(new MemberEntity(username, hash, "USER")).getId();
+    }
+}
+```
+
+#### 3.4 로그인 사용자 꺼내기
+
+> **쉬운 정의:** 지금 요청을 보낸 사람이 누구인지 컨트롤러나 서비스에서 확인하는 방법
+
+**`SecurityContextHolder`**: 현재 요청의 `SecurityContext`를 보관하는 저장소. 요청을 처리하는 스레드마다 따로 보관
+
+```java
+// 방법 1: 컨트롤러 매개변수로 받기
+@GetMapping("/mypage")
+public String mypage(@AuthenticationPrincipal UserDetails user, Model model) {
+    model.addAttribute("username", user.getUsername());
+    return "members/mypage";
+}
+```
+
+```java
+// 방법 2: 어디서든 직접 꺼내기
+Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+String username = auth.getName();
+```
+
+- 세션 방식: 로그인 성공 시 `SecurityContext`를 세션에 저장 → 다음 요청에서 필터가 세션에서 다시 꺼냄
+- 수업 노트 Week06의 `session.getAttribute("loginUser")`를 Spring Security가 대신 처리하는 구조
+
+---
+
+### 4. 인가
+
+#### 4.1 URL별 권한
+
+> **쉬운 정의:** 주소마다 "누가 들어올 수 있는지"를 정하는 것
+
+| 메서드 | 의미 |
+|---|---|
+| `permitAll()` | 누구나 허용 |
+| `authenticated()` | 로그인한 사용자만 |
+| `hasRole("ADMIN")` | 권한 `ROLE_ADMIN`을 가진 사용자만 |
+| `hasAuthority("ROLE_ADMIN")` | 권한 이름을 그대로 비교 |
+| `hasAnyRole("ADMIN", "MANAGER")` | 둘 중 하나라도 있으면 허용 |
+| `denyAll()` | 모두 거부 |
+
+- `hasRole("ADMIN")`은 내부에서 `ROLE_`을 붙여 `ROLE_ADMIN`과 비교
+- `User.builder().roles("ADMIN")`도 `ROLE_ADMIN` 권한을 만듦 → 둘을 함께 쓰면 접두어가 자동으로 맞음
+
+#### 4.2 `@PreAuthorize`: 메서드 단위 권한
+
+> **쉬운 정의:** 주소가 아니라 메서드 앞에 "이 메서드는 관리자만 실행 가능" 같은 조건을 붙이는 방법
+
+```java
+@Configuration
+@EnableMethodSecurity  // @PreAuthorize 사용 설정
+public class MethodSecurityConfig { }
+```
+
+```java
+@Service
+public class AdminService {
+    // 관리자만 회원 강제 탈퇴 가능
+    @PreAuthorize("hasRole('ADMIN')")
+    public void banMember(Long memberId) { ... }
+}
+```
+
+**본인 데이터 확인**: URL 권한만으로는 "본인 글인지"를 판단할 수 없음 → 서비스에서 직접 비교
+
+```java
+// 글 수정: 작성자 본인만 가능
+@Transactional
+public void update(Long articleId, String username, String title, String content) {
+    ArticleEntity article = articleRepository.findById(articleId).orElseThrow();
+
+    // 로그인 사용자와 작성자가 다르면 거부 → 403
+    if (!article.getMember().getUsername().equals(username)) {
+        throw new AccessDeniedException("본인 글만 수정 가능");
+    }
+    article.update(title, content);
+}
+```
+
+- 수업 노트 Week13의 IDOR 대비 방법을 Spring Security 예외로 구현한 형태
+
+#### 4.3 401과 403
+
+| 상황 | 처리 구성요소 | 폼 로그인 | REST API |
+|---|---|---|---|
+| 로그인 안 함 | `AuthenticationEntryPoint` | 로그인 페이지로 `302` 이동 | `401 Unauthorized` |
+| 로그인했지만 권한 없음 | `AccessDeniedHandler` | `403` 오류 페이지 | `403 Forbidden` |
+
+- REST API에서는 로그인 페이지 이동 대신 `401` JSON 응답이 필요 → `exceptionHandling()`에서 두 구성요소를 직접 등록
+
+---
+
+### 5. 로그인 방식
+
+#### 5.1 세션 로그인 (`formLogin`)
+
+> **쉬운 정의:** 로그인에 성공하면 서버가 세션에 사용자 정보를 저장하고, 브라우저는 `JSESSIONID` 쿠키로 자신을 증명하는 방식
+
+- 2.3의 `formLogin()` 설정이 이 방식
+- `POST /login` 처리는 `UsernamePasswordAuthenticationFilter`가 담당 → 로그인 컨트롤러를 직접 만들 필요 없음
+- 로그인 성공 시 세션 ID 자동 교체 → 세션 고정 공격 방어 (수업 노트 Week04)
+- 적합한 경우: Mustache·JSP 같은 서버 렌더링 화면
+
+#### 5.2 JWT 로그인
+
+> **쉬운 정의:** 로그인에 성공하면 서버가 위조할 수 없는 출입증(토큰)을 발급하고, 클라이언트가 매 요청마다 그 출입증을 보여 주는 방식
+
+**JWT(JSON Web Token)**: 사용자 정보와 서명을 `헤더.페이로드.서명` 세 부분으로 담은 토큰
+
+```text
+eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJraW0iLCJyb2xlIjoiVVNFUiJ9.k3J...
+└─ 헤더(알고리즘) ──┘ └──── 페이로드(아이디, 권한, 만료) ────┘ └ 서명
+```
+
+**작동 원리**
+
+```mermaid
+sequenceDiagram
+    participant R as React
+    participant L as 로그인 API
+    participant J as JWT 필터
+    participant A as 게시글 API
+    R->>L: POST /api/login (아이디, 비밀번호)
+    L-->>R: 토큰 발급
+    R->>J: GET /api/articles (Authorization: Bearer 토큰)
+    J->>J: 서명·만료 검증 → SecurityContext에 사용자 저장
+    J->>A: 요청 전달
+    A-->>R: 게시글 목록
+```
+
+**JWT 필터 예시**: 토큰 생성·검증은 `JwtProvider`가 담당한다고 가정 (jjwt 같은 라이브러리 사용)
+
+```java
+@Component
+@RequiredArgsConstructor
+public class JwtAuthenticationFilter extends OncePerRequestFilter {
+    private final JwtProvider jwtProvider;
+    private final UserDetailsService userDetailsService;
+
+    // 요청마다 Authorization 헤더의 토큰을 검증해 로그인 사용자로 등록
+    @Override
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
+                                    FilterChain chain) throws ServletException, IOException {
+        String header = request.getHeader("Authorization");
+
+        // "Bearer "로 시작하는 유효한 토큰이 있을 때만 인증 정보 등록
+        if (header != null && header.startsWith("Bearer ")) {
+            String token = header.substring(7);
+            if (jwtProvider.isValid(token)) {
+                UserDetails user = userDetailsService.loadUserByUsername(jwtProvider.getUsername(token));
+                Authentication auth = new UsernamePasswordAuthenticationToken(
+                        user, null, user.getAuthorities());
+                SecurityContextHolder.getContext().setAuthentication(auth);
+            }
+        }
+        chain.doFilter(request, response);  // 다음 필터로 진행
+    }
+}
+```
+
+```java
+// JWT 방식 SecurityFilterChain: 세션·폼 로그인·CSRF 끄고 JWT 필터 추가
+@Bean
+public SecurityFilterChain apiFilterChain(HttpSecurity http, JwtAuthenticationFilter jwtFilter)
+        throws Exception {
+    http
+        .csrf(csrf -> csrf.disable())
+        .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+        .formLogin(form -> form.disable())
+        .httpBasic(basic -> basic.disable())
+        .authorizeHttpRequests(auth -> auth
+            .requestMatchers("/api/login", "/api/signup").permitAll()
+            .anyRequest().authenticated())
+        .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+    return http.build();
+}
+```
+
+**예상 결과 (실행 전)**
+
+- 토큰 없이 `GET /api/articles` → `401` (또는 `403`, 진입점 설정에 따라 다름)
+- 올바른 토큰과 함께 요청 → 게시글 목록 응답
+
+**그 결과가 나온 이유**
+
+- `STATELESS` → 세션을 만들지 않으므로 매 요청마다 JWT 필터가 인증 정보를 새로 등록해야 함
+- `addFilterBefore(...)` → 폼 로그인 필터 위치보다 앞에서 토큰 검사
+
+**주의점**
+
+- 페이로드는 암호화가 아니라 Base64URL 인코딩 → 누구나 내용을 읽을 수 있음, 비밀번호 같은 값 저장 금지
+- 토큰은 서버에서 강제로 무효화하기 어려움 → 접근 토큰(Access Token)은 짧게(예: 30분), 재발급용 리프레시 토큰(Refresh Token)을 따로 운영
+- 토큰 보관 위치: `localStorage`는 XSS 공격에 노출, `HttpOnly` 쿠키는 스크립트에서 읽을 수 없지만 CSRF 대비 필요
+- 서명 키는 충분히 길게 만들고 환경변수로 관리 (수업 노트 Week08)
+
+#### 5.3 OAuth2 소셜 로그인
+
+> **쉬운 정의:** 우리 서비스가 비밀번호를 받지 않고, 구글·카카오 같은 외부 서비스가 "이 사람이 맞다"고 확인해 준 결과로 로그인하는 방식
+
+**OAuth2**: 사용자의 비밀번호를 넘기지 않고, 외부 서비스가 발급한 권한(토큰)으로 사용자 정보에 접근하는 표준 인증·인가 규약
+
+```mermaid
+sequenceDiagram
+    participant B as 브라우저
+    participant S as 우리 서버
+    participant G as 구글
+    B->>S: "구글로 로그인" 클릭
+    S-->>B: 구글 로그인 페이지로 이동
+    B->>G: 로그인 + 정보 제공 동의
+    G-->>B: 인가 코드와 함께 우리 서버로 이동
+    B->>S: 인가 코드 전달
+    S->>G: 인가 코드 → 액세스 토큰 교환
+    S->>G: 토큰으로 사용자 정보(이메일, 이름) 조회
+    S-->>B: 로그인 완료 (회원 저장·세션 생성)
+```
+
+```yaml
+# application.yml: 클라이언트 ID·비밀값은 환경변수로
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope: profile, email
+```
+
+```java
+http.oauth2Login(oauth -> oauth.defaultSuccessUrl("/"));
+```
+
+- 의존성: `spring-boot-starter-oauth2-client`
+- 처음 로그인한 사용자를 회원 테이블에 저장하려면 `OAuth2UserService`를 구현해 사용자 정보를 받아 처리
+- 카카오·네이버는 기본 제공되지 않아 `provider` 설정(인증 주소, 사용자 정보 주소)을 직접 추가
+
+---
+
+### 6. CSRF·CORS 설정
+
+#### 6.1 CSRF
+
+- 기본값: CSRF 보호 켜짐 → POST·PUT·DELETE 요청에 CSRF 토큰 필요 (수업 노트 Week09)
+- 세션 로그인 + 서버 렌더링 폼: 켜 둔 상태로 폼에 토큰 포함
+- JWT + REST API: 쿠키 기반 세션을 쓰지 않으므로 `csrf.disable()`이 일반적
+
+| 로그인 방식 | CSRF |
+|---|---|
+| 세션 + Mustache 폼 | 켜기 |
+| JWT를 `Authorization` 헤더로 전송 | 끄기 |
+| JWT를 쿠키로 전송 | 켜기 (쿠키는 자동 전송되므로 위조 요청 가능) |
+
+#### 6.2 CORS
+
+> **쉬운 정의:** Spring Security를 쓰면 CORS 허용 설정도 보안 필터 쪽에 등록해야 브라우저의 사전 요청이 통과함
+
+```java
+// SecurityFilterChain 안
+http.cors(Customizer.withDefaults());
+```
+
+```java
+// 허용할 프론트엔드 주소·메서드·헤더 설정
+@Bean
+public CorsConfigurationSource corsConfigurationSource() {
+    CorsConfiguration config = new CorsConfiguration();
+    config.setAllowedOrigins(List.of("http://localhost:5173"));
+    config.setAllowedMethods(List.of("GET", "POST", "PATCH", "DELETE"));
+    config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+    config.setAllowCredentials(true);
+
+    UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+    source.registerCorsConfiguration("/api/**", config);
+    return source;
+}
+```
+
+**주의점**
+
+- 브라우저는 실제 요청 전에 `OPTIONS` 사전 요청(Preflight)을 보냄 → Security에 CORS 설정이 없으면 이 요청이 인증 실패로 막혀 CORS 오류 발생
+- 수업 노트 Week13의 `WebMvcConfigurer` CORS 설정만으로는 Security 필터를 먼저 통과하지 못함
+
+---
+
+### 7. 핵심 정리
+
+| 주제 | 기억할 것 |
+|---|---|
+| 구조 | 보안은 DispatcherServlet 앞의 필터 체인에서 처리 |
+| 설정 | `SecurityFilterChain` Bean, 규칙은 위에서부터, `anyRequest()`는 마지막 |
+| 인증 | `UserDetailsService`로 회원 조회 + `PasswordEncoder`로 해시 비교 |
+| 로그인 사용자 | `@AuthenticationPrincipal` 또는 `SecurityContextHolder` |
+| 인가 | `hasRole("ADMIN")` = `ROLE_ADMIN`, 본인 확인은 서비스에서 직접 |
+| 401·403 | 로그인 안 함 = 401, 권한 없음 = 403 |
+| JWT | `STATELESS` + `OncePerRequestFilter`, 페이로드는 암호화 아님 |
+| CSRF·CORS | 세션 폼은 CSRF 켜기, Security 쪽에 CORS 등록 |
+
+---
+
+### 확인 질문
+
+2.3의 설정에서 ① 로그인하지 않은 사용자와 ② 권한이 `USER`인 회원이 각각 `GET /admin/members`를 요청하면 어떤 결과가 나오는지?
+
+<details>
+<summary>정답 보기</summary>
+
+- ① 로그인 안 함: 인증 필요 → `formLogin` 설정에 따라 `/login`으로 `302` 이동
+- ② `USER` 회원: 인증은 됐지만 `ROLE_ADMIN` 권한 없음 → `403 Forbidden`
+
+</details>
+
+---
+
+## 17부 테스트 · Spring 심화 Week03
+
+> Spring 심화 노트를 그대로 수록 (제목 단계만 이 문서 구조에 맞게 조정)
+> 이 부의 장 번호는 원문 번호이며 이 부 안에서만 유효, `수업 노트 WeekNN`은 1~14부의 주차, 그 외 `WeekNN`은 Spring 심화 주차
+
+- **이어지는 수업 노트**: Week08 `main`과 `test` 폴더·JUnit, Week08 보충 테스트 종류
+- **예제 기준**: `articleProjectC`의 `ArticleService`·`ArticleController`·`ArticleRepository`
+- **표기 규칙**: 코드는 직접 실행하지 않은 예시이며 결과는 모두 `예상 결과 (실행 전)`
+
+---
+
+### 1. 한눈에 보는 내용
+
+| 구분 | 내용 |
+|---|---|
+| 기본 도구 | JUnit5, AssertJ |
+| 단위 테스트 | Mockito(`@Mock`, `@InjectMocks`), Spring 없이 서비스만 검증 |
+| 계층별 테스트 | `@WebMvcTest` + MockMvc, `@DataJpaTest` |
+| 통합 테스트 | `@SpringBootTest`, 테스트 `@Transactional` 자동 롤백 |
+
+---
+
+### 2. 테스트가 필요한 이유
+
+> **쉬운 정의:** 내가 만든 코드가 의도대로 동작하는지 코드로 자동 확인하는 것
+
+**테스트 코드**: 실제 코드를 호출하고 결과가 기대값과 같은지 검사하는 코드
+
+**왜 필요한가**
+
+- 매번 서버를 켜고 브라우저로 눌러 보는 확인은 느리고 빠뜨리기 쉬움
+- 기능을 고친 뒤 다른 기능이 망가졌는지(회귀 버그) 몇 초 만에 확인
+- 테스트가 곧 "이 메서드는 이렇게 동작해야 함"을 보여 주는 문서
+
+**테스트 피라미드**
+
+```mermaid
+flowchart TB
+    E2E["통합 테스트 (@SpringBootTest)<br/>적게: 느리지만 전체 흐름 확인"]
+    SLICE["계층 테스트 (@WebMvcTest, @DataJpaTest)<br/>중간"]
+    UNIT["단위 테스트 (JUnit + Mockito)<br/>많이: 빠르고 원인 찾기 쉬움"]
+    E2E --- SLICE --- UNIT
+```
+
+**given-when-then 구조**: 테스트를 준비·실행·검증 세 부분으로 나누는 작성 방식
+
+```java
+// given: 준비 / when: 실행 / then: 검증
+```
+
+---
+
+### 3. JUnit5 기본
+
+> **쉬운 정의:** 메서드에 `@Test`를 붙이면 그 메서드를 테스트로 실행해 주는 Java 테스트 도구
+
+**JUnit5**: Java 표준 테스트 프레임워크. `spring-boot-starter-test`에 포함
+
+| 어노테이션 | 역할 |
+|---|---|
+| `@Test` | 테스트 메서드 지정 |
+| `@DisplayName("...")` | 실행 결과에 보일 테스트 이름 |
+| `@BeforeEach` | 각 테스트 실행 전마다 실행 |
+| `@AfterEach` | 각 테스트 실행 후마다 실행 |
+| `@Disabled` | 테스트 잠시 제외 |
+
+**아주 간단한 핵심 예시**: 수업 노트 Week09 보충의 `ArticleEntity.update()` 검증
+
+```java
+class ArticleEntityTest {
+
+    // 제목·내용 수정 메서드가 두 필드를 모두 바꾸는지 확인
+    @Test
+    @DisplayName("update()는 제목과 내용을 변경")
+    void update() {
+        // given
+        ArticleEntity article = new ArticleEntity("옛 제목", "옛 내용");
+
+        // when
+        article.update("새 제목", "새 내용");
+
+        // then
+        assertThat(article.getTitle()).isEqualTo("새 제목");
+        assertThat(article.getContent()).isEqualTo("새 내용");
+    }
+}
+```
+
+**예상 결과 (실행 전)**: IntelliJ 실행 결과 창에 `update()는 제목과 내용을 변경` ✔ 표시
+
+**그 결과가 나온 이유**
+
+- Spring을 띄우지 않는 순수 Java 객체 테스트 → 수 밀리초 안에 끝남
+- `assertThat(...)`의 기대값과 실제값이 같으면 통과, 다르면 실패 메시지 출력
+
+**주의점**
+
+- 테스트 클래스는 `src/test/java`의 같은 패키지에 작성
+- 테스트끼리 순서에 의존하지 않게 작성 → 실행 순서는 보장되지 않음
+
+---
+
+### 4. AssertJ
+
+> **쉬운 정의:** "실제값이 기대값과 같은가"를 영어 문장처럼 이어서 쓰는 검증 도구
+
+**AssertJ**: `assertThat(실제값).검증메서드(기대값)` 형태로 결과를 검사하는 라이브러리
+
+| 검증 | 예 |
+|---|---|
+| 같은 값 | `assertThat(title).isEqualTo("제목")` |
+| null 여부 | `assertThat(article).isNotNull()` |
+| 크기 | `assertThat(list).hasSize(3)` |
+| 포함 | `assertThat(title).contains("spring")` |
+| 필드 추출 | `assertThat(list).extracting("title").containsExactly("A", "B")` |
+| 예외 발생 | `assertThatThrownBy(() -> service.show(99L)).isInstanceOf(IllegalArgumentException.class)` |
+
+- import: `import static org.assertj.core.api.Assertions.*;`
+- JUnit의 `assertEquals(기대값, 실제값)`보다 순서를 헷갈릴 일이 적고 실패 메시지가 자세함
+
+---
+
+### 5. Mockito로 서비스 단위 테스트
+
+> **쉬운 정의:** 진짜 Repository 대신 "이렇게 물어보면 이렇게 답해"라고 정해 둔 가짜 객체를 넣어 서비스만 따로 시험하는 방법
+
+**Mock 객체**: 실제 객체 대신 정해 둔 값을 돌려주도록 만든 가짜 객체
+
+**Mockito**: Mock 객체를 만들고 동작을 지정·검증하는 라이브러리
+
+**왜 필요한가**
+
+- 서비스 테스트에 실제 DB를 쓰면 느리고, DB 상태에 따라 결과가 달라짐
+- 서비스의 판단 로직(없는 글이면 예외 등)만 빠르게 검증
+
+**테스트 대상 서비스**
+
+```java
+@Service
+@RequiredArgsConstructor
+public class ArticleService {
+    private final ArticleRepository articleRepository;
+
+    // id로 글 조회, 없으면 예외
+    public ArticleEntity show(Long id) {
+        return articleRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("글 없음: " + id));
+    }
+}
+```
+
+**아주 간단한 핵심 예시**
+
+```java
+@ExtendWith(MockitoExtension.class)
+class ArticleServiceTest {
+
+    @Mock
+    ArticleRepository articleRepository;   // 가짜 Repository
+
+    @InjectMocks
+    ArticleService articleService;         // 가짜를 주입받은 실제 서비스
+
+    // 글이 있으면 그 글을 반환
+    @Test
+    void show_found() {
+        given(articleRepository.findById(1L))
+                .willReturn(Optional.of(new ArticleEntity("제목", "내용")));
+
+        ArticleEntity result = articleService.show(1L);
+
+        assertThat(result.getTitle()).isEqualTo("제목");
+        verify(articleRepository).findById(1L);  // 실제로 1번 호출했는지 확인
+    }
+
+    // 글이 없으면 예외
+    @Test
+    void show_notFound() {
+        given(articleRepository.findById(99L)).willReturn(Optional.empty());
+
+        assertThatThrownBy(() -> articleService.show(99L))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("99");
+    }
+}
+```
+
+**예상 결과 (실행 전)**: 두 테스트 모두 통과, DB 연결 없이 1초 이내 종료
+
+**그 결과가 나온 이유**
+
+- `@Mock` → `ArticleRepository` 가짜 객체 생성, 정해 두지 않은 호출은 기본값(`null`, 빈 `Optional`) 반환
+- `given(...).willReturn(...)` → `findById(1L)` 호출 시 돌려줄 값 지정
+- `@InjectMocks` → 생성자 주입으로 가짜 Repository를 받은 `ArticleService` 생성
+
+| 구분 | `@Mock` | `@MockitoBean` |
+|---|---|---|
+| 사용 위치 | Spring 없는 단위 테스트 | Spring 컨텍스트를 띄우는 테스트 (`@WebMvcTest` 등) |
+| 하는 일 | 가짜 객체 생성 | 가짜 객체를 **Spring Bean으로 등록**해 기존 Bean 대체 |
+| 비고 | Mockito 기능 | Spring Boot 3.4부터 `@MockBean` 대신 사용 |
+
+**주의점**
+
+- import: `import static org.mockito.BDDMockito.*;` (`given`), `import static org.mockito.Mockito.*;` (`verify`)
+- Mock으로 모든 것을 가짜로 만들면 실제 연동 오류(쿼리 오타 등)는 찾지 못함 → Repository는 `@DataJpaTest`로 따로 검증
+
+---
+
+### 6. `@WebMvcTest` + MockMvc
+
+> **쉬운 정의:** 서버를 실제로 띄우지 않고, 가짜 HTTP 요청을 컨트롤러에 보내 응답 코드와 JSON을 확인하는 방법
+
+**`@WebMvcTest`**: 컨트롤러·필터·`@ControllerAdvice` 같은 웹 계층 Bean만 띄우는 테스트
+
+**MockMvc**: 가짜 HTTP 요청을 만들어 DispatcherServlet에 전달하고 응답을 검사하는 도구
+
+**테스트 대상 컨트롤러**
+
+```java
+@RestController
+@RequiredArgsConstructor
+public class ArticleApiController {
+    private final ArticleService articleService;
+
+    // 글 상세 조회 API
+    @GetMapping("/api/articles/{id}")
+    public ArticleResponse show(@PathVariable Long id) {
+        return ArticleResponse.from(articleService.show(id));
+    }
+}
+```
+
+**아주 간단한 핵심 예시**
+
+```java
+@WebMvcTest(ArticleApiController.class)
+class ArticleApiControllerTest {
+
+    @Autowired
+    MockMvc mockMvc;
+
+    @MockitoBean
+    ArticleService articleService;  // 서비스는 가짜 Bean으로 대체
+
+    // GET /api/articles/1 → 200과 글 제목 JSON
+    @Test
+    void show() throws Exception {
+        given(articleService.show(1L)).willReturn(new ArticleEntity("제목", "내용"));
+
+        mockMvc.perform(get("/api/articles/1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.title").value("제목"));
+    }
+}
+```
+
+**예상 결과 (실행 전)**: 테스트 통과, 응답 `200` + `{"title":"제목", ...}`
+
+**그 결과가 나온 이유**
+
+- `@WebMvcTest(ArticleApiController.class)` → 이 컨트롤러와 MVC 구성요소만 로드, 서비스·Repository는 로드하지 않음
+- 서비스가 없으면 주입 실패 → `@MockitoBean`으로 가짜 서비스 Bean 등록
+- `jsonPath("$.title")` → 응답 JSON의 `title` 필드 값 검사
+
+**POST 요청과 검증 실패 테스트**
+
+```java
+// 제목이 비어 있으면 400
+@Test
+void create_invalid() throws Exception {
+    String json = """
+            {"title": "", "content": "내용"}
+            """;
+
+    mockMvc.perform(post("/api/articles")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(json))
+            .andExpect(status().isBadRequest());
+}
+```
+
+**주의점**
+
+- Spring Security가 있으면 `@WebMvcTest`에도 보안 필터가 적용 → 인증이 필요한 URL은 `@WithMockUser`를 붙여 로그인 사용자로 실행
+- POST 테스트에서 CSRF가 켜져 있으면 `.with(csrf())` 추가 필요
+- import: `MockMvcRequestBuilders.*`, `MockMvcResultMatchers.*` (static)
+
+---
+
+### 7. `@DataJpaTest`
+
+> **쉬운 정의:** JPA 관련 Bean만 띄워서 Repository의 저장·조회 쿼리가 맞는지 실제 DB(보통 메모리 DB)로 확인하는 테스트
+
+**`@DataJpaTest`**: Entity·Repository·DataSource 등 JPA 구성요소만 로드하고, 각 테스트를 트랜잭션 안에서 실행한 뒤 롤백하는 테스트
+
+**아주 간단한 핵심 예시**
+
+```java
+@DataJpaTest
+class ArticleRepositoryTest {
+
+    @Autowired
+    ArticleRepository articleRepository;
+
+    // 제목 검색 쿼리 메서드가 포함 검색으로 동작하는지 확인
+    @Test
+    void findByTitleContaining() {
+        articleRepository.save(new ArticleEntity("spring 입문", "내용"));
+        articleRepository.save(new ArticleEntity("java 기초", "내용"));
+
+        List<ArticleEntity> result = articleRepository.findByTitleContaining("spring");
+
+        assertThat(result).hasSize(1);
+        assertThat(result.get(0).getTitle()).isEqualTo("spring 입문");
+    }
+}
+```
+
+**예상 결과 (실행 전)**: 테스트 통과, 실행 로그에 `INSERT` 2번과 `SELECT ... WHERE title LIKE ?` 출력
+
+**그 결과가 나온 이유**
+
+- 기본 설정: 메모리 DB(H2)로 DataSource 교체 → 실제 운영 DB를 건드리지 않음
+- 테스트가 끝나면 롤백 → 저장한 두 글은 다음 테스트에 남지 않음
+
+**주의점**
+
+- 쿼리 메서드 이름 오타, JPQL 문법 오류, fetch join 결과 같은 **DB와 맞물리는 부분**을 검증하는 용도
+- 운영 DB가 MySQL이면 H2와 문법 차이로 결과가 다를 수 있음 → 필요하면 Testcontainers로 실제 MySQL 사용
+
+---
+
+### 8. `@SpringBootTest`와 테스트 롤백
+
+#### 8.1 `@SpringBootTest`
+
+> **쉬운 정의:** 애플리케이션 전체를 실제처럼 띄워서 컨트롤러부터 DB까지 한 번에 확인하는 테스트
+
+**`@SpringBootTest`**: 모든 Bean을 로드하는 통합 테스트
+
+```java
+@SpringBootTest
+@Transactional
+class ArticleServiceIntegrationTest {
+
+    @Autowired ArticleService articleService;
+    @Autowired ArticleRepository articleRepository;
+
+    // 서비스로 저장한 글을 Repository로 다시 조회
+    @Test
+    void createAndFind() {
+        Long id = articleService.create("제목", "내용");
+
+        ArticleEntity found = articleRepository.findById(id).orElseThrow();
+        assertThat(found.getTitle()).isEqualTo("제목");
+    }
+}
+```
+
+#### 8.2 테스트의 `@Transactional`이 롤백되는 원리
+
+> **쉬운 정의:** 테스트 메서드에 붙은 `@Transactional`은 커밋 대신 항상 롤백하도록 정해져 있음
+
+**작동 원리**
+
+```mermaid
+sequenceDiagram
+    participant T as 테스트 프레임워크
+    participant M as 테스트 메서드
+    participant DB as DB
+    T->>DB: 트랜잭션 시작
+    T->>M: 테스트 실행 (INSERT 등)
+    M-->>T: 테스트 종료
+    T->>DB: 롤백 (커밋하지 않음)
+```
+
+- Spring 테스트 프레임워크가 테스트마다 트랜잭션을 시작하고, 끝나면 롤백
+- 서비스 메서드의 `@Transactional`은 테스트 트랜잭션에 합류(`REQUIRED`) → 함께 롤백
+- 커밋이 필요한 테스트: 메서드에 `@Commit` 또는 `@Rollback(false)`
+
+**주의점**
+
+- `@SpringBootTest(webEnvironment = RANDOM_PORT)`로 실제 HTTP 요청을 보내면 서버가 다른 스레드에서 처리 → 테스트 트랜잭션과 무관하게 **커밋됨** → 데이터가 남음
+- 롤백되는 테스트는 `flush`가 일어나지 않아 UPDATE SQL 오류를 놓칠 수 있음 → 필요하면 `entityManager.flush()` 호출
+- `@SpringBootTest`는 느림 → 대부분은 단위·계층 테스트로, 핵심 흐름만 통합 테스트로 작성
+
+---
+
+### 9. 핵심 정리
+
+| 주제 | 기억할 것 |
+|---|---|
+| 구조 | given-when-then, 단위 테스트를 가장 많이 |
+| AssertJ | `assertThat(실제).isEqualTo(기대)`, 예외는 `assertThatThrownBy` |
+| Mockito | `@Mock` + `@InjectMocks` + `given().willReturn()` + `verify()` |
+| `@MockitoBean` | Spring 컨텍스트 안의 Bean을 가짜로 교체 (Boot 3.4+) |
+| `@WebMvcTest` | 웹 계층만, MockMvc로 상태 코드·JSON 검사 |
+| `@DataJpaTest` | JPA만, 메모리 DB + 자동 롤백 |
+| `@SpringBootTest` | 전체 로드, 느림, 테스트 `@Transactional`은 롤백 |
+
+---
+
+### 확인 질문
+
+`@SpringBootTest` + `@Transactional`이 붙은 테스트 클래스에서 첫 번째 테스트가 글 1개를 저장함. 두 번째 테스트에서 `articleRepository.count()`를 호출하면 첫 번째 테스트의 글이 포함되는지와 그 이유는?
+
+<details>
+<summary>정답 보기</summary>
+
+- 포함되지 않음
+- 테스트 메서드의 `@Transactional`은 테스트가 끝날 때 커밋하지 않고 롤백 → 첫 번째 테스트의 INSERT가 취소됨
+- 예외: `RANDOM_PORT`로 실제 HTTP 요청을 보내 저장했다면 서버 스레드에서 커밋되어 남음
+
+</details>
+
+---
+
+## 18부 Spring MVC 심화 · Spring 심화 Week04
+
+> Spring 심화 노트를 그대로 수록 (제목 단계만 이 문서 구조에 맞게 조정)
+> 이 부의 장 번호는 원문 번호이며 이 부 안에서만 유효, `수업 노트 WeekNN`은 1~14부의 주차, 그 외 `WeekNN`은 Spring 심화 주차
+
+- **이어지는 수업 노트**: Week07 Spring MVC 처리 흐름, Week09 폼 바인딩·Bean Validation, Week13 REST 컨트롤러·`ResponseEntity`, 튜터 4차시 전역 예외 처리
+- **예제 기준**: `articleProjectC` 게시글 REST API (`/api/articles`)
+- **표기 규칙**: 코드는 직접 실행하지 않은 예시이며 결과는 모두 `예상 결과 (실행 전)`
+
+---
+
+### 1. 한눈에 보는 내용
+
+| 구분 | 내용 |
+|---|---|
+| 요청 처리 흐름 | HandlerMapping → HandlerAdapter → ArgumentResolver → HttpMessageConverter → ViewResolver |
+| 예외 처리 | `@ResponseStatus`, `@ExceptionHandler`, `@RestControllerAdvice` |
+| 검증 심화 | 검증 실패 응답, 커스텀 검증 어노테이션, 검증 그룹 |
+| 응답 다루기 | `ResponseEntity` 헤더, 파일 다운로드 |
+
+---
+
+### 2. 요청 처리 전체 흐름
+
+#### 2.1 구성요소와 순서
+
+> **쉬운 정의:** 요청 하나가 들어오면 "누가 처리할지 찾고 → 매개변수를 만들어 호출하고 → 결과를 화면이나 JSON으로 바꾸는" 과정
+
+**작동 원리**
+
+```mermaid
+flowchart TD
+    R["HTTP 요청"] --> DS["DispatcherServlet"]
+    DS --> HM["HandlerMapping<br/>처리할 컨트롤러 메서드 찾기"]
+    HM --> HA["HandlerAdapter<br/>메서드 호출 담당"]
+    HA --> AR["ArgumentResolver<br/>매개변수 값 만들기"]
+    AR --> C["컨트롤러 메서드 실행"]
+    C --> Q{"반환 방식"}
+    Q -->|"뷰 이름 (@Controller)"| VR["ViewResolver<br/>템플릿 찾기"] --> V["Mustache 렌더링 → HTML"]
+    Q -->|"객체 (@RestController)"| MC["HttpMessageConverter<br/>객체 → JSON"]
+```
+
+| 구성요소 | 역할 | 수업에서 본 예 |
+|---|---|---|
+| `HandlerMapping` | URL·HTTP 메서드로 실행할 메서드 결정 | `@GetMapping("/article/{id}")` |
+| `HandlerAdapter` | 찾은 메서드를 실제로 호출 | (자동) |
+| `ArgumentResolver` | 매개변수에 넣을 값 생성 | `@PathVariable`, DTO 바인딩, `Model` |
+| `HttpMessageConverter` | 요청 바디 ↔ 객체 변환 | `@RequestBody`, `@RestController` 반환값 |
+| `ViewResolver` | 뷰 이름 → 템플릿 파일 | `"articles/show"` → `show.mustache` |
+
+- 수업 노트 Week07은 HandlerMapping·ViewResolver까지, 이 절은 그 사이의 매개변수·JSON 변환 단계를 추가
+
+#### 2.2 ArgumentResolver
+
+> **쉬운 정의:** 컨트롤러 매개변수를 보고 "이 자리에는 이 값이 들어가야 해"를 판단해 채워 주는 구성요소
+
+**`HandlerMethodArgumentResolver`**: 컨트롤러 메서드의 매개변수 값을 만들어 주는 인터페이스
+
+| 매개변수 | 값을 만드는 방법 |
+|---|---|
+| `@RequestParam String q` | 쿼리 스트링·폼 파라미터 |
+| `@PathVariable Long id` | URL 경로 값 |
+| `ArticleDTO dto` (`@ModelAttribute`) | 파라미터 이름 → 객체 필드 |
+| `@RequestBody ArticleDTO dto` | HttpMessageConverter로 JSON → 객체 |
+| `Model`, `HttpServletRequest` | Spring이 가진 객체 그대로 |
+| `@AuthenticationPrincipal UserDetails user` | Spring Security의 로그인 사용자 |
+
+**커스텀 ArgumentResolver**: 세션의 로그인 회원을 매개변수로 바로 받기
+
+```java
+@Target(ElementType.PARAMETER)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface LoginMember { }
+```
+
+```java
+public class LoginMemberArgumentResolver implements HandlerMethodArgumentResolver {
+
+    // @LoginMember가 붙은 MemberEntity 매개변수만 처리
+    @Override
+    public boolean supportsParameter(MethodParameter parameter) {
+        return parameter.hasParameterAnnotation(LoginMember.class)
+                && parameter.getParameterType().equals(MemberEntity.class);
+    }
+
+    // 세션에서 로그인 회원을 꺼내 매개변수 값으로 사용
+    @Override
+    public Object resolveArgument(MethodParameter parameter, ModelAndViewContainer mav,
+                                  NativeWebRequest webRequest, WebDataBinderFactory binder) {
+        HttpServletRequest request = (HttpServletRequest) webRequest.getNativeRequest();
+        HttpSession session = request.getSession(false);
+        return session == null ? null : session.getAttribute("loginUser");
+    }
+}
+```
+
+```java
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
+    // 커스텀 ArgumentResolver 등록
+    @Override
+    public void addArgumentResolvers(List<HandlerMethodArgumentResolver> resolvers) {
+        resolvers.add(new LoginMemberArgumentResolver());
+    }
+}
+```
+
+```java
+// 사용: 매번 session.getAttribute()를 쓰지 않아도 됨
+@GetMapping("/mypage")
+public String mypage(@LoginMember MemberEntity member, Model model) { ... }
+```
+
+#### 2.3 HttpMessageConverter
+
+> **쉬운 정의:** HTTP 바디의 글자(JSON 등)와 Java 객체를 서로 바꿔 주는 번역기
+
+**`HttpMessageConverter`**: 요청 바디를 객체로 읽고, 반환 객체를 응답 바디로 쓰는 변환기
+
+| 변환기 | 담당 형식 |
+|---|---|
+| `StringHttpMessageConverter` | `String` ↔ `text/plain` |
+| `MappingJackson2HttpMessageConverter` | 객체 ↔ `application/json` (Jackson 사용) |
+| `ByteArrayHttpMessageConverter` | `byte[]` ↔ 파일 등 바이너리 |
+
+**아주 간단한 핵심 예시**
+
+```java
+public record ArticleResponse(Long id, String title, LocalDateTime createdAt) {}
+
+@GetMapping("/api/articles/{id}")
+public ArticleResponse show(@PathVariable Long id) {
+    return new ArticleResponse(id, "첫 글", LocalDateTime.of(2026, 12, 1, 9, 0));
+}
+```
+
+**예상 결과 (실행 전)**
+
+```json
+{"id": 1, "title": "첫 글", "createdAt": "2026-12-01T09:00:00"}
+```
+
+**그 결과가 나온 이유**
+
+- `@RestController`의 반환값 → ViewResolver를 거치지 않고 HttpMessageConverter로 이동
+- 요청의 `Accept`와 반환 타입을 보고 Jackson 변환기 선택 → record의 필드를 JSON으로 변환
+- `LocalDateTime`은 Spring Boot 기본 설정으로 ISO 형식 문자열 변환
+
+**주의점**
+
+- Jackson은 getter(또는 record 접근자)로 필드를 읽음 → getter 없는 클래스는 빈 JSON `{}`
+- 요청의 `Content-Type`을 처리할 변환기가 없으면 `415`, 요청한 `Accept` 형식으로 응답할 수 없으면 `406`
+
+---
+
+### 3. 예외 처리 3단계
+
+> **쉬운 정의:** 예외가 났을 때 500 오류 화면 대신, 상황에 맞는 상태 코드와 메시지로 바꿔 응답하는 방법
+
+#### 3.1 `@ResponseStatus`: 예외 클래스에 상태 코드 지정
+
+```java
+// 이 예외가 컨트롤러 밖으로 던져지면 404 응답
+@ResponseStatus(HttpStatus.NOT_FOUND)
+public class ArticleNotFoundException extends RuntimeException {
+    public ArticleNotFoundException(Long id) {
+        super("글 없음: " + id);
+    }
+}
+```
+
+- 가장 간단하지만 응답 바디 형식은 Spring Boot 기본 오류 형식으로 고정
+
+#### 3.2 `@ExceptionHandler`: 컨트롤러 안에서 처리
+
+```java
+@RestController
+public class ArticleApiController {
+
+    // 이 컨트롤러에서 발생한 ArticleNotFoundException 처리
+    @ExceptionHandler(ArticleNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleNotFound(ArticleNotFoundException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponse("ARTICLE_NOT_FOUND", e.getMessage()));
+    }
+}
+```
+
+- 그 컨트롤러 안에서 발생한 예외에만 적용
+
+#### 3.3 `@RestControllerAdvice`: 전역 처리
+
+**`@RestControllerAdvice`**: 모든 컨트롤러의 예외를 한곳에서 처리하는 클래스 지정 (`@ControllerAdvice` + `@ResponseBody`)
+
+```java
+public record ErrorResponse(String code, String message) {}
+```
+
+```java
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    // 글 없음 → 404
+    @ExceptionHandler(ArticleNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleNotFound(ArticleNotFoundException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponse("ARTICLE_NOT_FOUND", e.getMessage()));
+    }
+
+    // 예상하지 못한 모든 예외 → 500, 내부 메시지는 로그에만
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorResponse> handleUnknown(Exception e) {
+        log.error("처리되지 않은 예외", e);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(new ErrorResponse("SERVER_ERROR", "서버 오류가 발생했습니다"));
+    }
+}
+```
+
+**예상 결과 (실행 전)**: `GET /api/articles/999` → `404` + `{"code":"ARTICLE_NOT_FOUND","message":"글 없음: 999"}`
+
+**그 결과가 나온 이유**
+
+- 서비스에서 던진 `ArticleNotFoundException`이 컨트롤러 밖으로 전파
+- DispatcherServlet이 예외 처리기를 찾음: 컨트롤러 안의 `@ExceptionHandler` → `@RestControllerAdvice` 순서
+- 여러 핸들러가 맞으면 더 구체적인 예외 타입(`ArticleNotFoundException`)이 `Exception`보다 우선
+
+| 방식 | 적용 범위 | 응답 바디 지정 | 사용 시점 |
+|---|---|---|---|
+| `@ResponseStatus` | 예외 클래스 | 불가 (기본 형식) | 상태 코드만 바꾸면 될 때 |
+| `@ExceptionHandler` | 그 컨트롤러 | 가능 | 한 컨트롤러만의 특별한 처리 |
+| `@RestControllerAdvice` | 전체 컨트롤러 | 가능 | 응답 형식을 통일할 때 (기본 선택) |
+
+**주의점**
+
+- 아무 처리도 없으면 Spring Boot 기본 오류 처리(`/error`, `BasicErrorController`)가 응답 → 화면은 Whitelabel Error Page, API는 기본 JSON
+- `@ExceptionHandler(Exception.class)`에서 `e.getMessage()`를 그대로 응답하면 SQL·내부 구조 노출 위험
+- Spring 6의 표준 오류 형식 `ProblemDetail`(RFC 9457)을 반환하는 방법도 있음
+
+---
+
+### 4. 검증 심화
+
+#### 4.1 검증 실패 응답 만들기
+
+> **쉬운 정의:** `@Valid` 검사에 실패했을 때 어떤 필드가 왜 틀렸는지 JSON으로 알려 주는 응답
+
+- `@RequestBody @Valid` 실패 → `MethodArgumentNotValidException` 발생 → 처리하지 않으면 `400` + 기본 오류 형식
+- 프론트엔드가 입력칸마다 오류를 표시하려면 필드별 메시지가 필요
+
+```java
+public record ArticleRequest(
+        @NotBlank(message = "제목은 필수") String title,
+        @Size(max = 1000, message = "내용은 1000자 이하") String content) {}
+```
+
+```java
+// GlobalExceptionHandler 안: 검증 실패 → 400 + 필드별 메시지
+@ExceptionHandler(MethodArgumentNotValidException.class)
+public ResponseEntity<Map<String, String>> handleValidation(MethodArgumentNotValidException e) {
+    Map<String, String> errors = new LinkedHashMap<>();
+
+    // 실패한 필드마다 이름과 메시지 저장
+    for (FieldError fe : e.getBindingResult().getFieldErrors()) {
+        errors.put(fe.getField(), fe.getDefaultMessage());
+    }
+    return ResponseEntity.badRequest().body(errors);
+}
+```
+
+**예상 결과 (실행 전)**: `{"title": "", "content": "..."}` 전송 → `400` + `{"title": "제목은 필수"}`
+
+**주의점**
+
+- 폼(`@ModelAttribute`) 검증 실패는 `BindException`, `@RequestBody`는 `MethodArgumentNotValidException` (Spring 6에서는 후자가 전자를 상속)
+- 매개변수에 `BindingResult`를 함께 받으면 예외가 발생하지 않고 결과가 `BindingResult`에 담김 (수업 노트 Week09 보충)
+
+#### 4.2 커스텀 검증 어노테이션
+
+> **쉬운 정의:** 기본 어노테이션으로 표현할 수 없는 규칙을 `@NotBlank`처럼 쓸 수 있는 새 어노테이션으로 만드는 것
+
+**아주 간단한 핵심 예시**: 아이디로 `admin` 사용 금지
+
+```java
+@Target(ElementType.FIELD)
+@Retention(RetentionPolicy.RUNTIME)
+@Constraint(validatedBy = NotReservedValidator.class)
+public @interface NotReserved {
+    String message() default "사용할 수 없는 아이디";
+    Class<?>[] groups() default {};
+    Class<? extends Payload>[] payload() default {};
+}
+```
+
+```java
+public class NotReservedValidator implements ConstraintValidator<NotReserved, String> {
+    private static final Set<String> RESERVED = Set.of("admin", "root", "system");
+
+    // 예약어 목록에 없으면 통과 (null은 @NotBlank가 따로 검사)
+    @Override
+    public boolean isValid(String value, ConstraintValidatorContext context) {
+        return value == null || !RESERVED.contains(value.toLowerCase());
+    }
+}
+```
+
+```java
+public record SignupRequest(@NotBlank @NotReserved String username, @NotBlank String password) {}
+```
+
+**예상 결과 (실행 전)**: `username = "Admin"` → 검증 실패, 메시지 `사용할 수 없는 아이디`
+
+- `message`, `groups`, `payload` 세 속성은 Bean Validation 규칙상 필수
+
+#### 4.3 검증 그룹
+
+> **쉬운 정의:** 같은 DTO라도 "등록할 때"와 "수정할 때" 다른 검사 규칙을 적용하는 방법
+
+```java
+public interface OnCreate { }
+public interface OnUpdate { }
+
+public class ArticleForm {
+    @NotNull(groups = OnUpdate.class)   // 수정할 때만 id 필수
+    private Long id;
+
+    @NotBlank(groups = {OnCreate.class, OnUpdate.class})
+    private String title;
+}
+```
+
+```java
+@PostMapping("/api/articles")
+public ArticleResponse create(@RequestBody @Validated(OnCreate.class) ArticleForm form) { ... }
+```
+
+- 그룹은 `@Valid`가 아니라 Spring의 `@Validated(그룹.class)`로 지정
+- 실무에서는 그룹 대신 `ArticleCreateRequest`, `ArticleUpdateRequest`처럼 **요청별 DTO를 나누는 방식**이 더 읽기 쉬워 많이 사용
+
+---
+
+### 5. `ResponseEntity` 헤더와 파일 다운로드
+
+#### 5.1 헤더 설정
+
+> **쉬운 정의:** 응답의 상태 코드·헤더·바디를 직접 조립하는 응답 상자 (수업 노트 Week13)
+
+```java
+// 생성 성공: 201 + Location 헤더(새 글 주소) + 바디
+@PostMapping("/api/articles")
+public ResponseEntity<ArticleResponse> create(@RequestBody @Valid ArticleRequest req) {
+    ArticleResponse saved = articleService.create(req);
+    return ResponseEntity
+            .created(URI.create("/api/articles/" + saved.id()))
+            .body(saved);
+}
+```
+
+**예상 결과 (실행 전)**
+
+```http
+HTTP/1.1 201 Created
+Location: /api/articles/7
+Content-Type: application/json
+
+{"id":7,"title":"새 글","createdAt":"..."}
+```
+
+| 메서드 | 결과 |
+|---|---|
+| `ResponseEntity.ok(body)` | `200` |
+| `ResponseEntity.created(uri).body(body)` | `201` + `Location` |
+| `ResponseEntity.noContent().build()` | `204` |
+| `ResponseEntity.status(코드).header(이름, 값).body(body)` | 직접 지정 |
+
+#### 5.2 파일 다운로드
+
+> **쉬운 정의:** 응답 바디에 파일 내용을 담고, 헤더로 "화면에 띄우지 말고 이 이름으로 저장해"라고 알려 주는 것
+
+```java
+// 첨부파일 다운로드: DB에 저장된 id로만 파일을 찾음
+@GetMapping("/api/files/{id}")
+public ResponseEntity<Resource> download(@PathVariable Long id) throws MalformedURLException {
+    FileEntity file = fileRepository.findById(id).orElseThrow();
+    Resource resource = new UrlResource(Path.of("/uploads", file.getSavedName()).toUri());
+
+    ContentDisposition disposition = ContentDisposition.attachment()
+            .filename(file.getOriginalName(), StandardCharsets.UTF_8)  // 한글 파일명 인코딩
+            .build();
+
+    return ResponseEntity.ok()
+            .header(HttpHeaders.CONTENT_DISPOSITION, disposition.toString())
+            .contentType(MediaType.APPLICATION_OCTET_STREAM)
+            .body(resource);
+}
+```
+
+**예상 결과 (실행 전)**: 브라우저가 파일을 화면에 열지 않고 `원본파일명.pdf`로 저장
+
+**그 결과가 나온 이유**
+
+- `Content-Disposition: attachment` → 브라우저에 "다운로드"로 처리하라는 지시
+- `Resource` 반환 → `ResourceHttpMessageConverter`가 파일 내용을 바디에 씀
+
+**주의점**
+
+- 요청 파라미터의 파일 이름으로 경로를 만들면 경로 조작 공격 → DB의 id로 저장 이름을 찾아 사용 (수업 노트 Week05 보충)
+- 한글 파일명은 `filename(이름, UTF_8)`으로 인코딩하지 않으면 깨짐
+
+---
+
+### 6. 핵심 정리
+
+| 주제 | 기억할 것 |
+|---|---|
+| 처리 흐름 | 찾기(HandlerMapping) → 호출(HandlerAdapter) → 매개변수(ArgumentResolver) → 변환(MessageConverter 또는 ViewResolver) |
+| ArgumentResolver | 매개변수 값을 만드는 구성요소, 직접 만들어 등록 가능 |
+| MessageConverter | `@RequestBody`·`@RestController` 반환값 ↔ JSON, 415·406 |
+| 예외 처리 | 기본은 `@RestControllerAdvice`, 구체적인 예외 타입이 우선 |
+| 검증 실패 | `MethodArgumentNotValidException` → 필드별 메시지 400 |
+| 커스텀 검증 | 어노테이션 + `ConstraintValidator` |
+| 응답 | `created()`·`noContent()`, 다운로드는 `Content-Disposition: attachment` |
+
+---
+
+### 확인 질문
+
+`@RestController`의 메서드가 `ArticleResponse` 객체를 반환할 때, 이 객체를 JSON으로 바꾸는 구성요소는 무엇이며 ViewResolver를 거치는지?
+
+<details>
+<summary>정답 보기</summary>
+
+- `HttpMessageConverter` 중 `MappingJackson2HttpMessageConverter`(Jackson)가 JSON으로 변환
+- ViewResolver는 거치지 않음 → `@ResponseBody`(또는 `@RestController`) 반환값은 뷰 이름이 아니라 응답 바디로 처리
+
+</details>
+
+---
+
+## 19부 트랜잭션 심화 · Spring 심화 Week05
+
+> Spring 심화 노트를 그대로 수록 (제목 단계만 이 문서 구조에 맞게 조정)
+> 이 부의 장 번호는 원문 번호이며 이 부 안에서만 유효, `수업 노트 WeekNN`은 1~14부의 주차, 그 외 `WeekNN`은 Spring 심화 주차
+
+- **이어지는 수업 노트**: Week10 DB 저장, Week13 서비스 레이어·`@Transactional`·AOP 프록시
+- **예제 기준**: `articleProjectC` 게시글·회원·포인트 서비스
+- **표기 규칙**: 코드는 직접 실행하지 않은 예시이며 결과는 모두 `예상 결과 (실행 전)`
+
+---
+
+### 1. 한눈에 보는 내용
+
+| 구분 | 내용 |
+|---|---|
+| 전파 | 이미 트랜잭션이 있을 때 새 메서드가 합류할지, 따로 시작할지 |
+| 롤백 규칙 | 어떤 예외에서 롤백되는지, `rollbackFor`·`readOnly` |
+| 격리 수준 | 동시에 실행되는 트랜잭션이 서로의 변경을 어디까지 보는지 |
+| 락 | 동시 수정으로 값이 사라지는 문제와 낙관적·비관적 락 |
+
+---
+
+### 2. 물리 트랜잭션과 논리 트랜잭션
+
+> **쉬운 정의:** DB에 실제로 걸리는 트랜잭션은 하나, 그 안에 여러 서비스 메서드가 "참여"하는 구조
+
+- **물리 트랜잭션**: DB 커넥션에서 실제로 `commit`·`rollback`이 일어나는 단위
+- **논리 트랜잭션**: `@Transactional` 메서드 하나하나가 가진 트랜잭션 범위
+
+**작동 원리**
+
+```mermaid
+flowchart TD
+    subgraph P["물리 트랜잭션 (커넥션 1개)"]
+        O["ArticleService.write()<br/>논리 트랜잭션 ① (시작)"]
+        I["PointService.addPoint()<br/>논리 트랜잭션 ② (합류)"]
+        O --> I
+    end
+    P --> C{"모든 논리 트랜잭션 성공?"}
+    C -->|"예"| CM["commit"]
+    C -->|"아니오"| RB["rollback"]
+```
+
+- 규칙 1: 모든 논리 트랜잭션이 성공해야 물리 트랜잭션 commit
+- 규칙 2: 논리 트랜잭션 하나라도 롤백되면 물리 트랜잭션 rollback
+- 실제 commit은 처음 시작한 바깥 메서드가 끝날 때 한 번만 실행
+
+---
+
+### 3. 전파 (Propagation)
+
+> **쉬운 정의:** 트랜잭션 안에서 다른 `@Transactional` 메서드를 부를 때 "같은 배에 탈지, 새 배를 띄울지" 정하는 규칙
+
+#### 3.1 REQUIRED (기본값)
+
+**`REQUIRED`**: 진행 중인 트랜잭션이 있으면 합류, 없으면 새로 시작
+
+**아주 간단한 핵심 예시**
+
+```java
+@Service
+@RequiredArgsConstructor
+public class ArticleService {
+    private final ArticleRepository articleRepository;
+    private final PointService pointService;
+
+    // 글 저장 + 포인트 적립을 한 트랜잭션으로
+    @Transactional
+    public void write(ArticleDTO dto, Long memberId) {
+        articleRepository.save(dto.toEntity());
+        try {
+            pointService.addPoint(memberId, 10);   // 안쪽에서 예외 발생
+        } catch (RuntimeException e) {
+            log.warn("포인트 적립 실패, 글은 저장 시도");   // 예외를 잡아서 무시
+        }
+    }
+}
+```
+
+```java
+@Service
+public class PointService {
+    @Transactional   // REQUIRED: 바깥 트랜잭션에 합류
+    public void addPoint(Long memberId, int amount) {
+        throw new IllegalStateException("포인트 서버 오류");
+    }
+}
+```
+
+**예상 결과 (실행 전)**
+
+- 글도 저장되지 않음
+- `write()` 종료 시 `UnexpectedRollbackException` 발생
+
+**그 결과가 나온 이유**
+
+- `addPoint()`는 바깥 트랜잭션에 합류한 논리 트랜잭션
+- 예외가 `addPoint()` 프록시를 빠져나가는 순간 물리 트랜잭션에 **rollback-only** 표시
+- 바깥에서 예외를 잡아도 표시는 그대로 → `write()`가 commit을 시도하면 Spring이 롤백하고 "commit하려 했지만 롤백됨"을 알리는 예외 발생
+
+#### 3.2 REQUIRES_NEW
+
+**`REQUIRES_NEW`**: 진행 중인 트랜잭션을 잠시 멈추고 항상 새 물리 트랜잭션 시작
+
+```java
+@Service
+public class LogService {
+    // 바깥 트랜잭션과 별개로 commit·rollback
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void saveLog(String message) {
+        logRepository.save(new LogEntity(message));
+    }
+}
+```
+
+```mermaid
+sequenceDiagram
+    participant A as ArticleService.write()
+    participant L as LogService.saveLog()
+    participant DB as DB
+    A->>DB: 커넥션1 트랜잭션 시작
+    A->>L: saveLog() 호출 (커넥션1 대기)
+    L->>DB: 커넥션2 트랜잭션 시작
+    L->>DB: 로그 INSERT, 커넥션2 commit
+    L-->>A: 반환
+    A->>DB: 예외 발생 → 커넥션1 rollback
+```
+
+**주의점**
+
+- 요청 하나가 커넥션 2개를 동시에 사용 → 요청이 몰리면 커넥션 풀 고갈 위험
+- **다른 Bean**의 메서드여야 적용 → 같은 클래스 안에서 `this.saveLog()`로 부르면 프록시를 거치지 않아 무시 (자기 호출 문제, 수업 노트 Week13)
+
+#### 3.3 전파 옵션 비교
+
+| 옵션 | 기존 트랜잭션 있음 | 기존 트랜잭션 없음 |
+|---|---|---|
+| `REQUIRED` (기본) | 합류 | 새로 시작 |
+| `REQUIRES_NEW` | 기존을 멈추고 새로 시작 | 새로 시작 |
+| `SUPPORTS` | 합류 | 트랜잭션 없이 실행 |
+| `MANDATORY` | 합류 | 예외 |
+| `NOT_SUPPORTED` | 기존을 멈추고 트랜잭션 없이 실행 | 트랜잭션 없이 실행 |
+| `NEVER` | 예외 | 트랜잭션 없이 실행 |
+| `NESTED` | 저장점(savepoint) 생성 | 새로 시작 |
+
+- 실무에서 주로 쓰는 것은 `REQUIRED`, `REQUIRES_NEW`
+- `NESTED`는 JDBC savepoint 기반이라 JPA(`JpaTransactionManager`)에서는 사용이 제한적
+
+#### 3.4 상황별 결과
+
+| 바깥 (`REQUIRED`) | 안쪽 | 안쪽 예외 처리 | 결과 |
+|---|---|---|---|
+| 정상 | `REQUIRED`, 예외 | 바깥이 잡지 않음 | 전체 롤백 |
+| 정상 | `REQUIRED`, 예외 | 바깥이 잡음 | 전체 롤백 + `UnexpectedRollbackException` |
+| 정상 | `REQUIRES_NEW`, 예외 | 바깥이 잡음 | 안쪽만 롤백, 바깥 commit |
+| 예외 | `REQUIRES_NEW`, 정상 | - | 안쪽 commit 유지, 바깥 롤백 |
+
+---
+
+### 4. 롤백 규칙과 readOnly
+
+#### 4.1 기본 롤백 규칙
+
+> **쉬운 정의:** Spring은 "예상하지 못한 오류(언체크 예외)"에서만 자동으로 되돌리고, "예상한 오류(체크 예외)"는 그대로 commit
+
+| 예외 종류 | 예 | 기본 동작 |
+|---|---|---|
+| 언체크 (`RuntimeException`, `Error`) | `IllegalStateException`, `NullPointerException` | 롤백 |
+| 체크 (`Exception` 하위, Runtime 제외) | `IOException`, 직접 만든 `PaymentException extends Exception` | commit |
+
+```java
+// 체크 예외에서도 롤백
+@Transactional(rollbackFor = PaymentException.class)
+public void pay(Long orderId) throws PaymentException { ... }
+
+// 특정 언체크 예외는 롤백하지 않음
+@Transactional(noRollbackFor = DuplicateNicknameException.class)
+public void updateProfile(...) { ... }
+```
+
+**주의점**
+
+- 메서드 안에서 `try-catch`로 예외를 잡고 끝내면 프록시는 예외를 보지 못함 → 롤백되지 않음
+- 직접 만드는 비즈니스 예외는 `RuntimeException`을 상속하는 방식이 일반적
+
+#### 4.2 readOnly
+
+**`@Transactional(readOnly = true)`**: 이 트랜잭션은 조회만 한다는 표시
+
+- JPA: flush를 하지 않고 변경 감지용 스냅샷을 줄여 조회 성능 향상
+- DB·드라이버에 따라 읽기 전용 커넥션·복제 DB로 보내는 데 사용 가능
+- 흔한 패턴: 클래스에 `@Transactional(readOnly = true)`, 쓰기 메서드에만 `@Transactional`
+
+```java
+@Service
+@Transactional(readOnly = true)   // 기본은 조회용
+public class ArticleService {
+
+    public ArticleDTO show(Long id) { ... }
+
+    @Transactional                // 쓰기 메서드만 일반 트랜잭션
+    public Long create(ArticleDTO dto) { ... }
+}
+```
+
+---
+
+### 5. 격리 수준 (Isolation)
+
+> **쉬운 정의:** 동시에 실행 중인 다른 트랜잭션의 "아직 commit 안 된 변경"이나 "중간에 commit된 변경"을 내가 볼 수 있는지 정하는 단계
+
+#### 5.1 동시성 문제 3가지
+
+| 문제 | 설명 |
+|---|---|
+| **Dirty Read** | 다른 트랜잭션이 commit하지 않은 값을 읽음 → 그쪽이 롤백하면 없는 값을 본 셈 |
+| **Non-Repeatable Read** | 같은 행을 두 번 읽었는데 중간에 다른 트랜잭션이 수정·commit해서 값이 다름 |
+| **Phantom Read** | 같은 조건으로 두 번 조회했는데 중간에 추가된 행이 새로 보임 |
+
+#### 5.2 격리 수준 4단계
+
+| 격리 수준 | Dirty Read | Non-Repeatable Read | Phantom Read |
+|---|---|---|---|
+| `READ_UNCOMMITTED` | 발생 | 발생 | 발생 |
+| `READ_COMMITTED` | 방지 | 발생 | 발생 |
+| `REPEATABLE_READ` | 방지 | 방지 | 발생 가능 |
+| `SERIALIZABLE` | 방지 | 방지 | 방지 |
+
+- 아래로 갈수록 안전하지만 동시 처리 성능 저하
+- MySQL(InnoDB) 기본값: `REPEATABLE_READ` (MVCC로 일반 조회의 Phantom Read도 대부분 방지)
+- PostgreSQL·Oracle 기본값: `READ_COMMITTED`
+- 지정: `@Transactional(isolation = Isolation.READ_COMMITTED)` → 보통은 DB 기본값 그대로 사용
+
+---
+
+### 6. 동시 수정과 락
+
+#### 6.1 갱신 분실 (Lost Update)
+
+> **쉬운 정의:** 두 사람이 같은 값을 동시에 읽고 각자 고쳐 저장해서, 먼저 저장한 사람의 변경이 사라지는 문제
+
+```mermaid
+sequenceDiagram
+    participant A as 요청 A
+    participant DB as DB (조회수 10)
+    participant B as 요청 B
+    A->>DB: SELECT → 10
+    B->>DB: SELECT → 10
+    A->>DB: UPDATE 조회수 = 11
+    B->>DB: UPDATE 조회수 = 11
+    Note over DB: 2번 증가해야 하는데 결과는 11
+```
+
+- 격리 수준 `REPEATABLE_READ`에서도 발생 가능 → 락 또는 원자적 UPDATE로 해결
+- 단순 숫자 증가는 `UPDATE article SET view_count = view_count + 1 WHERE id = ?` 한 문장으로 해결 가능
+
+#### 6.2 낙관적 락 (`@Version`)
+
+> **쉬운 정의:** "충돌은 드물겠지" 하고 락 없이 진행하다가, 저장할 때 버전 번호가 바뀌었으면 실패로 처리하는 방식
+
+```java
+@Entity
+public class ArticleEntity {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String title;
+
+    @Version          // 수정할 때마다 JPA가 1씩 증가
+    private Long version;
+}
+```
+
+**예상 결과 (실행 전)**: 요청 A·B가 `version = 1`인 글을 동시에 수정
+
+- 먼저 저장한 A: `UPDATE ... SET title=?, version=2 WHERE id=? AND version=1` → 1행 변경, 성공
+- 나중에 저장한 B: 같은 조건 `version=1` → 0행 변경 → `ObjectOptimisticLockingFailureException`
+
+**그 결과가 나온 이유**
+
+- JPA가 UPDATE 조건에 읽을 때의 버전을 넣음
+- 이미 버전이 2로 바뀌었으므로 B의 UPDATE는 대상 행이 없음 → 다른 사람이 먼저 고쳤다고 판단
+
+**주의점**
+
+- 실패한 요청은 사용자에게 "다른 사람이 먼저 수정" 안내 또는 다시 조회 후 재시도
+- 충돌이 잦은 곳에서는 실패·재시도가 반복되어 비효율
+
+#### 6.3 비관적 락 (`@Lock`)
+
+> **쉬운 정의:** "충돌이 날 거야" 하고 읽을 때부터 행을 잠가, 다른 트랜잭션이 끝날 때까지 기다리게 하는 방식
+
+```java
+public interface ArticleRepository extends JpaRepository<ArticleEntity, Long> {
+
+    // 조회와 동시에 행 잠금 → 트랜잭션이 끝날 때 해제
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select a from ArticleEntity a where a.id = :id")
+    Optional<ArticleEntity> findByIdForUpdate(@Param("id") Long id);
+}
+```
+
+- 실행 SQL: `SELECT ... FROM article WHERE id = ? FOR UPDATE`
+- 다른 트랜잭션의 같은 행 `FOR UPDATE`·UPDATE는 앞 트랜잭션이 commit·rollback할 때까지 대기
+- `@Transactional` 안에서 호출해야 의미 있음 (트랜잭션이 끝나면 락 해제)
+
+#### 6.4 낙관적 락과 비관적 락 비교
+
+| 구분 | 낙관적 락 | 비관적 락 |
+|---|---|---|
+| 방법 | `@Version` 컬럼 비교 | `SELECT ... FOR UPDATE` |
+| 충돌 시 | 나중 요청이 예외 | 나중 요청이 대기 |
+| 장점 | DB 락 없음, 동시 처리량 높음 | 충돌을 확실히 막음 |
+| 단점 | 재시도 처리 필요 | 대기·데드락 위험 |
+| 적합한 곳 | 게시글 수정처럼 충돌이 드문 곳 | 재고 차감·좌석 예약처럼 충돌이 잦은 곳 |
+
+---
+
+### 7. 핵심 정리
+
+| 주제 | 기억할 것 |
+|---|---|
+| 물리·논리 | 실제 commit은 바깥에서 한 번, 하나라도 롤백되면 전체 롤백 |
+| REQUIRED | 합류, 안쪽 예외를 바깥에서 잡아도 `UnexpectedRollbackException` |
+| REQUIRES_NEW | 별도 커넥션·별도 commit, 다른 Bean에서 호출해야 적용 |
+| 롤백 규칙 | 언체크 예외만 기본 롤백, 체크 예외는 `rollbackFor` |
+| readOnly | 조회 전용 최적화, 클래스 기본값으로 많이 사용 |
+| 격리 수준 | MySQL 기본 `REPEATABLE_READ`, 보통 DB 기본값 사용 |
+| 락 | 충돌 드묾 → `@Version`, 충돌 잦음 → `PESSIMISTIC_WRITE` |
+
+---
+
+### 확인 질문
+
+`ArticleService.write()`(`@Transactional`) 안에서 `LogService.saveLog()`(`REQUIRES_NEW`)를 먼저 호출한 뒤, `write()`에서 `RuntimeException`이 발생했다. 로그와 글은 각각 DB에 남는지?
+
+<details>
+<summary>정답 보기</summary>
+
+- 로그: 남음 → `saveLog()`는 별도 물리 트랜잭션으로 이미 commit
+- 글: 남지 않음 → `write()`의 트랜잭션은 언체크 예외로 롤백
+
+</details>
+
+---
+
+## 20부 Spring Core 심화 · Spring 심화 Week06
+
+> Spring 심화 노트를 그대로 수록 (제목 단계만 이 문서 구조에 맞게 조정)
+> 이 부의 장 번호는 원문 번호이며 이 부 안에서만 유효, `수업 노트 WeekNN`은 1~14부의 주차, 그 외 `WeekNN`은 Spring 심화 주차
+
+- **이어지는 수업 노트**: Week07 IoC·DI 이론, Week10 IoC·DI·`@Autowired`·생성자 주입
+- **예제 기준**: `articleProjectC`에 결제 기능을 붙인다고 가정한 `PaymentService`
+- **표기 규칙**: 코드는 직접 실행하지 않은 예시이며 결과는 모두 `예상 결과 (실행 전)`
+
+---
+
+### 1. 한눈에 보는 내용
+
+| 구분 | 내용 |
+|---|---|
+| 컨테이너 | `ApplicationContext`, Bean 등록 방식 2가지 |
+| 같은 타입 여러 Bean | `@Primary`, `@Qualifier`, `List`·`Map` 주입 |
+| 환경별 Bean | `@Profile` |
+| 생명주기 | `@PostConstruct`, `@PreDestroy` |
+
+---
+
+### 2. ApplicationContext
+
+> **쉬운 정의:** Spring이 만든 객체(Bean)를 보관하고, 필요한 곳에 꽂아 주는 큰 상자
+
+**`ApplicationContext`**: Bean 생성·의존관계 주입·생명주기 관리를 담당하는 Spring 컨테이너 인터페이스
+
+- `SpringApplication.run(ArticleProjectCApplication.class, args)`의 반환값이 `ApplicationContext`
+- Bean은 기본적으로 **싱글톤** → 컨테이너 안에 타입별로 객체 1개만 만들어 모든 곳에서 공유
+- 싱글톤이므로 Bean에 요청마다 바뀌는 값을 필드로 두면 사용자끼리 값이 섞임 → 상태 없는(stateless) 설계
+
+```java
+// Bean 직접 꺼내 보기 (학습용, 실무 코드는 주입 사용)
+ConfigurableApplicationContext ctx = SpringApplication.run(ArticleProjectCApplication.class, args);
+ArticleService s1 = ctx.getBean(ArticleService.class);
+ArticleService s2 = ctx.getBean(ArticleService.class);
+System.out.println(s1 == s2);
+```
+
+**예상 결과 (실행 전)**: `true` → 같은 객체
+
+---
+
+### 3. Bean 등록 방식 2가지
+
+#### 3.1 `@Component` 스캔과 `@Configuration` + `@Bean`
+
+> **쉬운 정의:** 내가 만든 클래스는 어노테이션을 붙여 자동 등록, 남이 만든 클래스는 설정 클래스에서 직접 만들어 등록
+
+```java
+// 방식 1: 컴포넌트 스캔 → @Service·@Repository·@Controller도 @Component 포함
+@Service
+public class ArticleService { ... }
+```
+
+```java
+// 방식 2: 설정 클래스에서 직접 생성
+@Configuration
+public class AppConfig {
+
+    // 외부 라이브러리 객체는 클래스에 어노테이션을 붙일 수 없어 @Bean으로 등록
+    @Bean
+    public ObjectMapper objectMapper() {
+        return new ObjectMapper().registerModule(new JavaTimeModule());
+    }
+}
+```
+
+| 구분 | `@Component` 스캔 | `@Configuration` + `@Bean` |
+|---|---|---|
+| 붙이는 곳 | 클래스 | 설정 클래스의 메서드 |
+| 대상 | 내가 작성한 클래스 | 외부 라이브러리, 생성 과정이 복잡한 객체 |
+| 스캔 범위 | 메인 클래스 패키지(`com.dongyang.articleProjectC`)와 하위 | 설정 클래스가 스캔되면 등록 |
+
+#### 3.2 `@Configuration`이 싱글톤을 보장하는 방법
+
+```java
+@Configuration
+public class AppConfig {
+    @Bean
+    public MemberRepository memberRepository() { return new MemberRepository(); }
+
+    @Bean
+    public MemberService memberService() {
+        return new MemberService(memberRepository());   // 메서드를 직접 호출
+    }
+
+    @Bean
+    public OrderService orderService() {
+        return new OrderService(memberRepository());    // 또 호출
+    }
+}
+```
+
+**예상 결과 (실행 전)**: `MemberRepository`는 1개만 생성, 두 서비스가 같은 객체를 공유
+
+**그 결과가 나온 이유**
+
+- Spring은 `AppConfig`를 그대로 쓰지 않고 CGLIB로 만든 자식 클래스(프록시)를 Bean으로 등록
+- 프록시의 `memberRepository()`는 "컨테이너에 이미 있으면 그것을 반환, 없으면 생성"
+- `@Configuration` 없이 `@Bean`만 쓰면 이 처리가 없어 `new`가 두 번 실행 → 싱글톤 깨짐
+
+---
+
+### 4. 같은 타입의 Bean이 여러 개일 때
+
+#### 4.1 문제 상황
+
+```mermaid
+classDiagram
+    class PaymentService {
+        <<interface>>
+        +pay(int amount)
+    }
+    class CardPaymentService
+    class AccountPaymentService
+    PaymentService <|.. CardPaymentService
+    PaymentService <|.. AccountPaymentService
+```
+
+```java
+@Service
+public class CardPaymentService implements PaymentService { ... }
+
+@Service
+public class AccountPaymentService implements PaymentService { ... }
+
+@Service
+@RequiredArgsConstructor
+public class OrderService {
+    private final PaymentService paymentService;   // 어느 쪽?
+}
+```
+
+**예상 결과 (실행 전)**: 애플리케이션 시작 실패, `NoUniqueBeanDefinitionException` (`expected single matching bean but found 2`)
+
+**그 결과가 나온 이유**: 타입 `PaymentService`에 맞는 Bean이 2개라 Spring이 하나를 고를 수 없음
+
+#### 4.2 해결 방법
+
+> **쉬운 정의:** "기본은 이것"이라고 정해 두거나(`@Primary`), 주입받는 쪽에서 이름을 콕 집어 고르는(`@Qualifier`) 방법
+
+```java
+// 방법 1: 기본으로 쓸 Bean 지정
+@Service
+@Primary
+public class CardPaymentService implements PaymentService { ... }
+```
+
+```java
+// 방법 2: 주입 지점에서 Bean 이름 지정 (생성자를 직접 작성)
+@Service
+public class RefundService {
+    private final PaymentService paymentService;
+
+    public RefundService(@Qualifier("accountPaymentService") PaymentService paymentService) {
+        this.paymentService = paymentService;
+    }
+}
+```
+
+```java
+// 방법 3: 전부 주입받아 상황에 따라 선택
+@Service
+@RequiredArgsConstructor
+public class PaymentRouter {
+    private final Map<String, PaymentService> services;   // 키: Bean 이름
+
+    // 결제 수단 이름으로 구현체 선택
+    public void pay(String type, int amount) {
+        PaymentService service = services.get(type + "PaymentService");
+        if (service == null) {
+            throw new IllegalArgumentException("지원하지 않는 결제: " + type);
+        }
+        service.pay(amount);
+    }
+}
+```
+
+| 방법 | 동작 | 우선순위 |
+|---|---|---|
+| `@Primary` | 기본 Bean 지정 | 낮음 |
+| `@Qualifier("이름")` | 주입 지점에서 지정 | `@Primary`보다 높음 |
+| `List<T>`, `Map<String, T>` | 해당 타입 Bean 전부 주입 | 오류 없음 |
+
+**주의점**
+
+- Bean 기본 이름은 클래스 이름의 첫 글자를 소문자로 바꾼 것 (`CardPaymentService` → `cardPaymentService`)
+- Lombok `@RequiredArgsConstructor`가 만든 생성자에는 필드의 `@Qualifier`가 기본으로 복사되지 않음 → 생성자를 직접 작성하거나 `lombok.config` 설정 필요
+
+---
+
+### 5. `@Profile`: 환경별 Bean
+
+> **쉬운 정의:** 개발할 때와 운영할 때 서로 다른 Bean을 쓰도록 스위치를 다는 기능
+
+```java
+@Service
+@Profile("dev")      // 개발: 실제 결제 없이 로그만
+public class FakePaymentService implements PaymentService { ... }
+
+@Service
+@Profile("prod")     // 운영: 실제 결제 API 호출
+public class CardPaymentService implements PaymentService { ... }
+```
+
+```yaml
+# application.yml
+spring:
+  profiles:
+    active: dev
+```
+
+**예상 결과 (실행 전)**: `active: dev` → `FakePaymentService`만 등록, 주입 충돌 없음
+
+- 실행 시 변경: `java -jar app.jar --spring.profiles.active=prod`
+- 설정 파일도 `application-dev.yml`, `application-prod.yml`로 나누면 프로파일에 맞는 파일이 추가로 적용 (Week07 설정 우선순위)
+
+---
+
+### 6. Bean 생명주기
+
+> **쉬운 정의:** Bean이 만들어진 직후 준비 작업, 컨테이너가 닫히기 직전 정리 작업을 끼워 넣는 시점
+
+**작동 원리**
+
+```mermaid
+flowchart LR
+    A["객체 생성<br/>(생성자)"] --> B["의존관계 주입"]
+    B --> C["초기화 콜백<br/>@PostConstruct"]
+    C --> D["사용"]
+    D --> E["소멸 전 콜백<br/>@PreDestroy"]
+    E --> F["컨테이너 종료"]
+```
+
+```java
+@Component
+public class UploadDirInitializer {
+
+    @Value("${app.upload.dir}")
+    private String uploadDir;
+
+    // 주입이 끝난 뒤 실행: 생성자 시점에는 uploadDir이 아직 null
+    @PostConstruct
+    public void init() throws IOException {
+        Files.createDirectories(Path.of(uploadDir));
+        log.info("업로드 폴더 준비: {}", uploadDir);
+    }
+
+    // 애플리케이션 종료 직전 실행
+    @PreDestroy
+    public void close() {
+        log.info("업로드 정리 작업");
+    }
+}
+```
+
+**예상 결과 (실행 전)**: 시작 로그에 `업로드 폴더 준비: ...`, 정상 종료 시 `업로드 정리 작업`
+
+**그 결과가 나온 이유**
+
+- 필드 주입(`@Value`)은 생성자 실행 **뒤**에 일어남 → 주입값을 쓰는 준비 작업은 `@PostConstruct`에서
+- 생성자 주입으로 받은 값은 생성자 안에서도 바로 사용 가능
+
+**외부 라이브러리 객체**: 클래스를 고칠 수 없으므로 `@Bean(initMethod = "start", destroyMethod = "close")`로 지정
+
+**주의점**
+
+- `kill -9`처럼 강제 종료하면 `@PreDestroy`는 실행되지 않음
+- `@PostConstruct`는 `jakarta.annotation` 패키지 (Spring Boot 3 기준)
+
+---
+
+### 7. 핵심 정리
+
+| 주제 | 기억할 것 |
+|---|---|
+| ApplicationContext | Bean 보관 상자, 기본 싱글톤 → Bean은 상태 없이 |
+| 등록 방식 | 내 클래스는 `@Component`, 외부 객체는 `@Bean` |
+| `@Configuration` | CGLIB 프록시로 `@Bean` 메서드를 여러 번 불러도 싱글톤 |
+| 여러 Bean | `NoUniqueBeanDefinitionException` → `@Primary`, `@Qualifier`, `List`·`Map` |
+| `@Profile` | 환경별 Bean 선택, `spring.profiles.active` |
+| 생명주기 | 생성 → 주입 → `@PostConstruct` → 사용 → `@PreDestroy` |
+
+---
+
+### 확인 질문
+
+`CardPaymentService`와 `AccountPaymentService`가 모두 `@Service`로 등록되어 있고 `@Primary`·`@Qualifier`가 없다. `OrderService`가 생성자로 `PaymentService` 하나를 주입받으면 어떻게 되는지?
+
+<details>
+<summary>정답 보기</summary>
+
+- 애플리케이션 시작 단계에서 `NoUniqueBeanDefinitionException` 발생, 실행 실패
+- 해결: 한쪽에 `@Primary`, 주입 지점에 `@Qualifier`, 또는 `@Profile`로 하나만 등록
+
+</details>
+
+---
+
+## 21부 Spring Boot 심화 · Spring 심화 Week07
+
+> Spring 심화 노트를 그대로 수록 (제목 단계만 이 문서 구조에 맞게 조정)
+> 이 부의 장 번호는 원문 번호이며 이 부 안에서만 유효, `수업 노트 WeekNN`은 1~14부의 주차, 그 외 `WeekNN`은 Spring 심화 주차
+
+- **이어지는 수업 노트**: Week08 Spring Boot 프로젝트 생성·`application.properties`, Week10 DB 연결 설정
+- **예제 기준**: `articleProjectC`의 메인 클래스 `ArticleProjectCApplication`과 업로드 설정
+- **표기 규칙**: 코드는 직접 실행하지 않은 예시이며 결과는 모두 `예상 결과 (실행 전)`
+
+---
+
+### 1. 한눈에 보는 내용
+
+| 구분 | 내용 |
+|---|---|
+| 시작 구조 | `@SpringBootApplication` 3가지 구성 |
+| 자동 설정 | 조건부 Bean 등록, 조건 평가 보고서 |
+| 의존성·실행 | starter, 버전 관리, 내장 Tomcat, 실행 가능한 jar |
+| 설정값 | `@ConfigurationProperties`, 설정 우선순위 |
+| 운영 | Actuator 상태 확인 |
+
+---
+
+### 2. `@SpringBootApplication`
+
+> **쉬운 정의:** "설정 클래스 + 자동 설정 켜기 + 이 패키지 아래 스캔"을 한 번에 붙이는 어노테이션
+
+```java
+@SpringBootApplication
+public class ArticleProjectCApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(ArticleProjectCApplication.class, args);
+    }
+}
+```
+
+| 포함된 어노테이션 | 역할 |
+|---|---|
+| `@SpringBootConfiguration` | 이 클래스도 설정 클래스 (`@Configuration`) |
+| `@EnableAutoConfiguration` | 자동 설정 켜기 |
+| `@ComponentScan` | 이 클래스의 패키지(`com.dongyang.articleProjectC`)와 하위 패키지 스캔 |
+
+**주의점**: 메인 클래스보다 바깥 패키지(예: `com.dongyang.other`)에 만든 `@Service`는 스캔되지 않음 → 메인 클래스는 최상위 패키지에 두기
+
+---
+
+### 3. 자동 설정 (Auto Configuration)
+
+#### 3.1 동작 방식
+
+> **쉬운 정의:** "이 라이브러리가 있고, 개발자가 직접 만든 Bean이 없으면" Spring Boot가 알아서 Bean을 만들어 주는 기능
+
+**작동 원리**
+
+```mermaid
+flowchart TD
+    A["@EnableAutoConfiguration"] --> B["AutoConfiguration.imports 파일에서<br/>자동 설정 클래스 목록 읽기"]
+    B --> C{"조건 검사<br/>@Conditional..."}
+    C -->|"통과"| D["Bean 등록<br/>예: DataSource, JdbcTemplate"]
+    C -->|"실패"| E["건너뜀"]
+```
+
+- 목록 위치: 각 라이브러리 jar의 `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`
+- 예: `spring-boot-starter-data-jpa` 추가 → `DataSourceAutoConfiguration`, `HibernateJpaAutoConfiguration` 조건 통과 → DB 연결·`EntityManager` 자동 준비
+
+#### 3.2 주요 조건 어노테이션
+
+| 어노테이션 | 통과 조건 |
+|---|---|
+| `@ConditionalOnClass(X.class)` | 클래스패스에 `X`가 있음 (의존성 추가됨) |
+| `@ConditionalOnMissingBean(X.class)` | 개발자가 `X` 타입 Bean을 등록하지 않음 |
+| `@ConditionalOnProperty("a.b")` | 설정값 `a.b`가 조건에 맞음 |
+| `@ConditionalOnWebApplication` | 웹 애플리케이션으로 실행 중 |
+
+**아주 간단한 핵심 예시**
+
+```java
+@Configuration
+public class DbConfig {
+    // 직접 DataSource를 등록
+    @Bean
+    public DataSource dataSource() {
+        HikariDataSource ds = new HikariDataSource();
+        ds.setJdbcUrl("jdbc:mysql://localhost:3306/article");
+        ds.setUsername("article_user");
+        ds.setPassword(System.getenv("DB_PASSWORD"));
+        return ds;
+    }
+}
+```
+
+**예상 결과 (실행 전)**: 컨테이너에 `DataSource`는 이 Bean 1개만 존재, `application.yml`의 `spring.datasource.*` 값은 사용되지 않음
+
+**그 결과가 나온 이유**: 자동 설정의 `DataSource` 등록에 `@ConditionalOnMissingBean`이 붙어 있어, 개발자 Bean이 있으면 건너뜀 → **개발자 설정이 항상 우선**
+
+#### 3.3 조건 평가 보고서
+
+```properties
+# application.properties
+debug=true
+```
+
+- 시작 로그에 `CONDITIONS EVALUATION REPORT` 출력
+- `Positive matches`: 적용된 자동 설정과 이유
+- `Negative matches`: 건너뛴 자동 설정과 이유 → "왜 이 Bean이 없지?"를 확인할 때 사용
+
+---
+
+### 4. starter와 실행 방식
+
+#### 4.1 starter와 버전 관리
+
+> **쉬운 정의:** 기능 하나에 필요한 라이브러리 묶음을 한 줄로 추가하고, 서로 맞는 버전은 Spring Boot가 정해 주는 방식
+
+```groovy
+plugins {
+    id 'org.springframework.boot' version '3.4.0'
+    id 'io.spring.dependency-management' version '1.1.6'
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'        // MVC + Jackson + 내장 Tomcat
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'   // JPA + Hibernate + HikariCP
+    runtimeOnly 'com.mysql:mysql-connector-j'                                // 버전 생략
+}
+```
+
+- **BOM(Bill of Materials)**: 라이브러리별로 검증된 버전 목록 → Spring Boot 버전 하나만 정하면 나머지 버전 자동 결정
+- 버전을 직접 적으면 BOM 값을 덮어씀 → 호환성 문제 가능, 꼭 필요할 때만
+
+#### 4.2 내장 Tomcat과 실행 가능한 jar
+
+> **쉬운 정의:** 서버 프로그램(Tomcat)을 따로 설치하지 않고, 애플리케이션 안에 넣어 `java -jar` 한 줄로 실행하는 방식
+
+```bash
+./gradlew bootJar
+java -jar build/libs/articleProjectC-0.0.1-SNAPSHOT.jar
+```
+
+| 구분 | 수업 노트 Week03 Servlet 방식 | Spring Boot 방식 |
+|---|---|---|
+| 서버 | Tomcat 따로 설치 | 내장 Tomcat |
+| 배포 파일 | war를 Tomcat에 배치 | 실행 가능한 jar |
+| 실행 | Tomcat 시작 | `java -jar` |
+
+- 포트 변경: `server.port=8081`
+
+---
+
+### 5. 설정값 다루기
+
+#### 5.1 `@ConfigurationProperties`
+
+> **쉬운 정의:** 설정 파일의 값 묶음을 타입이 정해진 객체 하나로 받아 쓰는 방법
+
+```yaml
+# application.yml
+app:
+  upload:
+    dir: /var/article/uploads
+    max-count: 5
+```
+
+```java
+// app.upload.* 값을 record로 받음 (max-count → maxCount 자동 매핑)
+@ConfigurationProperties(prefix = "app.upload")
+public record UploadProperties(String dir, int maxCount) {}
+```
+
+```java
+@SpringBootApplication
+@ConfigurationPropertiesScan          // @ConfigurationProperties 클래스 등록
+public class ArticleProjectCApplication { ... }
+```
+
+```java
+@Service
+@RequiredArgsConstructor
+public class FileService {
+    private final UploadProperties uploadProperties;
+
+    // 설정된 개수를 넘으면 거부
+    public void check(List<MultipartFile> files) {
+        if (files.size() > uploadProperties.maxCount()) {
+            throw new IllegalArgumentException("파일은 최대 " + uploadProperties.maxCount() + "개");
+        }
+    }
+}
+```
+
+**예상 결과 (실행 전)**: 파일 6개 업로드 → `파일은 최대 5개` 예외
+
+| 구분 | `@Value("${app.upload.dir}")` | `@ConfigurationProperties` |
+|---|---|---|
+| 단위 | 값 하나 | 관련 값 묶음 |
+| 타입 변환·검증 | 제한적 | 객체 필드 타입으로 변환, `@Validated`로 검증 가능 |
+| 이름 규칙 | 정확히 일치 | `max-count`, `maxCount`, `MAX_COUNT` 모두 매핑 |
+| 사용 시점 | 값 한두 개 | 기능별 설정 묶음 |
+
+#### 5.2 설정 우선순위
+
+> **쉬운 정의:** 같은 설정이 여러 곳에 있을 때 "나중에, 더 바깥에서 준 값"이 이김
+
+| 순위 (높음 → 낮음) | 위치 | 예 |
+|---|---|---|
+| 1 | 명령줄 인수 | `--server.port=9000` |
+| 2 | OS 환경 변수 | `SERVER_PORT=9000` |
+| 3 | 프로파일 설정 파일 | `application-prod.yml` |
+| 4 | 기본 설정 파일 | `application.yml` |
+
+- 활용: 비밀번호는 파일에 쓰지 않고 환경 변수로 주입 → `spring.datasource.password=${DB_PASSWORD}`
+- `application.properties`와 `application.yml`이 같은 위치에 함께 있으면 `.properties`가 우선
+
+---
+
+### 6. Actuator
+
+> **쉬운 정의:** 애플리케이션이 살아 있는지, 상태가 어떤지 외부에서 확인할 수 있는 URL을 열어 주는 기능
+
+```groovy
+implementation 'org.springframework.boot:spring-boot-starter-actuator'
+```
+
+```yaml
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info   # 공개할 엔드포인트만 지정
+```
+
+**예상 결과 (실행 전)**: `GET /actuator/health` → `200` + `{"status":"UP"}` (DB 연결이 끊기면 `DOWN`, `503`)
+
+| 엔드포인트 | 내용 |
+|---|---|
+| `/actuator/health` | 애플리케이션·DB 등 상태 |
+| `/actuator/info` | 앱 정보 |
+| `/actuator/metrics` | 메모리·요청 수 등 지표 |
+| `/actuator/env` | 설정값 전체 (민감 정보 포함 가능) |
+
+**주의점**
+
+- 기본으로 웹에 공개되는 것은 `health`뿐 → `include: "*"`로 전부 열면 설정·환경 변수 노출 위험
+- 운영에서는 Spring Security로 `/actuator/**` 접근 제한 또는 별도 포트(`management.server.port`) 사용
+
+---
+
+### 7. 핵심 정리
+
+| 주제 | 기억할 것 |
+|---|---|
+| `@SpringBootApplication` | 설정 + 자동 설정 + 컴포넌트 스캔, 메인 클래스는 최상위 패키지 |
+| 자동 설정 | 조건부 등록, 개발자 Bean이 있으면 물러남(`@ConditionalOnMissingBean`) |
+| `debug=true` | 조건 평가 보고서로 적용·제외 이유 확인 |
+| starter·BOM | 기능 묶음 + 버전 자동 관리 |
+| 실행 | 내장 Tomcat, `java -jar` |
+| 설정값 | 묶음은 `@ConfigurationProperties`, 명령줄 > 환경 변수 > 파일 |
+| Actuator | `/actuator/health`, 공개 범위 최소화 |
+
+---
+
+### 확인 질문
+
+`application.yml`에 `spring.datasource.url`을 적어 두고, 설정 클래스에서 `@Bean DataSource`를 직접 등록했다. 애플리케이션은 어느 `DataSource`를 사용하는지?
+
+<details>
+<summary>정답 보기</summary>
+
+- 직접 등록한 `DataSource`만 사용
+- 자동 설정의 `DataSource`는 `@ConditionalOnMissingBean` 조건에 걸려 만들어지지 않음 → `spring.datasource.url`은 쓰이지 않음
+
+</details>
+
+---
+
+## 22부 AOP 심화 · Spring 심화 Week08
+
+> Spring 심화 노트를 그대로 수록 (제목 단계만 이 문서 구조에 맞게 조정)
+> 이 부의 장 번호는 원문 번호이며 이 부 안에서만 유효, `수업 노트 WeekNN`은 1~14부의 주차, 그 외 `WeekNN`은 Spring 심화 주차
+
+- **이어지는 수업 노트**: Week13 AOP 개념·`@Aspect`·프록시, 필터·인터셉터와 비교
+- **예제 기준**: `articleProjectC`의 서비스 메서드 실행 시간 측정
+- **표기 규칙**: 코드는 직접 실행하지 않은 예시이며 결과는 모두 `예상 결과 (실행 전)`
+
+---
+
+### 1. 한눈에 보는 내용
+
+| 구분 | 내용 |
+|---|---|
+| 용어 | Aspect, Advice, Pointcut, JoinPoint, Target |
+| Advice 종류 | `@Before`, `@AfterReturning`, `@AfterThrowing`, `@After`, `@Around` |
+| 포인트컷 | `execution`, `within`, `@annotation`, 조합 |
+| 한계 | 자기 호출, `private`·`final` 메서드 |
+
+---
+
+### 2. AOP 용어
+
+> **쉬운 정의:** 여러 메서드에 똑같이 들어가는 일(로그, 시간 측정)을 한곳에 모아 두고, "어디에 끼워 넣을지"만 지정하는 방식
+
+| 용어 | 정의 | 예 |
+|---|---|---|
+| **Aspect** | 부가 기능 + 적용 위치를 묶은 모듈 | `TimeTraceAspect` 클래스 |
+| **Advice** | 실제로 실행할 부가 기능 코드 | 시간 측정 메서드 |
+| **Pointcut** | Advice를 적용할 위치를 고르는 조건식 | `service` 패키지의 모든 메서드 |
+| **JoinPoint** | Advice가 끼어들 수 있는 지점 (Spring AOP는 메서드 실행만) | `ArticleService.create()` 실행 |
+| **Target** | Advice가 적용되는 원래 객체 | `ArticleService` |
+| **Proxy** | Target 대신 호출을 받아 Advice를 실행하는 객체 | Spring이 만든 `ArticleService$$SpringCGLIB` |
+
+---
+
+### 3. Advice 5종
+
+| 어노테이션 | 실행 시점 | 사용 예 |
+|---|---|---|
+| `@Before` | 메서드 실행 전 | 입력값 로그 |
+| `@AfterReturning` | 정상 반환 후 | 반환값 로그 |
+| `@AfterThrowing` | 예외 발생 후 | 오류 알림 |
+| `@After` | 정상·예외 상관없이 끝난 후 (`finally`) | 자원 정리 |
+| `@Around` | 실행 전후 전체, 실행 여부까지 제어 | 시간 측정, 재시도 |
+
+#### 3.1 `@Around`로 실행 시간 측정
+
+> **쉬운 정의:** 원래 메서드를 감싸서 "시작 시각 기록 → 원래 메서드 실행 → 걸린 시간 출력"을 하는 Advice
+
+```java
+@Slf4j
+@Aspect
+@Component
+public class TimeTraceAspect {
+
+    // service 패키지와 하위 패키지의 모든 메서드에 적용
+    @Around("execution(* com.dongyang.articleProjectC.service..*(..))")
+    public Object trace(ProceedingJoinPoint joinPoint) throws Throwable {
+        long start = System.currentTimeMillis();
+        try {
+            return joinPoint.proceed();   // 원래 메서드 실행
+        } finally {
+            // 예외가 나도 시간은 기록
+            long time = System.currentTimeMillis() - start;
+            log.info("{} {}ms", joinPoint.getSignature().toShortString(), time);
+        }
+    }
+}
+```
+
+**예상 결과 (실행 전)**: 게시글 저장 요청 → 로그 `ArticleService.create(..) 12ms` (시간은 환경마다 다름)
+
+**그 결과가 나온 이유**
+
+- `ArticleService` 대신 프록시가 컨트롤러에 주입됨
+- 컨트롤러가 `create()`를 호출 → 프록시가 `trace()` 실행 → `proceed()`에서 실제 `create()` 실행 → `finally`에서 시간 출력
+
+**주의점**
+
+- `proceed()`를 호출하지 않으면 원래 메서드가 실행되지 않음
+- `proceed()`의 반환값을 `return`하지 않으면 호출한 쪽이 `null`을 받음
+- 의존성: `spring-boot-starter-aop` (Spring Boot 3 기준, Spring Boot 4부터는 `spring-boot-starter-aspectj`)
+
+---
+
+### 4. 포인트컷 표현식
+
+#### 4.1 `execution` 문법
+
+> **쉬운 정의:** "반환 타입, 패키지·클래스, 메서드 이름, 매개변수" 순서로 적용할 메서드 모양을 적는 식
+
+```text
+execution( 반환타입  패키지.클래스.메서드(매개변수) )
+execution( *        com.dongyang.articleProjectC.service..*(..) )
+```
+
+| 기호 | 의미 |
+|---|---|
+| `*` | 아무 값 하나 (반환 타입, 이름) |
+| `..` (패키지 위치) | 이 패키지와 모든 하위 패키지 |
+| `(..)` | 매개변수 개수·타입 상관없음 |
+| `()` | 매개변수 없음 |
+
+| 표현식 | 적용 대상 |
+|---|---|
+| `execution(* com.dongyang.articleProjectC.service.ArticleService.*(..))` | `ArticleService`의 모든 메서드 |
+| `execution(* com.dongyang.articleProjectC..*Service.*(..))` | 이름이 `Service`로 끝나는 모든 클래스 |
+| `execution(* *..*.find*(..))` | 이름이 `find`로 시작하는 모든 메서드 |
+| `within(com.dongyang.articleProjectC.controller..*)` | controller 패키지 안의 모든 메서드 |
+| `@annotation(com.dongyang.articleProjectC.aop.LogExecutionTime)` | 해당 어노테이션이 붙은 메서드 |
+
+#### 4.2 `@Pointcut` 재사용과 조합
+
+```java
+@Aspect
+@Component
+public class LogAspect {
+
+    // 이름을 붙여 재사용
+    @Pointcut("execution(* com.dongyang.articleProjectC.service..*(..))")
+    private void allService() {}
+
+    @Pointcut("execution(* *..*.delete*(..))")
+    private void deleteMethod() {}
+
+    // 서비스 메서드 중 delete로 시작하는 것만
+    @Before("allService() && deleteMethod()")
+    public void logDelete(JoinPoint joinPoint) {
+        log.info("삭제 요청: {}", Arrays.toString(joinPoint.getArgs()));
+    }
+}
+```
+
+- 조합 연산자: `&&`(그리고), `||`(또는), `!`(제외)
+
+---
+
+### 5. 커스텀 어노테이션으로 적용
+
+> **쉬운 정의:** 패키지 규칙 대신, 원하는 메서드에 어노테이션을 붙여 "여기만 적용"하는 방식
+
+```java
+@Target(ElementType.METHOD)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface LogExecutionTime { }
+```
+
+```java
+@Aspect
+@Component
+public class ExecutionTimeAspect {
+
+    // @LogExecutionTime이 붙은 메서드만
+    @Around("@annotation(com.dongyang.articleProjectC.aop.LogExecutionTime)")
+    public Object measure(ProceedingJoinPoint joinPoint) throws Throwable {
+        long start = System.nanoTime();
+        Object result = joinPoint.proceed();
+        log.info("{} {}ms", joinPoint.getSignature().getName(), (System.nanoTime() - start) / 1_000_000);
+        return result;
+    }
+}
+```
+
+```java
+@Service
+public class ArticleService {
+    @LogExecutionTime          // 이 메서드만 측정
+    public List<ArticleDTO> search(String keyword) { ... }
+
+    public ArticleDTO show(Long id) { ... }   // 측정 안 함
+}
+```
+
+**예상 결과 (실행 전)**: `search()` 호출 시에만 `search 35ms` 로그
+
+- 장점: 적용 대상이 코드에 드러남 → 패키지 규칙보다 의도가 분명
+
+---
+
+### 6. Aspect 순서와 한계
+
+#### 6.1 `@Order`
+
+- Aspect가 여러 개면 실행 순서가 보장되지 않음 → `@Order(숫자)`를 클래스에 지정, **숫자가 작을수록 바깥**(먼저 시작, 나중에 끝)
+- 예: `@Order(1)` 트랜잭션 로그 → `@Order(2)` 시간 측정
+- `@Transactional`도 AOP로 동작 → 직접 만든 Aspect와 순서 관계가 결과에 영향 가능
+
+#### 6.2 Spring AOP의 한계
+
+> **쉬운 정의:** Spring AOP는 "바깥에서 프록시를 통해 들어오는 호출"에만 끼어들 수 있음
+
+```java
+@Service
+public class ArticleService {
+
+    public void createAll(List<ArticleDTO> list) {
+        for (ArticleDTO dto : list) {
+            this.create(dto);   // 프록시를 거치지 않는 내부 호출
+        }
+    }
+
+    @LogExecutionTime
+    public void create(ArticleDTO dto) { ... }
+}
+```
+
+**예상 결과 (실행 전)**: 컨트롤러가 `createAll()`을 호출하면 `create()`의 시간 측정 로그는 출력되지 않음
+
+**그 결과가 나온 이유**
+
+- 프록시는 `ArticleService` 바깥을 감쌀 뿐
+- `this.create()`는 프록시가 아닌 실제 객체의 메서드를 직접 호출 → Advice 실행 안 됨
+- 같은 이유로 같은 클래스 안의 `@Transactional` 메서드 호출도 트랜잭션 설정이 적용되지 않음 (Week05)
+
+| 적용 안 되는 경우 | 이유 |
+|---|---|
+| 같은 클래스 안 메서드 호출 (`this.xxx()`) | 프록시를 거치지 않음 |
+| `private` 메서드 | 자식 클래스(CGLIB 프록시)가 재정의 불가 |
+| `final` 메서드·클래스 | 재정의·상속 불가 |
+| Bean이 아닌 객체 (`new`로 직접 생성) | 프록시가 만들어지지 않음 |
+
+- 해결: 부가 기능이 필요한 메서드를 별도 Bean으로 분리
+
+---
+
+### 7. 실무에서 쓰는 곳
+
+| 용도 | 예 |
+|---|---|
+| 실행 시간 측정·느린 메서드 경고 | 500ms 넘으면 `warn` 로그 |
+| 공통 로그 | 서비스 호출 인자·결과 기록 |
+| 재시도 | 일시적 오류 시 `proceed()`를 다시 호출 |
+| Spring 내장 기능 | `@Transactional`, `@Cacheable`, `@Async`, `@PreAuthorize` 모두 AOP 프록시 기반 |
+
+- HTTP 요청·응답 단위 작업(인코딩, 인증 헤더)은 필터·인터셉터, 메서드 단위 작업은 AOP (수업 노트 Week13 비교표)
+
+---
+
+### 8. 핵심 정리
+
+| 주제 | 기억할 것 |
+|---|---|
+| 용어 | Aspect = Advice(무엇을) + Pointcut(어디에) |
+| `@Around` | `proceed()` 호출·반환 필수, `finally`로 예외 시에도 처리 |
+| 포인트컷 | `execution(반환 패키지.클래스.메서드(인자))`, `..`는 하위 전체 |
+| 커스텀 어노테이션 | `@annotation(...)`으로 원하는 메서드만 |
+| 순서 | `@Order` 숫자가 작을수록 바깥 |
+| 한계 | 자기 호출·`private`·`final`·Bean 아님 → 적용 안 됨 |
+
+---
+
+### 확인 질문
+
+`@Around` Advice 안에서 `joinPoint.proceed()`를 호출하지 않고 `return null;`만 하면 어떻게 되는지?
+
+<details>
+<summary>정답 보기</summary>
+
+- 실제 Target 메서드가 실행되지 않음 → 저장·조회 등 원래 동작이 일어나지 않음
+- 호출한 쪽은 `null`을 반환값으로 받음
+
+</details>
+
+---
+
+## 23부 Spring 부가 기능 · Spring 심화 Week09
+
+> Spring 심화 노트를 그대로 수록 (제목 단계만 이 문서 구조에 맞게 조정)
+> 이 부의 장 번호는 원문 번호이며 이 부 안에서만 유효, `수업 노트 WeekNN`은 1~14부의 주차, 그 외 `WeekNN`은 Spring 심화 주차
+
+- **이어지는 수업 노트**: Week13 AOP·서비스 레이어·REST, Spring 심화 Week05 트랜잭션, Week08 AOP 한계
+- **예제 기준**: `articleProjectC`의 정리 작업·알림·조회 캐시·외부 API 호출
+- **표기 규칙**: 코드는 직접 실행하지 않은 예시이며 결과는 모두 `예상 결과 (실행 전)`
+
+---
+
+### 1. 한눈에 보는 내용
+
+| 기능 | 켜는 어노테이션 | 쓰는 어노테이션·클래스 |
+|---|---|---|
+| 스케줄링 | `@EnableScheduling` | `@Scheduled` |
+| 비동기 | `@EnableAsync` | `@Async` |
+| 이벤트 | (필요 없음) | `ApplicationEventPublisher`, `@EventListener`, `@TransactionalEventListener` |
+| 캐시 | `@EnableCaching` | `@Cacheable`, `@CacheEvict` |
+| HTTP 클라이언트 | (필요 없음) | `RestClient` |
+
+---
+
+### 2. 스케줄링 `@Scheduled`
+
+> **쉬운 정의:** 정해진 시간·간격마다 메서드를 자동으로 실행하는 알람
+
+```java
+@SpringBootApplication
+@EnableScheduling            // 스케줄링 켜기
+public class ArticleProjectCApplication { ... }
+```
+
+```java
+@Slf4j
+@Component
+@RequiredArgsConstructor
+public class ArticleCleanupJob {
+    private final ArticleRepository articleRepository;
+
+    // 매일 새벽 3시: 삭제 표시 후 30일 지난 글 정리
+    @Scheduled(cron = "0 0 3 * * *")
+    @Transactional
+    public void cleanup() {
+        int count = articleRepository.deleteOldDeleted(LocalDateTime.now().minusDays(30));
+        log.info("오래된 삭제 글 정리: {}건", count);
+    }
+}
+```
+
+| 속성 | 의미 | 예 |
+|---|---|---|
+| `fixedRate = 5000` | 이전 실행 **시작** 기준 5초마다 | 상태 수집 |
+| `fixedDelay = 5000` | 이전 실행 **종료** 후 5초 뒤 | 앞 작업이 끝나야 하는 처리 |
+| `initialDelay = 10000` | 시작 후 10초 기다렸다가 첫 실행 | 다른 속성과 함께 사용 |
+| `cron = "0 0 3 * * *"` | 초 분 시 일 월 요일 (6자리) | 매일 03:00:00 |
+
+**cron 읽는 법**: `0 */10 9-18 * * MON-FRI` → 평일 9시~18시대, 10분마다 0초
+
+**주의점**
+
+- 기본 스케줄러 스레드는 1개 → 작업 하나가 오래 걸리면 다른 작업이 밀림 (`spring.task.scheduling.pool.size`로 조정)
+- 서버를 여러 대 띄우면 서버마다 같은 작업이 동시에 실행 → 한 대만 실행되도록 별도 처리(ShedLock 같은 분산 락) 필요
+- 리눅스 cron(5자리)과 달리 Spring cron은 **초**가 맨 앞에 있는 6자리
+
+---
+
+### 3. 비동기 `@Async`
+
+> **쉬운 정의:** 오래 걸리는 일을 다른 스레드에 맡기고, 요청 처리는 기다리지 않고 바로 이어 가는 방식
+
+```java
+@SpringBootApplication
+@EnableAsync                 // 비동기 켜기
+public class ArticleProjectCApplication { ... }
+```
+
+```java
+@Slf4j
+@Service
+public class MailService {
+    // 호출한 스레드와 다른 스레드에서 실행
+    @Async
+    public void sendWelcome(String email) {
+        log.info("[{}] 메일 발송 시작", Thread.currentThread().getName());
+        // 외부 메일 서버 호출 (약 3초)
+    }
+}
+```
+
+```java
+@Transactional
+public Long join(MemberDTO dto) {
+    Long id = memberRepository.save(dto.toEntity()).getId();
+    mailService.sendWelcome(dto.getEmail());   // 기다리지 않고 바로 다음 줄
+    log.info("[{}] 가입 처리 완료", Thread.currentThread().getName());
+    return id;
+}
+```
+
+**예상 결과 (실행 전)**
+
+```text
+[http-nio-8080-exec-1] 가입 처리 완료
+[task-1] 메일 발송 시작
+```
+
+**그 결과가 나온 이유**
+
+- `MailService`는 프록시로 주입 → `sendWelcome()` 호출 시 프록시가 작업을 스레드 풀(`task-*`)에 넘기고 즉시 반환
+- 요청 스레드는 3초를 기다리지 않음 (두 로그의 순서는 실행 상황에 따라 바뀔 수 있음)
+
+**주의점**
+
+- 반환 타입은 `void` 또는 `CompletableFuture<T>` → `void`에서 난 예외는 호출한 쪽에 전달되지 않음
+- 트랜잭션이 전파되지 않음 → 비동기 메서드 안의 DB 작업은 별도 트랜잭션
+- 같은 클래스 안에서 호출하면 비동기로 동작하지 않음 (AOP 자기 호출 한계, Week08)
+- 위 예시는 가입 트랜잭션이 롤백되어도 메일이 이미 발송될 수 있음 → 4.2의 커밋 후 이벤트로 해결
+
+---
+
+### 4. 이벤트
+
+#### 4.1 `ApplicationEventPublisher`와 `@EventListener`
+
+> **쉬운 정의:** "가입 완료!"라고 방송만 하면, 관심 있는 쪽이 각자 알아서 처리하게 하는 구조
+
+- 장점: `MemberService`가 메일·포인트·알림 서비스를 몰라도 됨 → 기능을 추가해도 가입 코드 수정 없음
+
+```java
+// 이벤트: 무슨 일이 일어났는지 담는 객체
+public record MemberJoinedEvent(Long memberId, String email) {}
+```
+
+```java
+@Service
+@RequiredArgsConstructor
+public class MemberService {
+    private final MemberRepository memberRepository;
+    private final ApplicationEventPublisher publisher;
+
+    @Transactional
+    public Long join(MemberDTO dto) {
+        Long id = memberRepository.save(dto.toEntity()).getId();
+        publisher.publishEvent(new MemberJoinedEvent(id, dto.getEmail()));   // 방송
+        return id;
+    }
+}
+```
+
+```java
+@Component
+@RequiredArgsConstructor
+public class WelcomePointListener {
+    private final PointService pointService;
+
+    // 가입 이벤트 수신 → 같은 스레드·같은 트랜잭션에서 즉시 실행
+    @EventListener
+    public void onJoined(MemberJoinedEvent event) {
+        pointService.addPoint(event.memberId(), 1000);
+    }
+}
+```
+
+- `@EventListener`는 기본적으로 `publishEvent()`를 부른 스레드에서 바로 실행 → 리스너 예외는 가입 트랜잭션도 롤백
+
+#### 4.2 `@TransactionalEventListener`
+
+> **쉬운 정의:** 트랜잭션이 정말로 commit된 뒤에만 이벤트를 처리하는 리스너
+
+```java
+@Component
+@RequiredArgsConstructor
+public class WelcomeMailListener {
+    private final MailService mailService;
+
+    // 가입 트랜잭션이 commit된 뒤에만 실행
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    public void onJoined(MemberJoinedEvent event) {
+        mailService.sendWelcome(event.email());
+    }
+}
+```
+
+```mermaid
+sequenceDiagram
+    participant S as MemberService.join()
+    participant TX as 트랜잭션
+    participant L as WelcomeMailListener
+    S->>TX: 회원 저장
+    S->>TX: publishEvent(가입 이벤트) → 보류
+    alt commit 성공
+        TX->>L: AFTER_COMMIT → 메일 발송
+    else 롤백
+        TX--xL: 이벤트 버림 → 메일 없음
+    end
+```
+
+| phase | 실행 시점 |
+|---|---|
+| `AFTER_COMMIT` (기본) | commit 성공 후 |
+| `AFTER_ROLLBACK` | 롤백 후 |
+| `AFTER_COMPLETION` | commit·롤백 상관없이 끝난 후 |
+| `BEFORE_COMMIT` | commit 직전 |
+
+**주의점**
+
+- 트랜잭션 없이 이벤트를 발행하면 `@TransactionalEventListener`는 실행되지 않음 (`fallbackExecution = true`로 변경 가능)
+- `AFTER_COMMIT` 리스너에서 DB에 쓰려면 새 트랜잭션 필요 → `@Transactional(propagation = REQUIRES_NEW)` (Week05)
+- 메일처럼 느린 작업은 `@Async`를 함께 붙여 요청 응답을 늦추지 않게 구성
+
+---
+
+### 5. 캐시
+
+> **쉬운 정의:** 한 번 조회한 결과를 메모리에 적어 두고, 같은 요청이 오면 DB에 가지 않고 바로 돌려주는 기능
+
+```java
+@SpringBootApplication
+@EnableCaching               // 캐시 켜기
+public class ArticleProjectCApplication { ... }
+```
+
+```java
+@Service
+@RequiredArgsConstructor
+public class CategoryService {
+    private final CategoryRepository categoryRepository;
+
+    // 결과를 "categories" 캐시에 저장, 다음 호출부터는 메서드 실행 안 함
+    @Cacheable("categories")
+    public List<CategoryDTO> findAll() {
+        log.info("DB 조회");
+        return categoryRepository.findAll().stream().map(CategoryDTO::from).toList();
+    }
+
+    // 카테고리가 바뀌면 캐시 전체 삭제
+    @CacheEvict(value = "categories", allEntries = true)
+    public void create(CategoryDTO dto) {
+        categoryRepository.save(dto.toEntity());
+    }
+}
+```
+
+**예상 결과 (실행 전)**: `findAll()`을 3번 호출 → `DB 조회` 로그는 1번만 출력
+
+**그 결과가 나온 이유**
+
+- 프록시가 캐시를 먼저 확인 → 첫 호출만 실제 메서드 실행 후 결과 저장
+- 두 번째부터는 저장된 결과를 반환하고 메서드는 실행하지 않음
+
+| 어노테이션 | 동작 |
+|---|---|
+| `@Cacheable("이름")` | 캐시에 있으면 반환, 없으면 실행 후 저장 (키는 기본적으로 매개변수) |
+| `@CacheEvict` | 캐시 삭제 (`allEntries = true`면 전체) |
+| `@CachePut` | 항상 실행하고 결과로 캐시 갱신 |
+
+**주의점**
+
+- 기본 구현은 서버 메모리의 `ConcurrentHashMap` → 만료 시간 없음, 서버를 여러 대 띄우면 서버마다 캐시 내용이 다름 → 운영에서는 Redis·Caffeine 같은 캐시 사용
+- 자주 바뀌는 데이터, 사용자별로 달라지는 데이터는 캐시 대상에서 제외
+- 같은 클래스 안에서 호출하면 캐시가 동작하지 않음 (프록시 기반)
+
+---
+
+### 6. 외부 API 호출 `RestClient`
+
+> **쉬운 정의:** 내 서버가 다른 서버의 API를 호출할 때 쓰는 HTTP 요청 도구
+
+```java
+@Component
+public class WeatherClient {
+    private final RestClient restClient;
+
+    // 기본 주소를 정해 둔 RestClient 생성
+    public WeatherClient(RestClient.Builder builder) {
+        this.restClient = builder.baseUrl("https://api.example.com").build();
+    }
+
+    public WeatherResponse today(String city) {
+        return restClient.get()
+                .uri("/weather?city={city}", city)
+                .retrieve()
+                // 4xx 응답이면 직접 만든 예외로 변환
+                .onStatus(HttpStatusCode::is4xxClientError, (req, res) -> {
+                    throw new IllegalArgumentException("잘못된 도시: " + city);
+                })
+                .body(WeatherResponse.class);   // JSON → 객체
+    }
+}
+
+public record WeatherResponse(String city, double temperature) {}
+```
+
+**예상 결과 (실행 전)**: `today("Seoul")` → `WeatherResponse[city=Seoul, temperature=3.5]` (외부 API 응답이 해당 JSON이라고 가정)
+
+**그 결과가 나온 이유**: `body(WeatherResponse.class)`에서 HttpMessageConverter(Jackson)가 응답 JSON을 record로 변환 (Week04)
+
+| 도구 | 방식 | 상태 |
+|---|---|---|
+| `RestTemplate` | 동기 | 유지보수 모드, 기존 코드에서 많이 보임 |
+| `WebClient` | 비동기·논블로킹 (WebFlux 의존성) | 리액티브 환경 |
+| `RestClient` | 동기, 메서드 체인 방식 | Spring 6.1+ 동기 호출의 기본 선택 |
+
+**주의점**
+
+- 외부 서버가 느리면 내 요청 스레드도 묶임 → 연결·응답 타임아웃 설정 필요
+- `@Transactional` 안에서 외부 API를 호출하면 응답을 기다리는 동안 DB 커넥션도 붙잡힘 → 트랜잭션 밖에서 호출
+
+---
+
+### 7. 핵심 정리
+
+| 기능 | 기억할 것 |
+|---|---|
+| `@Scheduled` | cron은 초부터 6자리, 기본 스레드 1개, 서버 여러 대면 중복 실행 |
+| `@Async` | 다른 스레드, 예외·트랜잭션 전파 안 됨, 자기 호출 불가 |
+| `@EventListener` | 발행한 스레드·트랜잭션에서 즉시 실행 |
+| `@TransactionalEventListener` | commit 후 실행 → 메일·알림처럼 되돌릴 수 없는 작업에 사용 |
+| `@Cacheable` | 첫 호출만 실행, 변경 시 `@CacheEvict`, 운영은 Redis 등 |
+| `RestClient` | Spring 6.1+ 동기 HTTP 호출, `onStatus`로 오류 처리, 타임아웃 필수 |
+
+---
+
+### 확인 질문
+
+회원 가입 직후 환영 메일을 `@EventListener`로 보내도록 만들었다. 메일 발송 뒤 가입 트랜잭션이 다른 오류로 롤백되면 어떤 일이 생기고, 어떻게 바꿔야 하는지?
+
+<details>
+<summary>정답 보기</summary>
+
+- 회원은 저장되지 않았는데 환영 메일은 이미 발송됨 → `@EventListener`는 `publishEvent()` 시점에 바로 실행
+- `@TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)`으로 바꾸면 commit 성공 후에만 발송
+
+</details>

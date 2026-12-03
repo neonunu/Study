@@ -4,7 +4,7 @@
 
 ## 전체 정리
 
-- [백엔드 실무 Week01~13 통합 정리](Week01~13.md): 13주 내용을 학습 순서대로 합친 문서, 시험 대비 포함
+- [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md): 13주 내용과 Spring 심화 9개 주제를 학습 순서대로 합친 문서, 시험 대비 포함
 
 ## 주차별 정리
 
@@ -23,6 +23,22 @@
 | Week11 | 중간고사 |
 | [Week12](Week12.md) | 상세 페이지·검색·redirect |
 | [Week13](Week13.md) | 필터·인터셉터·AOP·서비스 레이어·REST |
+
+## Spring 심화
+
+수업 이후 신입 백엔드 개발자 수준을 목표로 정리한 9개 주제, 번호 순서가 추천 학습 순서
+
+| 순서 | 주제 | 핵심 내용 | 이어지는 수업 주차 |
+|---|---|---|---|
+| [Week01](Spring_Advanced/Week01_Spring_Data_JPA.md) | Spring Data JPA 심화 | 연관관계, N+1, fetch join, JPQL, Auditing, OSIV | Week09·10 |
+| [Week02](Spring_Advanced/Week02_Spring_Security.md) | Spring Security | 필터 체인, 인증·인가, 세션·JWT·OAuth2, CSRF·CORS | Week06·13 |
+| [Week03](Spring_Advanced/Week03_Spring_Test.md) | 테스트 | JUnit5, Mockito, MockMvc, `@DataJpaTest`, `@SpringBootTest` | Week10·13 |
+| [Week04](Spring_Advanced/Week04_Spring_MVC.md) | Spring MVC 심화 | ArgumentResolver, MessageConverter, 전역 예외 처리, 검증 심화 | Week07·09·13 |
+| [Week05](Spring_Advanced/Week05_Transaction.md) | 트랜잭션 심화 | 전파, 롤백 규칙, 격리 수준, 낙관적·비관적 락 | Week13 |
+| [Week06](Spring_Advanced/Week06_Spring_Core.md) | Spring Core 심화 | ApplicationContext, 여러 Bean 주입, `@Profile`, 생명주기 | Week07·10 |
+| [Week07](Spring_Advanced/Week07_Spring_Boot.md) | Spring Boot 심화 | 자동 설정, starter, `@ConfigurationProperties`, Actuator | Week08 |
+| [Week08](Spring_Advanced/Week08_AOP.md) | AOP 심화 | Advice 종류, 포인트컷, 커스텀 어노테이션, 프록시 한계 | Week13 |
+| [Week09](Spring_Advanced/Week09_Spring_Features.md) | Spring 부가 기능 | 스케줄링, 비동기, 이벤트, 캐시, `RestClient` | Week13 |
 
 ## 튜터 수업
 

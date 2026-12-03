@@ -2,7 +2,7 @@
 
 - **이전**: [Week06 · DTO·DAO·JDBC·빌드 도구](Week06.md)
 - **다음**: [Week08 · Spring Boot 프로젝트 생성·첫 화면](Week08.md)
-- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)
+- **전체 정리**: [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md)
 
 ## 1. 학습 범위
 
@@ -734,4 +734,4 @@ build.gradle → 의존성 확인 → 라이브러리 다운로드
 
 - **이전**: [Week06 · DTO·DAO·JDBC·빌드 도구](Week06.md)
 - **다음**: [Week08 · Spring Boot 프로젝트 생성·첫 화면](Week08.md)
-- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)
+- **전체 정리**: [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md)

@@ -2,7 +2,7 @@
 
 - **이전**: [Week07 · 3계층·Spring MVC 이론](Week07.md)
 - **다음**: [Week09 · 레이아웃·게시판 폼·JPA Entity](Week09.md)
-- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)
+- **전체 정리**: [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md)
 
 
 ## 1. 수업 전체 흐름
@@ -1561,4 +1561,4 @@ main = 실제 코드, test = 테스트, static = 정적 파일, templates = 템�
 
 - **이전**: [Week07 · 3계층·Spring MVC 이론](Week07.md)
 - **다음**: [Week09 · 레이아웃·게시판 폼·JPA Entity](Week09.md)
-- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)
+- **전체 정리**: [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md)

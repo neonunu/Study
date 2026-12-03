@@ -2,7 +2,7 @@
 
 - **이전**: [Week01 · 웹 동작 원리·HTTP](Week01.md)
 - **다음**: [Week03 · Servlet·URL Mapping](Week03.md)
-- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)
+- **전체 정리**: [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md)
 
 ## 1. Build, Library, Framework
 
@@ -1134,4 +1134,4 @@ flowchart LR
 
 - **이전**: [Week01 · 웹 동작 원리·HTTP](Week01.md)
 - **다음**: [Week03 · Servlet·URL Mapping](Week03.md)
-- **전체 정리**: [백엔드 실무 Week01~13 통합 정리](Week01~13.md)
+- **전체 정리**: [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md)
