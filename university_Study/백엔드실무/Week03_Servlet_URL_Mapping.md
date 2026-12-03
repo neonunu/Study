@@ -1,7 +1,7 @@
 # Java Servlet 핵심 개념 정리
 
-- **이전**: [Week02 · Java 객체지향·MVC](Week02.md)
-- **다음**: [Week04 · JSP 스코프·forward·redirect](Week04.md)
+- **이전**: [Week02 · Java 객체지향·MVC](Week02_Java_OOP_MVC.md)
+- **다음**: [Week04 · JSP 스코프·forward·redirect](Week04_JSP_Scope_Forward_Redirect.md)
 - **전체 정리**: [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md)
 
 ## 1. Servlet
@@ -681,6 +681,6 @@ Filter
 
 ---
 
-- **이전**: [Week02 · Java 객체지향·MVC](Week02.md)
-- **다음**: [Week04 · JSP 스코프·forward·redirect](Week04.md)
+- **이전**: [Week02 · Java 객체지향·MVC](Week02_Java_OOP_MVC.md)
+- **다음**: [Week04 · JSP 스코프·forward·redirect](Week04_JSP_Scope_Forward_Redirect.md)
 - **전체 정리**: [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md)

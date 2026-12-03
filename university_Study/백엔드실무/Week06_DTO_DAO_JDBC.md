@@ -1,5 +1,5 @@
-- **이전**: [Week05 · 프론트·백엔드·DB 책임과 이미지 저장](Week05.md)
-- **다음**: [Week07 · 3계층·Spring MVC 이론](Week07.md)
+- **이전**: [Week05 · 프론트·백엔드·DB 책임과 이미지 저장](Week05_Frontend_Backend_DB.md)
+- **다음**: [Week07 · 3계층·Spring MVC 이론](Week07_3Tier_Spring_MVC.md)
 - **전체 정리**: [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md)
 
 ## 1. 수업 목표
@@ -2091,6 +2091,6 @@ INSERT·UPDATE·DELETE   → executeUpdate() → 영향받은 행 수
 
 ---
 
-- **이전**: [Week05 · 프론트·백엔드·DB 책임과 이미지 저장](Week05.md)
-- **다음**: [Week07 · 3계층·Spring MVC 이론](Week07.md)
+- **이전**: [Week05 · 프론트·백엔드·DB 책임과 이미지 저장](Week05_Frontend_Backend_DB.md)
+- **다음**: [Week07 · 3계층·Spring MVC 이론](Week07_3Tier_Spring_MVC.md)
 - **전체 정리**: [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md)

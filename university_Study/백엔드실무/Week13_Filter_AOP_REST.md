@@ -1,6 +1,6 @@
 # 13주차: 필터·인터셉터·AOP·서비스 레이어·REST
 
-- **이전**: [Week12 · 상세 페이지·검색·redirect](Week12.md)
+- **이전**: [Week12 · 상세 페이지·검색·redirect](Week12_Detail_Search_Redirect.md)
 - **전체 정리**: [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md)
 
 ## 1. 컨테이너 2종
@@ -374,5 +374,5 @@ public ResponseEntity<Article> create(@RequestBody ArticleDTO dto) {
 
 ---
 
-- **이전**: [Week12 · 상세 페이지·검색·redirect](Week12.md)
+- **이전**: [Week12 · 상세 페이지·검색·redirect](Week12_Detail_Search_Redirect.md)
 - **전체 정리**: [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md)

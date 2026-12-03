@@ -1,7 +1,7 @@
 # 게시판 글쓰기와 JPA 기초
 
-- **이전**: [Week08 · Spring Boot 프로젝트 생성·첫 화면](Week08.md)
-- **다음**: [Week10 · IoC·DI·Repository·DB 저장](Week10.md)
+- **이전**: [Week08 · Spring Boot 프로젝트 생성·첫 화면](Week08_Spring_Boot_Start.md)
+- **다음**: [Week10 · IoC·DI·Repository·DB 저장](Week10_IoC_DI_Repository.md)
 - **전체 정리**: [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md)
 
 Bootstrap으로 화면을 꾸미고, Mustache 레이아웃을 분리한 뒤, 게시판 글쓰기 폼의 데이터를 DTO로 받고 JPA Entity를 준비하는 수업 정리
@@ -1447,6 +1447,6 @@ public class ArticleEntity {
 
 ---
 
-- **이전**: [Week08 · Spring Boot 프로젝트 생성·첫 화면](Week08.md)
-- **다음**: [Week10 · IoC·DI·Repository·DB 저장](Week10.md)
+- **이전**: [Week08 · Spring Boot 프로젝트 생성·첫 화면](Week08_Spring_Boot_Start.md)
+- **다음**: [Week10 · IoC·DI·Repository·DB 저장](Week10_IoC_DI_Repository.md)
 - **전체 정리**: [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md)

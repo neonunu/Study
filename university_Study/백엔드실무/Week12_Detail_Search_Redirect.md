@@ -1,7 +1,7 @@
 # Spring 강의 정리: 파라미터 유형·상세 글 페이지·Redirect
 
-- **이전**: [Week10 · IoC·DI·Repository·DB 저장](Week10.md)
-- **다음**: [Week13 · 필터·인터셉터·AOP·서비스 레이어·REST](Week13.md)
+- **이전**: [Week10 · IoC·DI·Repository·DB 저장](Week10_IoC_DI_Repository.md)
+- **다음**: [Week13 · 필터·인터셉터·AOP·서비스 레이어·REST](Week13_Filter_AOP_REST.md)
 - **전체 정리**: [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md)
 
 - **강의 코드**: `articleProjectC` (Spring Boot + Mustache + JPA)
@@ -283,6 +283,6 @@ public void delete(Long id) {
 
 ---
 
-- **이전**: [Week10 · IoC·DI·Repository·DB 저장](Week10.md)
-- **다음**: [Week13 · 필터·인터셉터·AOP·서비스 레이어·REST](Week13.md)
+- **이전**: [Week10 · IoC·DI·Repository·DB 저장](Week10_IoC_DI_Repository.md)
+- **다음**: [Week13 · 필터·인터셉터·AOP·서비스 레이어·REST](Week13_Filter_AOP_REST.md)
 - **전체 정리**: [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md)

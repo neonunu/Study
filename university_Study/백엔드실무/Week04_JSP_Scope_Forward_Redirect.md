@@ -1,7 +1,7 @@
 # JSP/Servlet의 HTTP 요청, 컨트롤러 매핑, 4개 영역 정리
 
-- **이전**: [Week03 · Servlet·URL Mapping](Week03.md)
-- **다음**: [Week05 · 프론트·백엔드·DB 책임과 이미지 저장](Week05.md)
+- **이전**: [Week03 · Servlet·URL Mapping](Week03_Servlet_URL_Mapping.md)
+- **다음**: [Week05 · 프론트·백엔드·DB 책임과 이미지 저장](Week05_Frontend_Backend_DB.md)
 - **전체 정리**: [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md)
 
 ## 0. 전체 흐름부터 보기
@@ -822,6 +822,6 @@ PRG(Post/Redirect/Get): POST 처리 → redirect → 새 GET 화면 → 새로�
 
 ---
 
-- **이전**: [Week03 · Servlet·URL Mapping](Week03.md)
-- **다음**: [Week05 · 프론트·백엔드·DB 책임과 이미지 저장](Week05.md)
+- **이전**: [Week03 · Servlet·URL Mapping](Week03_Servlet_URL_Mapping.md)
+- **다음**: [Week05 · 프론트·백엔드·DB 책임과 이미지 저장](Week05_Frontend_Backend_DB.md)
 - **전체 정리**: [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md)

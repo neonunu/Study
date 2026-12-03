@@ -10,19 +10,19 @@
 
 | 주차 | 핵심 주제 |
 |---|---|
-| [Week01](Week01.md) | 웹 동작 원리·HTTP |
-| [Week02](Week02.md) | Java 객체지향·MVC |
-| [Week03](Week03.md) | Servlet·URL Mapping |
-| [Week04](Week04.md) | JSP 스코프·forward·redirect |
-| [Week05](Week05.md) | 프론트·백엔드·DB 책임과 이미지 저장 |
-| [Week06](Week06.md) | DTO·DAO·JDBC·빌드 도구 |
-| [Week07](Week07.md) | 3계층·Spring MVC 이론 |
-| [Week08](Week08.md) | Spring Boot 프로젝트 생성·첫 화면 |
-| [Week09](Week09.md) | 레이아웃·게시판 폼·JPA Entity |
-| [Week10](Week10.md) | IoC·DI·Repository·DB 저장 |
+| [Week01](Week01_Web_HTTP.md) | 웹 동작 원리·HTTP |
+| [Week02](Week02_Java_OOP_MVC.md) | Java 객체지향·MVC |
+| [Week03](Week03_Servlet_URL_Mapping.md) | Servlet·URL Mapping |
+| [Week04](Week04_JSP_Scope_Forward_Redirect.md) | JSP 스코프·forward·redirect |
+| [Week05](Week05_Frontend_Backend_DB.md) | 프론트·백엔드·DB 책임과 이미지 저장 |
+| [Week06](Week06_DTO_DAO_JDBC.md) | DTO·DAO·JDBC·빌드 도구 |
+| [Week07](Week07_3Tier_Spring_MVC.md) | 3계층·Spring MVC 이론 |
+| [Week08](Week08_Spring_Boot_Start.md) | Spring Boot 프로젝트 생성·첫 화면 |
+| [Week09](Week09_Layout_Form_JPA_Entity.md) | 레이아웃·게시판 폼·JPA Entity |
+| [Week10](Week10_IoC_DI_Repository.md) | IoC·DI·Repository·DB 저장 |
 | Week11 | 중간고사 |
-| [Week12](Week12.md) | 상세 페이지·검색·redirect |
-| [Week13](Week13.md) | 필터·인터셉터·AOP·서비스 레이어·REST |
+| [Week12](Week12_Detail_Search_Redirect.md) | 상세 페이지·검색·redirect |
+| [Week13](Week13_Filter_AOP_REST.md) | 필터·인터셉터·AOP·서비스 레이어·REST |
 
 ## Spring 심화
 

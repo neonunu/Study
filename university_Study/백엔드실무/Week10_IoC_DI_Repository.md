@@ -1,7 +1,7 @@
 # 10주차 Spring 강의 정리
 
-- **이전**: [Week09 · 레이아웃·게시판 폼·JPA Entity](Week09.md)
-- **다음**: [Week12 · 상세 페이지·검색·redirect](Week12.md)
+- **이전**: [Week09 · 레이아웃·게시판 폼·JPA Entity](Week09_Layout_Form_JPA_Entity.md)
+- **다음**: [Week12 · 상세 페이지·검색·redirect](Week12_Detail_Search_Redirect.md)
 - **전체 정리**: [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md)
 
 - **프로젝트**: `articleProjectC` (Spring Boot, Gradle, Mustache, JPA, H2)
@@ -684,6 +684,6 @@ List<String> titles = articles.stream()
 
 ---
 
-- **이전**: [Week09 · 레이아웃·게시판 폼·JPA Entity](Week09.md)
-- **다음**: [Week12 · 상세 페이지·검색·redirect](Week12.md)
+- **이전**: [Week09 · 레이아웃·게시판 폼·JPA Entity](Week09_Layout_Form_JPA_Entity.md)
+- **다음**: [Week12 · 상세 페이지·검색·redirect](Week12_Detail_Search_Redirect.md)
 - **전체 정리**: [백엔드 실무 Week01~13 + Spring 심화 통합 정리](Week01~13+Spring심화.md)
