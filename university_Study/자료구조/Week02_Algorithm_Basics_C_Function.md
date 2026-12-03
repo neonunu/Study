@@ -1,8 +1,8 @@
 # 자료구조와 함께 배우는 알고리즘 - 2주차
 
-- **이전**: [Week01 · 컴퓨팅 사고](Week01.md)
-- **다음**: [Week03 · 분할정복·그리디·MST·백트래킹](Week03_Concept.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](Week01~13.md)
+- **이전**: [Week01 · 컴퓨팅 사고](Week01_Computational_Thinking.md)
+- **다음**: [Week03 · 분할정복·그리디·MST·백트래킹](Week03_Greedy_Backtracking_Concept.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](Week01~14.md)
 
 ## 1. 프로그램, 자료구조, 알고리즘
 
@@ -688,6 +688,6 @@ allzero == 1
 
 ---
 
-- **이전**: [Week01 · 컴퓨팅 사고](Week01.md)
-- **다음**: [Week03 · 분할정복·그리디·MST·백트래킹](Week03_Concept.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](Week01~13.md)
+- **이전**: [Week01 · 컴퓨팅 사고](Week01_Computational_Thinking.md)
+- **다음**: [Week03 · 분할정복·그리디·MST·백트래킹](Week03_Greedy_Backtracking_Concept.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](Week01~14.md)

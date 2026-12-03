@@ -236,4 +236,4 @@ typedef struct dnode {
 ---
 
 - **다음**: [Week02 · 큐](Week02_Queue.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](../Week01~13.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](../Week01~14.md)

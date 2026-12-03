@@ -1,8 +1,8 @@
 # 12주차 강의 정리: 정렬 알고리즘
 
-- **이전**: [Week11 · 힙과 우선순위 큐](Week11.md)
-- **다음**: [Week13 · 정렬 2: 합병·힙·비교](Week13.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](Week01~13.md)
+- **이전**: [Week11 · 힙과 우선순위 큐](Week11_Heap_Priority_Queue.md)
+- **다음**: [Week13 · 정렬 2: 합병·힙·비교](Week13_Merge_Heap_Sort.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](Week01~14.md)
 
 - **강의 자료**: `12주차수업자료YC.pdf` (12쪽)
 - **실습 코드**: `bubble_flag.c`, `insertion.c`, `insertion_string.c`, `quicksortex.c`
@@ -328,10 +328,10 @@ flowchart LR
 
 - 버블·삽입의 최악 비교 횟수: `(n-1) + (n-2) + ... + 1 = n(n-1)/2`
 - 거의 정렬된 데이터: 삽입 정렬이 유리 (이동이 적음), 퀵 정렬(pivot = 첫 값)은 오히려 불리
-- 합병·힙 정렬까지 포함한 비교는 [Week13 7장](Week13.md#7-정렬-비교-보충-pdf에-없는-내용)
+- 합병·힙 정렬까지 포함한 비교는 [Week13 7장](Week13_Merge_Heap_Sort.md#7-정렬-비교)
 
 ---
 
-- **이전**: [Week11 · 힙과 우선순위 큐](Week11.md)
-- **다음**: [Week13 · 정렬 2: 합병·힙·비교](Week13.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](Week01~13.md)
+- **이전**: [Week11 · 힙과 우선순위 큐](Week11_Heap_Priority_Queue.md)
+- **다음**: [Week13 · 정렬 2: 합병·힙·비교](Week13_Merge_Heap_Sort.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](Week01~14.md)

@@ -1,9 +1,9 @@
 
 # 11주차 강의 정리: 힙과 우선순위 큐
 
-- **이전**: [Week10 · 이진 트리와 BST](Week10.md)
-- **다음**: [Week12 · 정렬 1: 버블·삽입·퀵](Week12.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](Week01~13.md)
+- **이전**: [Week10 · 이진 트리와 BST](Week10_Binary_Tree_BST.md)
+- **다음**: [Week12 · 정렬 1: 버블·삽입·퀵](Week12_Bubble_Insertion_Quick_Sort.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](Week01~14.md)
 
 - **강의 자료**: `11주차_Heap_학생.pdf` (16쪽)
 - **수업활동 자료**: `2026_11주차힙수업정리1112YC.pdf` (4쪽)
@@ -725,6 +725,6 @@ flowchart TD
 
 ---
 
-- **이전**: [Week10 · 이진 트리와 BST](Week10.md)
-- **다음**: [Week12 · 정렬 1: 버블·삽입·퀵](Week12.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](Week01~13.md)
+- **이전**: [Week10 · 이진 트리와 BST](Week10_Binary_Tree_BST.md)
+- **다음**: [Week12 · 정렬 1: 버블·삽입·퀵](Week12_Bubble_Insertion_Quick_Sort.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](Week01~14.md)

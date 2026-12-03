@@ -217,4 +217,4 @@ table[5]: 5 -> NULL
 
 - **이전**: [Week02 · 큐](Week02_Queue.md)
 - **다음**: [Week04 · 그래프 표현과 BFS](Week04_Graph_BFS.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](../Week01~13.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](../Week01~14.md)

@@ -1,8 +1,8 @@
 # 컴퓨팅 알고리즘 3주차 - 개념
 
-- **이전**: [Week02 · 알고리즘 기초와 C 함수](Week02.md)
-- **다음**: [Week03 · 실습 코드](Week03_Lab.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](Week01~13.md)
+- **이전**: [Week02 · 알고리즘 기초와 C 함수](Week02_Algorithm_Basics_C_Function.md)
+- **다음**: [Week03 · 실습 코드](Week03_Greedy_Backtracking_Lab.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](Week01~14.md)
 
 ## 전체 구조
 
@@ -475,6 +475,6 @@ flowchart LR
 
 ---
 
-- **이전**: [Week02 · 알고리즘 기초와 C 함수](Week02.md)
-- **다음**: [Week03 · 실습 코드](Week03_Lab.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](Week01~13.md)
+- **이전**: [Week02 · 알고리즘 기초와 C 함수](Week02_Algorithm_Basics_C_Function.md)
+- **다음**: [Week03 · 실습 코드](Week03_Greedy_Backtracking_Lab.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](Week01~14.md)

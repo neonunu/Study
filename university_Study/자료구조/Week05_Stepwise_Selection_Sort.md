@@ -1,8 +1,8 @@
 # Week 05 - 재귀 복습·단계적 개선·선택 정렬
 
-- **이전**: [Week04 · 재귀 알고리즘](Week04.md)
-- **다음**: [Week06 · 이진 탐색과 성능 분석](Week06.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](Week01~13.md)
+- **이전**: [Week04 · 재귀 알고리즘](Week04_Recursion.md)
+- **다음**: [Week06 · 이진 탐색과 성능 분석](Week06_Binary_Search_Complexity.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](Week01~14.md)
 
 ## 재귀 구조 복습
 
@@ -637,6 +637,6 @@ int find_kthdata(int list[], int n, int k)
 
 ---
 
-- **이전**: [Week04 · 재귀 알고리즘](Week04.md)
-- **다음**: [Week06 · 이진 탐색과 성능 분석](Week06.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](Week01~13.md)
+- **이전**: [Week04 · 재귀 알고리즘](Week04_Recursion.md)
+- **다음**: [Week06 · 이진 탐색과 성능 분석](Week06_Binary_Search_Complexity.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](Week01~14.md)

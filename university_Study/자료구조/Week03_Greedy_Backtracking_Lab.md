@@ -1,8 +1,8 @@
 # 컴퓨팅 알고리즘 3주차 - 문제와 코드
 
-- **이전**: [Week03 · 분할정복·그리디·MST·백트래킹](Week03_Concept.md)
-- **다음**: [Week04 · 재귀 알고리즘](Week04.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](Week01~13.md)
+- **이전**: [Week03 · 분할정복·그리디·MST·백트래킹](Week03_Greedy_Backtracking_Concept.md)
+- **다음**: [Week04 · 재귀 알고리즘](Week04_Recursion.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](Week01~14.md)
 
 ## 1. 학생 성적 함수 구현
 
@@ -816,6 +816,6 @@ python3 파일이름.py
 
 ---
 
-- **이전**: [Week03 · 분할정복·그리디·MST·백트래킹](Week03_Concept.md)
-- **다음**: [Week04 · 재귀 알고리즘](Week04.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](Week01~13.md)
+- **이전**: [Week03 · 분할정복·그리디·MST·백트래킹](Week03_Greedy_Backtracking_Concept.md)
+- **다음**: [Week04 · 재귀 알고리즘](Week04_Recursion.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](Week01~14.md)

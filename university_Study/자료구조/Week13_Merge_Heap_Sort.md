@@ -1,7 +1,8 @@
 # 13주차: 정렬 알고리즘 (버블·삽입·퀵·합병·힙)
 
-- **이전**: [Week12 · 정렬 1: 버블·삽입·퀵](Week12.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](Week01~13.md)
+- **이전**: [Week12 · 정렬 1: 버블·삽입·퀵](Week12_Bubble_Insertion_Quick_Sort.md)
+- **다음**: [Week14 · 탐색과 해싱, 성능 분석](Week14_Search_Hashing_Complexity.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](Week01~14.md)
 
 ## 1. 개요 (p.1)
 
@@ -17,7 +18,7 @@
 
 > **쉬운 정의:** 이웃한 두 값을 비교해 순서가 틀리면 맞바꾸고, 한 바퀴마다 가장 큰 값을 맨 뒤로 보내는 정렬
 
-- 코드·`flag` 개선·추적 표: [Week12 3장 버블 정렬](Week12.md#3-버블-정렬-bubble-sort)
+- 코드·`flag` 개선·추적 표: [Week12 3장 버블 정렬](Week12_Bubble_Insertion_Quick_Sort.md#3-버블-정렬-bubble-sort)
 - 13주차 추가 확인: `{1,2,3,4,5,7,6}`은 flag 버전에서 2 pass 만에 종료 (실행 확인)
 
 ---
@@ -26,7 +27,7 @@
 
 > **쉬운 정의:** 앞쪽은 이미 정렬돼 있다고 보고, 다음 값을 알맞은 자리에 끼워 넣는 정렬
 
-- 코드·추적 표·문자열 버전: [Week12 4장 삽입 정렬](Week12.md#4-삽입-정렬-insertion-sort)
+- 코드·추적 표·문자열 버전: [Week12 4장 삽입 정렬](Week12_Bubble_Insertion_Quick_Sort.md#4-삽입-정렬-insertion-sort)
 - **주의 (PDF 코드)**: 슬라이드는 `a[j] > idata && j >= 0` 순서, `j`가 -1일 때 `a[-1]`을 먼저 읽는 문제 → `j >= 0 && a[j] > idata` 순서 권장 (Week12 코드가 수정본)
 
 ---
@@ -37,7 +38,7 @@
 
 - pivot = `a[left]`, `i`는 오른쪽으로 가며 pivot보다 큰 값, `j`는 왼쪽으로 가며 pivot보다 작은 값 탐색
 - 탐색이 엇갈리면 `a[j]`와 `a[left]` 교환 → **`j`가 pivot의 최종 위치**
-- 코드·첫 분할 추적(`11 16 5 10 25 7 30 17`)·재귀 호출 구조·최악의 경우: [Week12 5장 퀵 정렬](Week12.md#5-퀵-정렬-quick-sort)
+- 코드·첫 분할 추적(`11 16 5 10 25 7 30 17`)·재귀 호출 구조·최악의 경우: [Week12 5장 퀵 정렬](Week12_Bubble_Insertion_Quick_Sort.md#5-퀵-정렬-quick-sort)
 - PDF 코드는 `j` 쪽 탐색에 `j > left` 조건이 없음 → `a[left]`가 pivot 자신이라 `j`는 `left`에서 멈추므로 결과는 같음
 
 ---
@@ -245,7 +246,7 @@ void heapSorta(int a[], int n) {
 
 ---
 
-## 7. 정렬 비교 (보충: PDF에 없는 내용)
+## 7. 정렬 비교
 
 | 정렬 | 핵심 방식 | 평균 시간 | 최악 시간 | 추가 메모리 | 안정성 |
 |---|---|---|---|---|---|
@@ -291,5 +292,6 @@ int main(void) {
 
 ---
 
-- **이전**: [Week12 · 정렬 1: 버블·삽입·퀵](Week12.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](Week01~13.md)
+- **이전**: [Week12 · 정렬 1: 버블·삽입·퀵](Week12_Bubble_Insertion_Quick_Sort.md)
+- **다음**: [Week14 · 탐색과 해싱, 성능 분석](Week14_Search_Hashing_Complexity.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](Week01~14.md)

@@ -203,4 +203,4 @@ q.poll();                   // dequeue → 1
 
 - **이전**: [Week01 · 연결 리스트](Week01_Linked_List.md)
 - **다음**: [Week03 · 해시 테이블](Week03_Hash_Table.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](../Week01~13.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](../Week01~14.md)

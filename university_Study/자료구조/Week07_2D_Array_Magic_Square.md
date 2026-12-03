@@ -1,8 +1,8 @@
 # Week 07 - 이차원 배열과 홀수 차수 마방진
 
-- **이전**: [Week06 · 이진 탐색과 성능 분석](Week06.md)
-- **다음**: [Week09 · 상태도·스택·후위표기·DFS](Week09.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](Week01~13.md)
+- **이전**: [Week06 · 이진 탐색과 성능 분석](Week06_Binary_Search_Complexity.md)
+- **다음**: [Week09 · 상태도·스택·후위표기·DFS](Week09_STD_Stack_DFS.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](Week01~14.md)
 
 ## 학습 목표
 
@@ -692,6 +692,6 @@ void display(int table[][MAX_SIZE], int n);
 
 ---
 
-- **이전**: [Week06 · 이진 탐색과 성능 분석](Week06.md)
-- **다음**: [Week09 · 상태도·스택·후위표기·DFS](Week09.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](Week01~13.md)
+- **이전**: [Week06 · 이진 탐색과 성능 분석](Week06_Binary_Search_Complexity.md)
+- **다음**: [Week09 · 상태도·스택·후위표기·DFS](Week09_STD_Stack_DFS.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](Week01~14.md)

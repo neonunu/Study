@@ -1,8 +1,8 @@
 # Week 04 - 재귀 알고리즘
 
-- **이전**: [Week03 · 실습 코드](Week03_Lab.md)
-- **다음**: [Week05 · 단계적 개선·선택 정렬·k번째 수](Week05.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](Week01~13.md)
+- **이전**: [Week03 · 실습 코드](Week03_Greedy_Backtracking_Lab.md)
+- **다음**: [Week05 · 단계적 개선·선택 정렬·k번째 수](Week05_Stepwise_Selection_Sort.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](Week01~14.md)
 
 ## 1. 전체 흐름
 
@@ -573,6 +573,6 @@ flowchart TD
 
 ---
 
-- **이전**: [Week03 · 실습 코드](Week03_Lab.md)
-- **다음**: [Week05 · 단계적 개선·선택 정렬·k번째 수](Week05.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](Week01~13.md)
+- **이전**: [Week03 · 실습 코드](Week03_Greedy_Backtracking_Lab.md)
+- **다음**: [Week05 · 단계적 개선·선택 정렬·k번째 수](Week05_Stepwise_Selection_Sort.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](Week01~14.md)

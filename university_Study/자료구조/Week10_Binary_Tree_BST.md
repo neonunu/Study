@@ -1,8 +1,8 @@
 # Week 10 - 이진 트리 복습과 이진 탐색 트리(BST)
 
-- **이전**: [Week09 · 상태도·스택·후위표기·DFS](Week09.md)
-- **다음**: [Week11 · 힙과 우선순위 큐](Week11.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](Week01~13.md)
+- **이전**: [Week09 · 상태도·스택·후위표기·DFS](Week09_STD_Stack_DFS.md)
+- **다음**: [Week11 · 힙과 우선순위 큐](Week11_Heap_Priority_Queue.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](Week01~14.md)
 
 ## 1. 이번 주 핵심
 
@@ -1173,6 +1173,6 @@ BST에서는 오른쪽 서브트리에 큰 키가 있고 왼쪽 서브트리에 
 
 ---
 
-- **이전**: [Week09 · 상태도·스택·후위표기·DFS](Week09.md)
-- **다음**: [Week11 · 힙과 우선순위 큐](Week11.md)
-- **전체 정리**: [자료구조 Week01~13 통합 정리](Week01~13.md)
+- **이전**: [Week09 · 상태도·스택·후위표기·DFS](Week09_STD_Stack_DFS.md)
+- **다음**: [Week11 · 힙과 우선순위 큐](Week11_Heap_Priority_Queue.md)
+- **전체 정리**: [자료구조 Week01~14 통합 정리](Week01~14.md)

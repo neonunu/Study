@@ -47,3 +47,15 @@
 ## 튜터 수업
 
 - [상품 API와 MySQL 연결, 응답 통일과 전역 예외 처리](tutor_spring/Study.md): 튜터 3·4차시
+
+## 관련 자료구조
+
+백엔드 코드에서 자주 쓰는 Java 컬렉션과 DB 기능의 바탕이 되는 [자료구조](../자료구조/README.md) 노트
+
+| 백엔드에서 쓰는 곳 | 자료구조 노트 |
+|---|---|
+| `HashMap`·`HashSet`, 캐시 `ConcurrentHashMap` (Spring 심화 Week09) | [해시 테이블](../자료구조/DataStructure_Advanced/Week03_Hash_Table.md), [Week14 해싱](../자료구조/Week14_Search_Hashing_Complexity.md) |
+| `ArrayList`·`LinkedList` | [연결 리스트](../자료구조/DataStructure_Advanced/Week01_Linked_List.md) |
+| `ArrayDeque`, 비동기 작업 큐 (Spring 심화 Week09) | [큐](../자료구조/DataStructure_Advanced/Week02_Queue.md) |
+| DB 인덱스 (Week06), `TreeMap` | [이진 탐색 트리](../자료구조/Week10_Binary_Tree_BST.md) |
+| 정렬 `Sort`, 페이징 (Spring 심화 Week10) | [Week13 정렬 비교](../자료구조/Week13_Merge_Heap_Sort.md#7-정렬-비교) |
