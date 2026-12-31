@@ -313,7 +313,7 @@ public class Main {
 |---|---|---|---|---|---|---|---|
 | `dp[a]` | 0 | 1 | 2 | 1 | 1 | 2 | **2** |
 
-**그 결과가 나온 이유**: `dp[6] = dp[6 - 3] + 1 = 2` (3 + 3), 그리디는 `4 + 1 + 1` = 3개 ([Week03 6장](../Week03_Greedy_Backtracking_Concept.md#6-그리디-거스름돈--greedy-method)의 반례)
+**그 결과가 나온 이유**: `dp[6] = dp[6 - 3] + 1 = 2` (3 + 3), 그리디는 `4 + 1 + 1` = 3개 ([Week03 6장](../Week03_Greedy_Backtracking.md#6-그리디-거스름돈--greedy-method)의 반례)
 
 ---
 

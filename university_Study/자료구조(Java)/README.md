@@ -16,8 +16,7 @@
 |---|---|
 | [Week01](Week01_Computational_Thinking.md) | 컴퓨팅 사고: 문제 분해·패턴 인식·추상화·알고리즘 설계 |
 | [Week02](Week02_Algorithm_Basics_Java_Method.md) | 알고리즘 조건·표현, 설계 방법론, 배열, Java 메서드 |
-| [Week03 개념](Week03_Greedy_Backtracking_Concept.md) | 분할정복, 그리디, 최소 비용 신장 트리(Kruskal), 백트래킹 |
-| [Week03 실습](Week03_Greedy_Backtracking_Lab.md) | 성적 함수, Kruskal, 거스름돈, 미로 찾기, 배수 찾기 (Java·Python) |
+| [Week03](Week03_Greedy_Backtracking.md) | 분할정복, 그리디, 최소 비용 신장 트리(Kruskal), 백트래킹, 실습 코드 (Java·Python) |
 | [Week04](Week04_Recursion.md) | 재귀: 팩토리얼, 수열, 피보나치, 유클리드, 하노이 탑 |
 | [Week05](Week05_Stepwise_Selection_Sort.md) | 단계적 개선, 선택 정렬, k번째 수 찾기 |
 | [Week06](Week06_Binary_Search_Complexity.md) | 순차·이진 탐색, 시간 복잡도, 빅오 표기법 |

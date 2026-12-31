@@ -141,7 +141,7 @@ public class Main {
 - **유니온 파인드(Union-Find)**: 서로소 집합(겹치지 않는 그룹들)을 관리하는 자료구조, 서로소 집합(Disjoint Set)이라고도 함
 - **find(x)**: `x`가 속한 그룹의 대표 찾기
 - **union(a, b)**: `a`와 `b`의 그룹 합치기
-- `parent[]`, 경로 압축 `find_set`, 사이클 판별 기본 코드: [Week03 5장 Union-Find 구현](../Week03_Greedy_Backtracking_Concept.md#union-find-구현)
+- `parent[]`, 경로 압축 `find_set`, 사이클 판별 기본 코드: [Week03 5장 Union-Find 구현](../Week03_Greedy_Backtracking.md#union-find-구현)
 
 ### 3.2 빠르게 만드는 두 가지 기법
 
