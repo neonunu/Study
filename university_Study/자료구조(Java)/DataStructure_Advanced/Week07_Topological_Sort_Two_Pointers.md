@@ -17,7 +17,7 @@
 
 ---
 
-## 2. 위상 정렬 — Decrease and Conquer · Network
+## 2. 위상 정렬(TopologicalSort) — Decrease and Conquer · Network
 
 **왜 필요한가**: 선후 관계가 있는 작업의 실행 순서 결정
 
@@ -50,7 +50,6 @@ flowchart LR
 ### 2.2 구현
 
 ```java
-// Topological Sort
 public class Main {
     static final int V = 5;
 
@@ -118,7 +117,7 @@ C언어 자료구조 데이터베이스 알고리즘 백엔드실무
 
 ---
 
-## 3. 투 포인터 — Linear
+## 3. 투 포인터(TwoPointers) — Linear
 
 > **쉬운 정의:** 배열 위에 손가락 두 개를 올려 두고, 조건에 따라 한쪽씩만 움직여서 이중 반복문 없이 답을 찾는 방법
 
@@ -135,7 +134,6 @@ C언어 자료구조 데이터베이스 알고리즘 백엔드실무
 ### 3.1 양 끝에서 좁히기: 합이 X인 두 수
 
 ```java
-// Two Sum (Two Pointers)
 public class Main {
     // 합이 x인 두 수의 쌍 개수 출력
     public static void main(String[] args) {
@@ -169,7 +167,6 @@ public class Main {
 ### 3.2 같은 방향으로 밀기: 합이 M인 연속 구간 개수
 
 ```java
-// Subarray Sum Count (Two Pointers)
 public class Main {
     // 합이 m인 연속 구간의 개수 출력
     public static void main(String[] args) {
@@ -197,7 +194,6 @@ public class Main {
 > **쉬운 정의:** 길이가 정해진 창문을 한 칸씩 밀면서, 새로 들어온 값은 더하고 빠진 값은 빼는 방법
 
 ```java
-// Maximum Window Sum (Sliding Window)
 public class Main {
     // 길이 k인 구간의 최대 합 출력
     public static void main(String[] args) {
@@ -225,7 +221,7 @@ public class Main {
 
 ## 4. 코딩테스트 문제
 
-### 4.1 문제집 (위상 정렬 + 우선순위 큐) — Decrease and Conquer + Greedy Method · Network
+### 4.1 문제집(ProblemSet) (위상 정렬 + 우선순위 큐) — Decrease and Conquer + Greedy Method · Network
 
 **문제**: 문제 1~`N`번을 모두 풀 때 순서 조건
 
@@ -252,7 +248,6 @@ public class Main {
 - 인접 리스트로 저장해 `O((V + E) log V)`
 
 ```java
-// Topological Sort (Priority Queue)
 import java.io.*;
 import java.util.*;
 
@@ -298,7 +293,7 @@ public class Main {
 - 처음 풀 수 있는 문제: 3, 4 (1은 3 이후, 2는 4 이후) → 작은 번호 3
 - 3을 풀면 1이 풀림 → 후보 `1, 4` 중 1 → 다음 4 → 4를 풀면 2
 
-### 4.2 부분합 최소 길이 (투 포인터) — Linear
+### 4.2 부분합 최소 길이(MinimumSubarrayLength) (투 포인터) — Linear
 
 **문제**: 자연수 수열에서 연속된 수들의 합이 `S` 이상이 되는 가장 짧은 구간의 길이, 없으면 `0`
 
@@ -321,7 +316,6 @@ public class Main {
 - 모든 값이 자연수 → 3.2와 같은 이유로 투 포인터 가능
 
 ```java
-// Minimum Subarray Length (Two Pointers)
 import java.io.*;
 import java.util.*;
 
@@ -353,7 +347,7 @@ public class Main {
 
 **그 결과가 나온 이유**: `10 + 7 = 17 ≥ 15`인 구간 `[10, 7]`이 길이 2, 길이 1로는 15 이상인 값이 없음
 
-### 4.3 두 수의 합 (정렬 + 양 끝 투 포인터) — Linear
+### 4.3 두 수의 합(TwoSum) (정렬 + 양 끝 투 포인터) — Linear
 
 **문제**: 서로 다른 자연수 `n`개 중 두 수의 합이 `x`가 되는 쌍의 수
 
@@ -374,7 +368,6 @@ public class Main {
 **풀이 아이디어**: 정렬 `O(n log n)` 후 3.1 양 끝 투 포인터 `O(n)`
 
 ```java
-// Two Sum (Sort and Two Pointers)
 import java.io.*;
 import java.util.*;
 

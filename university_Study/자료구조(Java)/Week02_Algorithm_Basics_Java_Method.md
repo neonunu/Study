@@ -161,7 +161,7 @@ flowchart LR
 | 계산 방식 | 정수 나눗셈과 형 변환 확인 |
 | 사용자 입력 | 입력 전에 필요한 값 안내 |
 
-### 평균 계산 예 — Brute Force · Linear
+### 평균 계산(Average) — Brute Force · Linear
 
 입력한 `n`개 성적의 평균을 계산하는 알고리즘
 
@@ -181,7 +181,6 @@ END
 ```
 
 ```java
-// Average
 import java.util.Scanner;
 
 public class Main {
@@ -281,7 +280,7 @@ flowchart TD
 
 ## 6. 배열을 활용한 알고리즘
 
-### 최댓값 구하기 — Brute Force · Linear
+### 최댓값 구하기(FindMax) — Brute Force · Linear
 
 > **쉬운 정의:** 지금까지 본 값 중 가장 큰 값을 기억하며 끝까지 확인하는 방법
 
@@ -364,7 +363,6 @@ Java 메서드
 ```
 
 ```java
-// Power
 public class Main {
     // my_pow를 호출해 2의 3제곱 출력
     public static void main(String[] args) {
@@ -433,12 +431,11 @@ public class Main {
 - 참조가 넘어가므로 메서드 안에서 `a[i]`를 바꾸면 원래 배열도 바뀜
 - 매개변수 `a`에 새 배열을 대입해도 호출한 쪽의 `data`는 바뀌지 않음
 
-### 학생 성적 처리 함수 — Brute Force · Linear
+### 학생 성적(StudentScores) — Brute Force · Linear
 
 `sdata[i][0]`은 학번, `sdata[i][1]`은 성적을 의미하는 구조
 
 ```java
-// Student Scores
 // 학생 성적의 평균 계산
 static double find_avg(int[][] sdata, int n)
 {
@@ -510,7 +507,6 @@ static int find_rank(int[][] sdata, int n, int sid)
 | 정답 여부 확인 | `ok` |
 
 ```java
-// Multiplication Quiz
 if (dab == (k + 10) * (k + 2)) {  // 🟨 빈칸 정답
     System.out.println("Correct!!");
 }
@@ -519,7 +515,6 @@ if (dab == (k + 10) * (k + 2)) {  // 🟨 빈칸 정답
 두 번 모두 틀린 경우 정답 출력
 
 ```java
-// Multiplication Quiz
 tryCount++;   // try는 Java 예약어라 변수 이름으로 쓸 수 없음
 
 // 시도 횟수가 남았으면 다시 입력 안내
@@ -533,7 +528,6 @@ if (tryCount < 2) {
 ### 배열과 함수
 
 ```java
-// Array Method Practice
 // 평균 이상인 데이터의 수
 if (scores[i] >= avg) {                // 🟨 빈칸 정답
     over_count++;
@@ -585,7 +579,7 @@ if (sdata[i][1] > jumsu) {             // 🟨 빈칸 정답
 
 ---
 
-## 10. 구현 연습: 0이 아닌 값의 곱 — Brute Force · Linear
+## 10. 0이 아닌 값의 곱(NonZeroProduct) — Brute Force · Linear
 
 `n`개의 정수를 입력받아 0이 아닌 값만 곱한 결과를 출력하는 알고리즘
 
@@ -652,7 +646,6 @@ flowchart TD
 ### Java 코드
 
 ```java
-// Product of Non-Zero Values
 import java.util.Scanner;
 
 public class Main {

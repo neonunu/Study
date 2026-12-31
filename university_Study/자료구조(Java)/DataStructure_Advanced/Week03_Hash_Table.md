@@ -41,10 +41,9 @@ flowchart LR
 
 ---
 
-## 3. 해시 함수 — Linear
+## 3. 해시 함수(HashFunction) — Linear
 
 ```java
-// Hash Function
 static final int TABLE_SIZE = 7;
 
 // 정수 키: 나머지 연산
@@ -77,12 +76,11 @@ static int hash_str(String s) {
 
 ---
 
-## 4. 충돌 해결 1: 체이닝 — Space-Time Trade-off · Linear
+## 4. 충돌 해결 1: 체이닝(Chaining) — Space-Time Trade-off · Linear
 
 > **쉬운 정의:** 같은 칸에 온 데이터들을 그 칸에 매달린 연결 리스트로 줄줄이 이어 두는 방법
 
 ```java
-// Hash Table (Chaining)
 static class Entry {
     int key;
     int value;
@@ -132,7 +130,7 @@ table[5]: 5 -> NULL
 
 ---
 
-## 5. 충돌 해결 2: 개방 주소법 (선형 조사) — Space-Time Trade-off · Linear
+## 5. 충돌 해결 2: 개방 주소법(LinearProbing) (선형 조사) — Space-Time Trade-off · Linear
 
 > **쉬운 정의:** 내 칸이 차 있으면 바로 옆 칸, 그것도 차 있으면 그다음 칸… 빈칸이 나올 때까지 옆으로 가서 저장하는 방법
 

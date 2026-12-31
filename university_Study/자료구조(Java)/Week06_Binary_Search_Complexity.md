@@ -84,7 +84,7 @@ flowchart TD
 
 ---
 
-## 3. 선택 정렬 복습 — Brute Force · Linear
+## 3. 선택 정렬 복습(SelectionSort) — Brute Force · Linear
 
 ### 개념
 
@@ -110,7 +110,6 @@ flowchart TD
 ### 오름차순 선택 정렬
 
 ```java
-// Selection Sort
 // 선택 정렬로 오름차순 정렬
 static void selection_sort_asc(int[] list, int n)
 {
@@ -156,7 +155,7 @@ if (list[j] > list[m])
 
 ## 4. 탐색 알고리즘
 
-### 순차 탐색 — Brute Force · Linear
+### 순차 탐색(SequentialSearch) — Brute Force · Linear
 
 > **쉬운 정의:** 앞에서부터 하나씩 비교하는 방법
 
@@ -165,7 +164,6 @@ if (list[j] > list[m])
 **순차 탐색(Sequential Search)**: 배열의 첫 원소부터 목표값과 차례대로 비교하는 탐색 방법
 
 ```java
-// Sequential Search
 // 앞에서부터 순서대로 탐색
 static int sequential_search(int[] a, int n, int key)
 {
@@ -189,7 +187,7 @@ static int sequential_search(int[] a, int n, int key)
 
 **주의점**: 자료가 많으면 최악 `n`번 비교
 
-### 이진 탐색 — Divide and Conquer · Linear
+### 이진 탐색(BinarySearch) — Divide and Conquer · Linear
 
 > **쉬운 정의:** 가운데를 보고 절반을 버리는 방법
 
@@ -545,12 +543,11 @@ flowchart TD
 
 ---
 
-## 7. 반복형 이진 탐색 — Divide and Conquer · Linear
+## 7. 반복형 이진 탐색(IterativeBinarySearch) — Divide and Conquer · Linear
 
 ### 함수 구현
 
 ```java
-// Binary Search
 // 반복문으로 이진 탐색
 static int binary_search_asc(int[] a, int n, int key)
 {
@@ -588,12 +585,11 @@ static int binary_search_asc(int[] a, int n, int key)
 4. 비교 결과에 따라 한쪽 절반 제거
 5. 목표값 발견 또는 검색 구간 소멸까지 반복
 
-### 같은 값이 여러 개일 때: 첫 위치 찾기 — Divide and Conquer · Linear
+### 같은 값이 여러 개일 때: 첫 위치 찾기(LowerBound) — Divide and Conquer · Linear
 
 > **쉬운 정의:** 값을 찾아도 바로 멈추지 않고 왼쪽 구간을 계속 살펴, 그 값이 처음 나오는 칸을 찾는 이진 탐색
 
 ```java
-// Lower Bound
 // key 이상인 값이 처음 나오는 인덱스 반환 (없으면 n)
 static int lower_bound(int[] a, int n, int key) {
     int left = 0, right = n;   // right는 구간에 포함되지 않음
@@ -619,7 +615,7 @@ static int lower_bound(int[] a, int n, int key) {
 
 ---
 
-## 8. 재귀형 이진 탐색 — Divide and Conquer · Linear
+## 8. 재귀형 이진 탐색(RecursiveBinarySearch) — Divide and Conquer · Linear
 
 > **쉬운 정의:** 남은 절반을 자기 자신에게 다시 맡기는 방법
 
@@ -628,7 +624,6 @@ static int lower_bound(int[] a, int n, int key) {
 ### 함수 구현
 
 ```java
-// Binary Search (Recursive)
 // 재귀로 이진 탐색
 static int binary_search_recursive(int[] a, int left, int right, int key)
 {
@@ -686,12 +681,11 @@ flowchart TD
 
 ---
 
-## 9. 정렬과 탐색 통합 예제 — Brute Force + Divide and Conquer · Linear
+## 9. 정렬과 탐색 통합 예제(SortAndSearch) — Brute Force + Divide and Conquer · Linear
 
 ### 전체 코드
 
 ```java
-// Selection Sort and Binary Search
 public class Main {
     // 배열 정렬 후 반복·재귀 이진 탐색 실행
     public static void main(String[] args)
@@ -809,7 +803,7 @@ recursive: 26 -> index -1
 
 ---
 
-## 10. 물품 재고 이진 탐색 — Brute Force + Divide and Conquer · Linear
+## 10. 물품 재고 이진 탐색(InventorySearch) — Brute Force + Divide and Conquer · Linear
 
 > [!NOTE]
 > `bs_item.c` 실습은 *시험에서 제외*
@@ -836,7 +830,6 @@ recursive: 26 -> index -1
 ### 전체 보완 코드
 
 ```java
-// Inventory Binary Search
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
@@ -1091,10 +1084,9 @@ for i <- 1 to n
 
 ## 13. 배열 처리 함수의 복잡도
 
-### 평균 계산 — Brute Force · Linear
+### 평균 계산(Average) — Brute Force · Linear
 
 ```java
-// Average
 // 배열의 평균 계산 (n이 0 이하이면 0)
 static double average(int[] a, int n)
 {
@@ -1116,10 +1108,9 @@ static double average(int[] a, int n)
 - 시간 복잡도: `O(n)`
 - 추가 공간 복잡도: `O(1)`
 
-### 최댓값 탐색 — Brute Force · Linear
+### 최댓값 탐색(FindMax) — Brute Force · Linear
 
 ```java
-// Find Max
 // 배열의 최댓값 탐색
 static int find_max(int[] a, int n)
 {

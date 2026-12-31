@@ -130,7 +130,6 @@
 > **쉬운 정의:** 각 노드가 데이터와 함께 왼쪽·오른쪽 자식의 참조를 저장하는 방식이다.
 
 ```java
-// Binary Tree Node
 static class TNode {
     int data;
     TNode left_child;
@@ -150,7 +149,7 @@ static TNode root = null;
 
 ---
 
-## 5. 이진 트리 순회 — Divide and Conquer · Hierarchical
+## 5. 이진 트리 순회(TreeTraversal) — Divide and Conquer · Hierarchical
 
 > **쉬운 정의:** 순회(traversal)는 트리의 모든 노드를 정해진 순서로 한 번씩 방문하는 작업이다.
 
@@ -165,7 +164,6 @@ static TNode root = null;
 ### 5.1 재귀 순회 코드
 
 ```java
-// Tree Traversals
 // 전위 순회: 루트 → 왼쪽 → 오른쪽
 static void preorder(TNode ptr) {
     if (ptr != null) {
@@ -214,14 +212,13 @@ static void postorder(TNode ptr) {
 - 중위: `7 4 10 8 2 1 5 3 9 6`
 - 후위: `7 10 8 4 2 5 9 6 3 1`
 
-### 5.3 레벨 순회 (큐 사용) — Brute Force · Hierarchical
+### 5.3 레벨 순회(LevelOrderTraversal) (큐 사용) — Brute Force · Hierarchical
 
 > **쉬운 정의:** 위층부터 아래층으로, 같은 층은 왼쪽에서 오른쪽으로 방문하는 순회
 
 - 재귀가 아닌 **큐**로 구현: 꺼낸 노드를 방문하고, 그 노드의 왼쪽·오른쪽 자식을 큐 뒤에 넣음
 
 ```java
-// Level Order Traversal
 // 루트부터 층별로 방문 (배열 큐 사용)
 static void level_order(TNode root) {
     TNode[] queue = new TNode[100];
@@ -265,7 +262,6 @@ static void level_order(TNode root) {
 ### 6.1 노드 구조
 
 ```java
-// BST Node
 static class BSTNODE {
     BSTNODE left;
     int key;
@@ -278,7 +274,7 @@ static class BSTNODE {
 
 ---
 
-## 7. BST 구축과 삽입 — Divide and Conquer · Hierarchical
+## 7. BST 구축과 삽입(BSTInsert) — Divide and Conquer · Hierarchical
 
 > **쉬운 정의:** 작으면 왼쪽, 크면 오른쪽으로 내려가 빈자리에 붙이는 방법
 
@@ -320,7 +316,6 @@ sky
 다음 함수: 루트가 이미 있는 BST에 새 단어 삽입. 공백 트리의 첫 노드는 호출하는 쪽에서 따로 생성
 
 ```java
-// BST Insert
 // BST에 단어 삽입 (중복이면 0)
 static int insert_node(NODETYPE root, String word) {
     NODETYPE tptr = root;
@@ -382,7 +377,6 @@ inorder()로 전체 단어를 알파벳순 출력
 원본의 한국어 안내 문자열은 CP949 계열 저장 → UTF-8 터미널에서 깨질 수 있음. 아래 코드는 알고리즘을 유지하고 안내 문자열과 주석을 UTF-8 한국어로 정리한 버전
 
 ```java
-// BST Word Count
 import java.util.Scanner;
 
 public class Main {
@@ -545,7 +539,7 @@ yellow
 
 ---
 
-## 8. BST 탐색 — Divide and Conquer · Hierarchical
+## 8. BST 탐색(BSTSearch) — Divide and Conquer · Hierarchical
 
 > **쉬운 정의:** 비교 한 번마다 한쪽 서브트리를 버리며 찾는 방법
 
@@ -563,7 +557,6 @@ yellow
 ### 8.2 반복 탐색
 
 ```java
-// BST Search (Iterative)
 // BST에서 key를 반복 방식으로 탐색
 static NODETYPE search(NODETYPE root, String key) {
     NODETYPE tptr = root;
@@ -587,7 +580,6 @@ static NODETYPE search(NODETYPE root, String key) {
 ### 8.3 재귀 탐색
 
 ```java
-// BST Search (Recursive)
 // BST에서 key를 재귀 방식으로 탐색
 static NODETYPE rsearch(NODETYPE root, String key) {
     // 기저 조건: 단어가 없음
@@ -610,7 +602,7 @@ static NODETYPE rsearch(NODETYPE root, String key) {
 
 ---
 
-## 9. BST의 중위 순회 — Divide and Conquer · Hierarchical
+## 9. BST의 중위 순회(BSTInorder) — Divide and Conquer · Hierarchical
 
 > **쉬운 정의:** 왼쪽, 나, 오른쪽 순서로 방문
 
@@ -619,7 +611,6 @@ static NODETYPE rsearch(NODETYPE root, String key) {
 BST를 중위 순회하면 키가 **오름차순**으로 출력
 
 ```java
-// BST Inorder Traversal
 // 중위 순회로 단어를 알파벳순 출력
 static void inorder(NODETYPE ptr) {
     if (ptr != null) {
@@ -647,7 +638,6 @@ aha blue child happy sky tiger yellow
 중위 순회 중 조건을 확인하면 특정 데이터만 출력 가능
 
 ```java
-// BST High Score Filter
 // 점수가 800 이상인 노드만 중위 순회로 출력
 static void print_high_score(TNode ptr) {
     if (ptr != null) {
@@ -666,7 +656,7 @@ static void print_high_score(TNode ptr) {
 
 ---
 
-## 10. BST 삭제의 기본 원리 — Divide and Conquer · Hierarchical
+## 10. BST 삭제의 기본 원리(BSTDelete) — Divide and Conquer · Hierarchical
 
 > **쉬운 정의:** 노드를 지운 뒤에도 정렬 규칙이 유지되게 연결을 바꾸는 일
 
@@ -757,7 +747,6 @@ BST가 항상 빠른 것은 아니며, **트리의 모양이 균형에 가까운
 노드에 `count` 추가
 
 ```java
-// BST Word Node
 static class NODETYPE {
     NODETYPE left;
     String word;
@@ -773,7 +762,6 @@ static class NODETYPE {
 ### 12.3 사원 정보 BST
 
 ```java
-// BST Employee Node
 static class ENODE {
     ENODE left;
     int eid;       // 사원번호: BST의 키
@@ -871,7 +859,6 @@ scan_bst()로 중위 순회 출력
 #### 실습의 핵심 빈칸: `scan_bst()`
 
 ```java
-// BST Inorder Scan
 // 중위 순회로 학번순 출력
 static void scan_bst(BSTNODE ptr) {
     if (ptr != null) {
@@ -895,7 +882,6 @@ BST의 중위 순회 순서(`왼쪽 → 루트 → 오른쪽`) 사용 → 학번
 - 파일은 `try-with-resources`로 자동 닫기 (노드 메모리는 가비지 컬렉터가 회수)
 
 ```java
-// BST Student Scores
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
@@ -1071,10 +1057,9 @@ java Main btreedata.txt
 110 170 250 300 550 600 630 700
 ```
 
-### 14.4 오름차순 출력 함수 — Divide and Conquer · Hierarchical
+### 14.4 오름차순 출력 함수(AscendingPrint) — Divide and Conquer · Hierarchical
 
 ```java
-// BST Ascending Print
 // 중위 순회: 키 오름차순 출력
 static void asort(TNode root) {
     if (root != null) {
@@ -1087,10 +1072,9 @@ static void asort(TNode root) {
 
 `asort()`: 이름만 다를 뿐 BST의 중위 순회와 같은 구조
 
-### 14.5 내림차순 출력 함수 — Divide and Conquer · Hierarchical
+### 14.5 내림차순 출력 함수(DescendingPrint) — Divide and Conquer · Hierarchical
 
 ```java
-// BST Descending Print
 // 역중위 순회: 키 내림차순 출력
 static void dsort(TNode ptr) {
     if (ptr != null) {

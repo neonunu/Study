@@ -17,7 +17,7 @@
 
 기저 조건이 없거나 입력 크기가 줄지 않을 경우 무한 재귀와 Stack Overflow 위험
 
-### Factorial — Decrease and Conquer
+### 팩토리얼(Factorial) — Decrease and Conquer
 
 강의 정의:
 
@@ -30,7 +30,6 @@ n \times (n-1)! & n > 1
 \]
 
 ```java
-// Factorial
 // n!을 재귀로 계산
 static long factorial(int n)
 {
@@ -54,7 +53,7 @@ factorial(4)
 
 재귀 함수는 반복문으로 변환 가능. 문제 구조가 재귀적일수록 재귀 구현의 직관성이 높음
 
-### 등차수열과 등비수열 — Decrease and Conquer
+### 등차수열과 등비수열(Sequences) — Decrease and Conquer
 
 #### 등차수열
 
@@ -65,7 +64,6 @@ a_n = a_{n-1} + d
 \]
 
 ```java
-// Arithmetic Sequence
 // 등차수열의 n번째 항 계산
 static long arithmetic(int first, int diff, int n)
 {
@@ -86,7 +84,6 @@ a_n = a_{n-1} \times r
 \]
 
 ```java
-// Geometric Sequence
 // 등비수열의 n번째 항 계산
 static long geometric(int first, int ratio, int n)
 {
@@ -98,12 +95,11 @@ static long geometric(int first, int ratio, int n)
 }
 ```
 
-### 피보나치수열 — Divide and Conquer
+### 피보나치수열(Fibonacci) — Divide and Conquer
 
 강의 예제의 기저값: `fibo(0) = 1`, `fibo(1) = 1`
 
 ```java
-// Fibonacci
 // 피보나치 수열의 n번째 항 계산
 static int fibo(int n)
 {
@@ -124,7 +120,7 @@ static int fibo(int n)
 - 시간 복잡도 약 `O(2^n)`
 - 큰 입력에서는 반복문 또는 Memoization 권장
 
-### 하노이 탑 — Divide and Conquer
+### 하노이 탑(TowerOfHanoi) — Divide and Conquer
 
 `n`개 원판을 `A`에서 `C`로 이동하는 분해:
 
@@ -133,7 +129,6 @@ static int fibo(int n)
 3. `B`의 `n-1`개를 `C`로 이동
 
 ```java
-// Tower of Hanoi
 // 원반 n개를 from에서 to로 이동
 static void hanoi(int n, char from, char to, char temp)
 {
@@ -155,7 +150,7 @@ static void hanoi(int n, char from, char to, char temp)
 T(n) = 2T(n-1) + 1 = 2^n - 1
 \]
 
-### 재귀적 자료구조와 이진 트리 순회 — Divide and Conquer · Hierarchical
+### 재귀적 자료구조와 이진 트리 순회(TreeTraversal) — Divide and Conquer · Hierarchical
 
 이진 트리의 재귀적 구성:
 
@@ -167,7 +162,6 @@ T(n) = 2T(n-1) + 1 = 2^n - 1
 중위 순회 순서: `왼쪽 서브트리 → 현재 노드 → 오른쪽 서브트리`
 
 ```java
-// Inorder Traversal
 // BST를 중위 순회해 출력
 static void inorder(TNODETYPE tptr)
 {
@@ -225,7 +219,7 @@ flowchart TD
 
 ---
 
-## 선택 정렬 — Brute Force · Linear
+## 선택 정렬(SelectionSort) — Brute Force · Linear
 
 ### 문제 정의
 
@@ -312,7 +306,6 @@ for s = 0 ... n - 2
 ### Java 메서드 구현
 
 ```java
-// Selection Sort
 // 선택 정렬로 오름차순 정렬
 static void selection_sort(int[] list, int n)
 {
@@ -338,7 +331,6 @@ static void selection_sort(int[] list, int n)
 ### 전체 실습 코드
 
 ```java
-// Selection Sort
 public class Main {
     // 배열을 선택 정렬하고 전후 출력
     public static void main(String[] args) {
@@ -412,7 +404,7 @@ public class Main {
 
 ---
 
-## 배열 삭제를 이용한 k번째 수 찾기 — Brute Force · Linear
+## 배열 삭제를 이용한 k번째 수 찾기(KthSmallestByDelete) — Brute Force · Linear
 
 > **쉬운 정의:** 최솟값을 `k`번 꺼내면 마지막이 `k`번째 값
 
@@ -435,7 +427,6 @@ public class Main {
 삭제 위치 뒤의 값을 한 칸씩 왼쪽으로 이동
 
 ```java
-// Array Delete
 // k번 칸을 삭제하고 그 값을 반환
 static int delete_data(int[] array, int n, int k)
 {
@@ -455,7 +446,6 @@ static int delete_data(int[] array, int n, int k)
 ### `find_min_delete()`
 
 ```java
-// Find Min and Delete
 // 최솟값을 찾아 삭제한 뒤 반환
 static int find_min_delete(int[] list, int n)
 {
@@ -482,7 +472,6 @@ static int find_min_delete(int[] list, int n)
 ### 전체 코드
 
 ```java
-// K-th Smallest (Delete)
 import java.util.Scanner;
 
 public class Main {
@@ -543,7 +532,7 @@ public class Main {
 
 ---
 
-## 선택 정렬을 이용한 k번째 수 찾기 — Brute Force · Linear
+## 선택 정렬을 이용한 k번째 수 찾기(KthSmallestBySort) — Brute Force · Linear
 
 전체 배열을 끝까지 정렬할 필요 없이 선택 정렬의 앞쪽 `k`단계만 수행
 
@@ -554,7 +543,6 @@ public class Main {
 - `s=k-1`: k번째로 작은 값 확정
 
 ```java
-// K-th Smallest (Selection Sort)
 // 앞의 k칸만 정렬해 k번째 값 반환
 static int find_kthdata(int[] list, int n, int k)
 {
@@ -581,7 +569,6 @@ static int find_kthdata(int[] list, int n, int k)
 사용 예시:
 
 ```java
-// K-th Smallest (Selection Sort)
 import java.util.Scanner;
 
 public class Main {
@@ -649,7 +636,7 @@ public class Main {
 - 입력 데이터 개수와 `n` 일치
 - 함수 호출별 유효 배열 길이 정확히 전달
 
-### 더 빠른 k번째 값 찾기 — Divide and Conquer 등 · Linear
+### 더 빠른 k번째 값 찾기(FasterKthSmallest) — Divide and Conquer 등 · Linear
 
 > **쉬운 정의:** `k`가 클수록 느려지는 `O(kn)` 대신, 전체 정렬이나 퀵 정렬의 분할을 이용하는 방법
 

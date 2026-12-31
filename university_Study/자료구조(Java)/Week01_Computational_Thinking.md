@@ -104,7 +104,6 @@ flowchart TD
 **아주 간단한 핵심 예시**: 1부터 `n`까지의 합
 
 ```java
-// Sum of 1 to N
 // 방법 1: n번 반복해서 더하기
 static int sum_loop(int n) {
     int sum = 0;

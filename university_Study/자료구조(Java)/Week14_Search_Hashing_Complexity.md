@@ -33,7 +33,7 @@
 - 순차 탐색: 최선은 첫 칸에서 발견(1번 비교), 최악은 찾는 값이 없거나 마지막에 있을 때(`n`번 비교)
 - 이진 탐색 코드·시뮬레이션: [Week06](Week06_Binary_Search_Complexity.md)
 
-### 2.1 이진 탐색의 비교 횟수 — Divide and Conquer · Linear
+### 2.1 이진 탐색의 비교 횟수(BinarySearch) — Divide and Conquer · Linear
 
 > **쉬운 정의:** 한 번 비교할 때마다 남은 후보가 절반으로 줄어서, 후보가 0개가 될 때까지 몇 번 자를 수 있는지가 최대 비교 횟수
 
@@ -53,7 +53,7 @@
 
 ---
 
-## 3. 해싱 기본 개념 — Space-Time Trade-off · Linear
+## 3. 해싱 기본 개념(Hashing) — Space-Time Trade-off · Linear
 
 **왜 필요한가**: 비교를 반복하지 않고 평균 `O(1)`에 탐색
 
@@ -81,7 +81,6 @@ flowchart LR
 > **쉬운 정의:** 키를 버킷 수로 나눈 나머지를 주소로 쓰는 가장 기본적인 해시 함수
 
 ```java
-// Hash Function (Division)
 static final int M = 7;   // 버킷 수
 
 // 키를 버킷 수로 나눈 나머지를 해시 주소로 사용
@@ -161,7 +160,6 @@ flowchart LR
 **아주 간단한 핵심 예시**: 배열 합계
 
 ```java
-// Array Sum
 // 배열 a의 n개 값을 모두 더함
 static int sum_array(int[] a, int n) {
     int sum = 0;                  // 대입 1번

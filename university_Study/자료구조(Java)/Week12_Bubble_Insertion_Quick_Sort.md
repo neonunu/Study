@@ -41,7 +41,7 @@
 
 ---
 
-## 3. 버블 정렬 (Bubble Sort) — Brute Force · Linear
+## 3. 버블 정렬(BubbleSort) — Brute Force · Linear
 
 > **쉬운 정의:** 옆 칸끼리 비교해서 순서가 틀리면 바꾸는 일을 반복하는 방법
 
@@ -55,7 +55,6 @@
 ### 기본 코드
 
 ```java
-// Bubble Sort
 // 인접한 두 값을 비교해 오름차순으로 교환
 static void bubble(int[] a, int n)
 {
@@ -82,7 +81,6 @@ static void bubble(int[] a, int n)
 - **`flag = 0`이 `while` 밖에 있으면**: 한 번 1이 된 뒤 계속 1, 조기 종료 불가
 
 ```java
-// Bubble Sort (Flag)
 // 교환이 없으면 조기 종료
 static void bubble(int[] a, int n)
 {
@@ -141,7 +139,7 @@ static void bubble(int[] a, int n)
 
 ---
 
-## 4. 삽입 정렬 (Insertion Sort) — Decrease and Conquer · Linear
+## 4. 삽입 정렬(InsertionSort) — Decrease and Conquer · Linear
 
 > **쉬운 정의:** 이미 정렬된 앞부분에 다음 값을 알맞은 자리에 끼워 넣는 방법, 카드를 손에 든 카드 사이에 꽂는 것과 같음
 
@@ -152,7 +150,6 @@ static void bubble(int[] a, int n)
 - **`idata`**: 끼울 값을 맡아 두는 변수, 한 칸씩 밀 때 `a[i]`가 덮어씌워지는 것을 방지
 
 ```java
-// Insertion Sort
 // a[0]~a[i-1]은 정렬된 상태, a[i]를 알맞은 자리에 삽입
 static void insertion(int[] a, int n)
 {
@@ -190,7 +187,7 @@ static void insertion(int[] a, int n)
 - i=5: 10은 모든 값보다 작음 → 앞의 5개를 모두 뒤로 이동 → 맨 앞에 삽입
 - i=6: 50은 40보다 큼 → 이동 없음
 
-### 문자열 삽입 정렬 — Decrease and Conquer · Linear
+### 문자열 삽입 정렬(StringInsertionSort) — Decrease and Conquer · Linear
 
 - **정렬 기준**: 사전식 순서
 - **변경 이유**: `String`은 `>`로 비교할 수 없음 → `compareTo()` 사용 (`=` 대입은 참조를 옮기므로 그대로 가능)
@@ -204,7 +201,6 @@ static void insertion(int[] a, int n)
 | `a[j+1] = idata;` | `a[j+1] = idata;` | 비워진 자리에 삽입 |
 
 ```java
-// Insertion Sort (Strings)
 // 문자열을 사전식 오름차순으로 삽입 정렬
 static void insertion_string(String[] a, int n)
 {
@@ -229,7 +225,7 @@ static void insertion_string(String[] a, int n)
 
 ---
 
-## 5. 퀵 정렬 (Quick Sort) — Divide and Conquer · Linear
+## 5. 퀵 정렬(QuickSort) — Divide and Conquer · Linear
 
 > **쉬운 정의:** 기준 값(pivot) 하나를 정해 작은 쪽과 큰 쪽으로 나눈 뒤, 나뉜 각 쪽에 같은 일을 반복하는 방법
 
@@ -250,7 +246,6 @@ static void insertion_string(String[] a, int n)
 - `i`와 `j`가 엇갈리면 종료 → `a[j]`와 `a[left]`(pivot) 교환
 
 ```java
-// Quick Sort
 // pivot 기준으로 분할한 뒤 양쪽을 재귀 호출로 정렬
 static void quick_sort(int[] a, int left, int right)
 {

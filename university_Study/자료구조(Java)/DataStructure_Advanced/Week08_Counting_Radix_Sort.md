@@ -27,7 +27,7 @@
 
 ---
 
-## 3. 계수 정렬 — Space-Time Trade-off · Linear
+## 3. 계수 정렬(CountingSort) — Space-Time Trade-off · Linear
 
 **왜 필요한가**: 값의 범위가 작을 때 비교 정렬의 `O(n log n)` 한계 극복
 
@@ -38,7 +38,6 @@
 - **계수 정렬(Counting Sort)**: 값의 범위가 `0` ~ `k`일 때 크기 `k + 1`인 개수 배열로 정렬하는 방법
 
 ```java
-// Counting Sort
 public class Main {
     // 계수 정렬로 오름차순 출력
     public static void main(String[] args) {
@@ -90,7 +89,7 @@ public class Main {
 
 ---
 
-## 4. 기수 정렬 — Space-Time Trade-off · Linear
+## 4. 기수 정렬(RadixSort) — Space-Time Trade-off · Linear
 
 > **쉬운 정의:** 일의 자리 기준으로 한 번, 십의 자리 기준으로 한 번, 백의 자리 기준으로 한 번… 자리마다 안정 정렬을 반복하면 전체가 정렬되는 방법
 
@@ -99,7 +98,6 @@ public class Main {
 - **기수 정렬(Radix Sort, LSD 방식)**: 가장 낮은 자리부터 높은 자리 순서로, 각 자리 숫자(0~9)를 키로 안정 계수 정렬을 반복하는 정렬
 
 ```java
-// Radix Sort
 public class Main {
     // exp 자리(1, 10, 100 …)의 숫자를 기준으로 안정 계수 정렬
     static void count_by_digit(int[] a, int n, int exp) {
@@ -173,7 +171,7 @@ public class Main {
 
 ## 6. 코딩테스트 문제
 
-### 6.1 수 정렬하기 (많은 수, 작은 범위) — Space-Time Trade-off · Linear
+### 6.1 수 정렬하기(CountingSort) (많은 수, 작은 범위) — Space-Time Trade-off · Linear
 
 **문제**: `N`개(최대 1,000만 개)의 자연수(10,000 이하)를 오름차순으로 한 줄에 하나씩 출력, 메모리 제한이 작음
 
@@ -214,7 +212,6 @@ public class Main {
 - 입력·출력이 매우 많음 → `BufferedReader`, `StringBuilder`(또는 `BufferedWriter`) 필수
 
 ```java
-// Counting Sort
 import java.io.*;
 
 public class Main {
@@ -238,7 +235,7 @@ public class Main {
 
 **그 결과가 나온 이유**: `cnt[1] = 2`, `cnt[2] = 2`, `cnt[3] = 2`, `cnt[4] = 1`, `cnt[5] = 2`, `cnt[7] = 1` → 작은 값부터 개수만큼 출력
 
-### 6.2 애너그램 판별 — Space-Time Trade-off · Linear
+### 6.2 애너그램 판별(Anagram) — Space-Time Trade-off · Linear
 
 **문제**: 영어 소문자로 된 두 단어가 글자 구성이 같은지(순서만 바꾼 단어인지) 판별해 `YES`/`NO` 출력
 
@@ -261,7 +258,6 @@ YES
 - 두 단어를 정렬해 비교하는 `O(n log n)`보다 빠른 `O(n)`
 
 ```java
-// Anagram Check
 import java.io.*;
 
 public class Main {
@@ -287,7 +283,7 @@ public class Main {
 
 **그 결과가 나온 이유**: `listen`과 `silent` 모두 `e i l n s t`가 1개씩 → 더하고 뺀 결과가 모두 0
 
-### 6.3 최빈값 (음수 포함) — Space-Time Trade-off · Linear
+### 6.3 최빈값(Mode) (음수 포함) — Space-Time Trade-off · Linear
 
 **문제**: 정수 `N`개(-4,000 ~ 4,000) 중 가장 많이 나온 값, 여러 개면 가장 작은 값
 
@@ -310,7 +306,6 @@ public class Main {
 - 인덱스를 작은 쪽부터 보며 개수가 **더 클 때만** 갱신 → 같은 개수면 먼저 본 작은 값이 남음
 
 ```java
-// Mode (Counting)
 import java.io.*;
 import java.util.*;
 

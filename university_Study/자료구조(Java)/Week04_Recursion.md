@@ -125,7 +125,7 @@ flowchart LR
 - 한 번에 1번 호출하며 크기가 1씩 줄면 선형, 절반씩 줄면 로그
 - 한 번에 2번 호출하며 크기가 1씩 줄면 호출 트리가 매 단계 두 배 → 지수
 
-## 3. 팩토리얼 — Decrease and Conquer
+## 3. 팩토리얼(Factorial) — Decrease and Conquer
 
 > **쉬운 정의:** `n!`을 `n × (n-1)!`로 바꿔 계산
 
@@ -142,7 +142,6 @@ n \times (n-1)! & n > 1
 $$
 
 ```java
-// Factorial
 // n!을 재귀로 계산
 static long factorial(int n)
 {
@@ -171,7 +170,7 @@ flowchart TD
 
 **주의점**: `long`도 `20!`까지만 정확, 그 이상은 오버플로
 
-## 4. 등차·등비수열 — Decrease and Conquer
+## 4. 등차·등비수열(Sequences) — Decrease and Conquer
 
 > **쉬운 정의:** 바로 앞 항에 일정한 값을 더하거나 곱해 다음 항을 만드는 수열
 
@@ -184,7 +183,6 @@ $$a_n = a_1 + (n-1)d$$
 재귀 관계: $a_n = a_{n-1} + d$
 
 ```java
-// Arithmetic Sequence
 // 등차수열의 n번째 항 계산
 static long arithmetic(int first, int diff, int n)
 {
@@ -215,7 +213,6 @@ $$a_n = a_1 \times r^{n-1}$$
 재귀 관계: $a_n = a_{n-1} \times r$
 
 ```java
-// Geometric Sequence
 // 등비수열의 n번째 항 계산
 static long geometric(int first, int ratio, int n)
 {
@@ -243,7 +240,7 @@ geometric(2, 5, 4)
 
 **주의점**: `n < 1`도 첫째항 반환 → 호출 전에 `n ≥ 1` 확인
 
-## 5. 피보나치 수열 — Divide and Conquer
+## 5. 피보나치 수열(Fibonacci) — Divide and Conquer
 
 **왜 필요한가**: 같은 계산의 반복(중복 호출) 문제를 확인하는 대표 예
 
@@ -262,7 +259,6 @@ $$
 결과: `1, 1, 2, 3, 5, 8, 13, ...`
 
 ```java
-// Fibonacci
 // 피보나치 수열의 n번째 항 계산
 static long fibonacci(int n)
 {
@@ -303,12 +299,11 @@ F(5) = F(4) + F(3)
 - 호출 스택 공간 복잡도: `O(n)`
 - 개선 방향: 이미 계산한 값을 저장하는 메모이제이션 또는 반복문
 
-### 메모이제이션 구현 — Dynamic Programming · Linear
+### 메모이제이션(FibonacciMemo) — Dynamic Programming · Linear
 
 > **쉬운 정의:** 한 번 계산한 답을 표에 적어 두고, 같은 질문이 오면 다시 계산하지 않고 표에서 꺼내는 방법
 
 ```java
-// Fibonacci (Memoization)
 static long[] memo = new long[100];   // 0으로 초기화된 static 배열, 0이면 아직 계산 안 함
 
 // 계산한 값을 memo에 저장해 중복 호출 제거
@@ -334,7 +329,7 @@ static long fibo_memo(int n) {
 - 피보나치 값이 0인 경우는 `n = 0`뿐이라 "0이면 미계산" 표시가 가능 → 값이 0이 될 수 있는 문제는 `-1`로 초기화
 - 반복문으로 앞에서부터 채우는 방식(동적 계획법)도 같은 `O(n)`이며 재귀 깊이 문제가 없음
 
-## 6. 유클리드 알고리즘 — Decrease and Conquer
+## 6. 유클리드 알고리즘(GCD) — Decrease and Conquer
 
 > **쉬운 정의:** 큰 수를 작은 수로 나눈 나머지로 바꿔 가며 최대공약수를 찾는 방법
 
@@ -369,7 +364,6 @@ flowchart TD
 ### 재귀 구현
 
 ```java
-// GCD (Recursive)
 // 유클리드 호제법으로 최대공약수 계산 (재귀)
 static int gcd_recursive(int x, int y)
 {
@@ -383,7 +377,6 @@ static int gcd_recursive(int x, int y)
 ### 반복 구현
 
 ```java
-// GCD (Iterative)
 // 유클리드 호제법으로 최대공약수 계산 (반복)
 static int gcd_iterative(int x, int y)
 {
@@ -467,7 +460,7 @@ flowchart LR
 처리 결과:        정답 출력 + again.txt에 "56 14" 저장
 ```
 
-## 8. 하노이 탑 — Divide and Conquer
+## 8. 하노이 탑(TowerOfHanoi) — Divide and Conquer
 
 > **쉬운 정의:** 맨 아래 원반을 옮기려고 위의 원반 묶음을 먼저 비켜 놓는 방법
 
@@ -503,7 +496,6 @@ $$T(n) = 2T(n-1) + 1, \qquad T(n) = 2^n - 1$$
 | 10 | 1,023 |
 
 ```java
-// Tower of Hanoi
 // 원반 n개를 from에서 to로 이동
 static void hanoi(int n, char from, char to, char via)
 {
@@ -534,7 +526,7 @@ static void hanoi(int n, char from, char to, char via)
 
 **주의점**: 이동 횟수 `2ⁿ - 1` → `n`이 커지면 급증
 
-## 9. 이진 탐색 트리와 중위 순회 — Divide and Conquer · Hierarchical
+## 9. 이진 탐색 트리와 중위 순회(BSTInorder) — Divide and Conquer · Hierarchical
 
 > **쉬운 정의:** 작은 값은 왼쪽, 큰 값은 오른쪽에 두는 트리. 왼쪽, 나, 오른쪽 순서로 방문하면 정렬 순서
 
@@ -557,7 +549,6 @@ flowchart TD
 ### 중위 순회: 왼쪽 → 루트 → 오른쪽
 
 ```java
-// BST Inorder Traversal
 // BST를 중위 순회해 오름차순 출력
 static void inorder(BSTNODE node)
 {

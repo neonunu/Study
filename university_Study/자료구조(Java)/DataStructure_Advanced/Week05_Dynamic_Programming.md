@@ -33,7 +33,7 @@
 | **메모이제이션** (top-down) | 큰 문제 → 작은 문제 | 재귀 + 저장 배열 | 점화식을 그대로 코드로 옮김 | 재귀가 깊으면 스택 넘침 |
 | **타뷸레이션** (bottom-up) | 작은 문제 → 큰 문제 | 반복문 + 표 | 재귀 없음, 보통 더 빠름 | 계산 순서를 직접 정해야 함 |
 
-- 피보나치 메모이제이션 코드와 호출 횟수 비교: [Week04 5장](../Week04_Recursion.md#5-피보나치-수열--divide-and-conquer)
+- 피보나치 메모이제이션 코드와 호출 횟수 비교: [Week04 5장](../Week04_Recursion.md#5-피보나치-수열fibonacci--divide-and-conquer)
 
 ### 2.1 다른 설계 기법과 비교
 
@@ -57,7 +57,7 @@
 
 ---
 
-## 4. 예제 1: 계단 오르기 — Dynamic Programming · Linear
+## 4. 예제 1: 계단 오르기(ClimbingStairs) — Dynamic Programming · Linear
 
 > **쉬운 정의:** 한 번에 1칸 또는 2칸 오를 수 있을 때, `n`칸 계단 꼭대기까지 오르는 방법의 수
 
@@ -66,7 +66,6 @@
 - **초기값**: `dp[1] = 1`, `dp[2] = 2` (`1+1`, `2`)
 
 ```java
-// Climbing Stairs (DP)
 public class Main {
     // 계단 n칸을 오르는 방법의 수 출력
     public static void main(String[] args) {
@@ -98,7 +97,7 @@ public class Main {
 
 ---
 
-## 5. 예제 2: 0/1 배낭 — Dynamic Programming · Linear
+## 5. 예제 2: 0/1 배낭(Knapsack) — Dynamic Programming · Linear
 
 > **쉬운 정의:** 무게 제한이 있는 가방에 물건마다 "넣는다 / 안 넣는다"(쪼갤 수 없음)를 골라 가치 합을 최대로 만드는 문제
 
@@ -113,7 +112,6 @@ public class Main {
 - **계산 순서**: `w`를 **큰 쪽에서 작은 쪽으로** → 같은 물건을 두 번 넣지 않음
 
 ```java
-// 0/1 Knapsack (DP)
 public class Main {
     // 0/1 배낭의 최대 가치 출력
     public static void main(String[] args) {
@@ -158,7 +156,7 @@ public class Main {
 
 ## 6. 코딩테스트 문제
 
-### 6.1 1로 만들기 — Dynamic Programming · Linear
+### 6.1 1로 만들기(MakeOne) — Dynamic Programming · Linear
 
 **문제**: 정수 `N`(1 ≤ N ≤ 1,000,000)에 아래 연산을 써서 1을 만들 때 최소 연산 횟수
 
@@ -185,7 +183,6 @@ public class Main {
 - "3으로 먼저 나누기" 그리디는 `10 → 5 → 4 → 2 → 1`(4번)으로 오답
 
 ```java
-// Make One (DP)
 import java.io.*;
 
 public class Main {
@@ -209,7 +206,7 @@ public class Main {
 
 **그 결과가 나온 이유**: `dp[9] = 2` (`9 → 3 → 1`), `dp[10] = dp[9] + 1 = 3` (`10 → 9 → 3 → 1`)
 
-### 6.2 가장 긴 증가하는 부분 수열 (LIS) — Dynamic Programming · Linear
+### 6.2 가장 긴 증가하는 부분 수열(LongestIncreasingSubsequence) — Dynamic Programming · Linear
 
 **문제**: 수열에서 순서를 유지한 채 몇 개를 골라, 값이 계속 커지는 부분 수열 중 가장 긴 것의 길이
 
@@ -233,7 +230,6 @@ public class Main {
 - **답의 위치**: `dp[n]`이 아니라 `dp` 전체의 최댓값
 
 ```java
-// Longest Increasing Subsequence (DP)
 import java.io.*;
 import java.util.*;
 
@@ -271,7 +267,7 @@ public class Main {
 
 **주의점**: 이 방법은 `O(n²)` → `n`이 10만 이상이면 이진 탐색(`lower_bound`, [Week06](../Week06_Binary_Search_Complexity.md))을 쓰는 `O(n log n)` 방법 필요
 
-### 6.3 동전 최소 개수 — Dynamic Programming · Linear
+### 6.3 동전 최소 개수(MinimumCoins) — Dynamic Programming · Linear
 
 **문제**: 동전 종류 `n`개(각각 무제한 사용)로 금액 `K`를 만드는 최소 동전 수, 만들 수 없으면 `-1`
 
@@ -295,7 +291,6 @@ public class Main {
 - 0/1 배낭과 달리 같은 동전을 여러 번 써도 됨 → 금액을 **작은 쪽부터** 채움
 
 ```java
-// Coin Change (DP)
 import java.io.*;
 import java.util.*;
 
@@ -330,7 +325,7 @@ public class Main {
 |---|---|---|---|---|---|---|---|
 | `dp[a]` | 0 | 1 | 2 | 1 | 1 | 2 | **2** |
 
-**그 결과가 나온 이유**: `dp[6] = dp[6 - 3] + 1 = 2` (3 + 3), 그리디는 `4 + 1 + 1` = 3개 ([Week03 6장](../Week03_Greedy_Backtracking.md#6-그리디-거스름돈--greedy-method--linear)의 반례)
+**그 결과가 나온 이유**: `dp[6] = dp[6 - 3] + 1 = 2` (3 + 3), 그리디는 `4 + 1 + 1` = 3개 ([Week03 6장](../Week03_Greedy_Backtracking.md#6-그리디-거스름돈coinchange--greedy-method--linear)의 반례)
 
 ---
 

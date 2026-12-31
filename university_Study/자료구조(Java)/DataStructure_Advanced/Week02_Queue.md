@@ -45,7 +45,6 @@
 > **쉬운 정의:** 배열로 큐를 만들면 앞에서 꺼낸 칸이 비어도 다시 쓰지 못해, 자리가 남는데도 "가득 찼다"고 판단하는 문제
 
 ```java
-// Linear Queue
 static final int MAX = 5;
 static int[] queue = new int[MAX];
 static int front = 0, rear = 0;   // front: 꺼낼 칸, rear: 넣을 칸
@@ -66,7 +65,7 @@ static void enqueue_linear(int x) {
 
 ---
 
-## 4. 원형 큐 — Linear
+## 4. 원형 큐(CircularQueue) — Linear
 
 **왜 필요한가**: 선형 큐에서 앞쪽 빈칸을 다시 쓰지 못하는 문제 해결
 
@@ -86,7 +85,6 @@ flowchart LR
 ### 4.2 구현
 
 ```java
-// Circular Queue
 static final int MAX = 5;
 static int[] cq = new int[MAX];
 static int front = 0, rear = 0;   // front: 첫 데이터 칸, rear: 다음에 넣을 칸

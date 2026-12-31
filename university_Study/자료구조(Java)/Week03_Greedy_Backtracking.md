@@ -117,12 +117,11 @@ flowchart TD
 
 같은 점수를 받은 학생은 같은 등수
 
-### 실습 코드: 학생 성적 함수 구현 — Brute Force · Linear
+### 학생 성적(StudentScores) — Brute Force · Linear
 
 #### Java
 
 ```java
-// Student Scores
 /*
 문제
 ----
@@ -348,7 +347,7 @@ flowchart LR
 
 ---
 
-## 5. Kruskal 알고리즘 — Greedy Method · Network
+## 5. Kruskal 알고리즘(Kruskal) — Greedy Method · Network
 
 **왜 필요한가**: 모든 신장 트리를 비교하지 않고 최소 비용 연결 구성
 
@@ -419,7 +418,7 @@ graph LR
 
 정점 6개, 선택된 간선 `6 - 1 = 5`개 → 신장 트리 조건 만족
 
-### Union-Find 구현 — Hierarchical
+### Union-Find(UnionFind) — Hierarchical
 
 > **쉬운 정의:** 정점마다 "우리 팀 대표"를 기록해 두고, 두 정점의 대표가 같으면 이미 같은 팀(연결됨)으로 판단하는 방법
 
@@ -430,7 +429,6 @@ graph LR
 - `union(a, b)`: 한쪽 대표를 다른 쪽 대표 아래에 붙임
 
 ```java
-// Union-Find
 static int[] parent = new int[MAX_V];
 
 // 처음에는 모든 정점이 자기 자신이 대표
@@ -473,12 +471,11 @@ static int union_set(int a, int b) {
 
 - 두 방법 모두 그리디이며, 같은 그래프에서 최소 비용 합은 같음
 
-### 실습 코드: Kruskal 최소 비용 신장 트리 — Greedy Method · Network
+### Kruskal 최소 비용 신장 트리(KruskalMST) — Greedy Method · Network
 
 #### Java
 
 ```java
-// Kruskal MST
 /*
 문제
 ----
@@ -596,7 +593,7 @@ public class Main {
 
 ---
 
-## 6. 그리디 거스름돈 — Greedy Method · Linear
+## 6. 그리디 거스름돈(CoinChange) — Greedy Method · Linear
 
 > **쉬운 정의:** 큰 동전부터 최대한 많이 쓰는 방법
 
@@ -634,12 +631,11 @@ flowchart TD
 - 이 동전 체계에서는 그리디 방식으로 최소 동전 수 계산 가능
 - 임의의 동전 체계에서는 최적해 보장 없음: 동전 1원·3원·4원, 금액 6원 → 그리디 `4 + 1 + 1`, 최적해 `3 + 3`
 
-### 실습 코드: 그리디 거스름돈 — Greedy Method · Linear
+### 그리디 거스름돈(CoinChange) — Greedy Method · Linear
 
 #### Java
 
 ```java
-// Coin Change
 /*
 문제
 ----
@@ -747,7 +743,7 @@ flowchart LR
 - `pop`: 가장 최근 선택을 스택에서 제거하고 취소
 - LIFO: 가장 나중에 저장한 선택을 가장 먼저 되돌림
 
-### 미로 예제 — Backtracking · Network
+### 미로 예제(Maze) — Backtracking · Network
 
 ```text
 S . # .
@@ -804,12 +800,11 @@ flowchart LR
 
 **주의점**: 최악의 경우 시간 복잡도는 완전 탐색과 같음 → 가지치기 조건을 얼마나 일찍 검사하느냐가 실제 속도를 결정
 
-### 실습 코드: 스택을 이용한 미로 찾기 — Backtracking · Network
+### 스택을 이용한 미로 찾기(Maze) — Backtracking · Network
 
 #### Java
 
 ```java
-// Maze
 /*
 문제
 ----
@@ -952,7 +947,6 @@ flowchart TD
 #### Java
 
 ```java
-// Nearest Multiple
 /*
 문제
 ----

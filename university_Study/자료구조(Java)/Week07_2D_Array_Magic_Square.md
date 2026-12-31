@@ -99,7 +99,7 @@
 
 ---
 
-## 2. Coxeter's Rule — Linear
+## 2. Coxeter's Rule(MagicSquare) — Linear
 
 > **쉬운 정의:** 왼쪽 위로 가며 숫자를 채우고, 막히면 아래로 내려가는 규칙
 
@@ -340,7 +340,6 @@ table[0][1] = 1
 생성 과정에서 다음 칸이 비어 있는지 아래 조건으로 검사:
 
 ```java
-// Magic Square Cell Check
 // 이동할 칸이 채워져 있는지 확인
 if (table[next_row][next_col] != 0)
 ```
@@ -367,7 +366,6 @@ if (table[next_row][next_col] != 0)
 강의자료에서 제시한 함수 원형을 Java 메서드 선언부로 옮긴 형태:
 
 ```java
-// Magic Square
 // n×n 마방진 생성
 static void make_msquare(int[][] table, int n)
 // 마방진 출력
@@ -419,7 +417,6 @@ System.out.println(t[0].length);   // 0행의 열 개수
 PDF의 세 가지 규칙과 함수 원형을 실행 가능한 형태로 보완한 학습용 코드:
 
 ```java
-// Magic Square
 import java.util.Scanner;
 
 public class Main {
@@ -673,7 +670,6 @@ n % 2 != 0
 다음 구조로 프로그램 작성:
 
 ```java
-// Magic Square
 // n×n 마방진 생성
 static void make_msquare(int[][] table, int n)
 // 마방진 출력

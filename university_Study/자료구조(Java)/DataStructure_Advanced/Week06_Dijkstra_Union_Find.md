@@ -16,7 +16,7 @@
 
 ---
 
-## 2. 다익스트라 알고리즘 — Greedy Method · Network
+## 2. 다익스트라 알고리즘(Dijkstra) — Greedy Method · Network
 
 **왜 필요한가**: 간선마다 비용이 다를 때 최소 비용 경로 계산
 
@@ -55,7 +55,6 @@ graph LR
 ```
 
 ```java
-// Dijkstra
 public class Main {
     static final int V = 6;
     static final int INF = 1000000000;
@@ -137,7 +136,7 @@ public class Main {
 
 ---
 
-## 3. 유니온 파인드 — Hierarchical
+## 3. 유니온 파인드(UnionFind) — Hierarchical
 
 **왜 필요한가**: 두 원소가 같은 그룹인지 빠르게 확인
 
@@ -148,7 +147,7 @@ public class Main {
 - **유니온 파인드(Union-Find)**: 서로소 집합(겹치지 않는 그룹들)을 관리하는 자료구조, 서로소 집합(Disjoint Set)이라고도 함
 - **find(x)**: `x`가 속한 그룹의 대표 찾기
 - **union(a, b)**: `a`와 `b`의 그룹 합치기
-- `parent[]`, 경로 압축 `find_set`, 사이클 판별 기본 코드: [Week03 5장 Union-Find 구현](../Week03_Greedy_Backtracking.md#union-find-구현--hierarchical)
+- `parent[]`, 경로 압축 `find_set`, 사이클 판별 기본 코드: [Week03 5장 Union-Find 구현](../Week03_Greedy_Backtracking.md#union-findunionfind--hierarchical)
 
 ### 3.2 빠르게 만드는 두 가지 기법
 
@@ -168,7 +167,6 @@ public class Main {
 - 두 기법을 함께 쓰면 연산 한 번이 사실상 `O(1)`
 
 ```java
-// Union-Find
 public class Main {
     static final int N = 6;
     static int[] parent = new int[N];
@@ -234,7 +232,7 @@ public class Main {
 
 ## 4. 코딩테스트 문제
 
-### 4.1 최단 경로 (다익스트라 + 우선순위 큐) — Greedy Method · Network
+### 4.1 최단 경로(Dijkstra) (다익스트라 + 우선순위 큐) — Greedy Method · Network
 
 **문제**: 방향 그래프(정점 `V`개, 간선 `E`개, 가중치는 10 이하 자연수)에서 시작 정점부터 각 정점까지의 최단 거리, 갈 수 없으면 `INF`
 
@@ -269,7 +267,6 @@ INF
 - 힙에 같은 정점이 여러 번 들어갈 수 있음 → 꺼낸 거리가 `dist`보다 크면 오래된 항목이라 건너뜀
 
 ```java
-// Dijkstra (Priority Queue)
 import java.io.*;
 import java.util.*;
 
@@ -334,7 +331,7 @@ public class Main {
 
 **주의점**: 출력 줄이 많으면 `System.out.println`을 반복하지 말고 `StringBuilder`로 모아서 한 번에 출력
 
-### 4.2 연결 요소 개수 (유니온 파인드) — Network
+### 4.2 연결 요소 개수(ConnectedComponents) (유니온 파인드) — Network
 
 **문제**: 사람 `N`명과 친구 관계 `M`개가 주어질 때, 서로 친구로 이어진 그룹의 수
 
@@ -361,7 +358,6 @@ public class Main {
 - 이미 같은 그룹인 두 사람의 관계(사이클)는 그룹 수를 바꾸지 않음
 
 ```java
-// Connected Components (Union-Find)
 import java.io.*;
 import java.util.*;
 
@@ -403,7 +399,7 @@ public class Main {
 
 **그 결과가 나온 이유**: 6명에서 `1-2`, `2-5`, `3-4`, `4-6` 4번 합치기 성공 → `6 - 4 = 2`, `5-1`은 이미 같은 그룹이라 무시
 
-### 4.3 모든 도시를 최소 비용으로 연결 (Kruskal) — Greedy Method · Network
+### 4.3 모든 도시를 최소 비용으로 연결(KruskalMST) — Greedy Method · Network
 
 **문제**: 도시 `N`개와 도로 후보 `M`개(`a b 비용`)가 주어질 때, 모든 도시를 연결하는 최소 비용
 
@@ -435,7 +431,6 @@ public class Main {
 - 선택한 간선이 `N - 1`개가 되면 종료
 
 ```java
-// Kruskal MST
 import java.io.*;
 import java.util.*;
 
