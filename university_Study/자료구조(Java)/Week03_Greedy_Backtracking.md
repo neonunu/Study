@@ -249,95 +249,6 @@ public class Main {
 }
 ```
 
-#### Python
-
-```python
-"""
-문제
-----
-n명 학생의 학번과 0-100점 사이의 성적을 입력받는다.
-
-1. 성적 평균을 구하는 find_avg 함수를 작성한다.
-2. 최고점을 구하는 find_max 함수를 작성한다.
-3. 학번으로 학생을 찾아 등수를 구하는 find_rank 함수를 작성한다.
-4. 각 함수를 호출해 결과를 출력한다.
-
-등수 규칙
----------
-대상 학생보다 점수가 높은 학생 수 + 1을 등수로 사용한다.
-따라서 같은 점수의 학생은 같은 등수를 갖는다.
-"""
-
-
-def find_avg(scores):
-    return sum(score for _, score in scores) / len(scores)
-
-
-def find_max(scores):
-    return max(score for _, score in scores)
-
-
-def find_rank(scores, student_id):
-    target_score = None
-
-    for current_id, score in scores:
-        if current_id == student_id:
-            target_score = score
-            break
-
-    if target_score is None:
-        return None
-
-    return 1 + sum(score > target_score for _, score in scores)
-
-
-def main():
-    try:
-        student_count = int(input("학생 수: "))
-    except ValueError:
-        print("학생 수는 정수로 입력하세요.")
-        return
-
-    if not 1 <= student_count <= 100:
-        print("학생 수는 1-100 사이여야 합니다.")
-        return
-
-    scores = []
-    print("학번과 성적을 입력하세요.")
-
-    for _ in range(student_count):
-        try:
-            student_id, score = map(int, input().split())
-        except ValueError:
-            print("학번과 성적을 정수로 입력하세요.")
-            return
-
-        if not 0 <= score <= 100:
-            print("성적은 0-100 사이여야 합니다.")
-            return
-
-        scores.append((student_id, score))
-
-    print(f"평균: {find_avg(scores):.2f}")
-    print(f"최고점: {find_max(scores)}")
-
-    try:
-        student_id = int(input("조회할 학번: "))
-    except ValueError:
-        print("학번은 정수로 입력하세요.")
-        return
-
-    rank = find_rank(scores, student_id)
-    if rank is None:
-        print(f"학번 {student_id}을(를) 찾을 수 없습니다.")
-    else:
-        print(f"학번 {student_id}의 등수: {rank}등")
-
-
-if __name__ == "__main__":
-    main()
-```
-
 ---
 
 ## 3. 그리디(Greedy) 알고리즘
@@ -638,95 +549,6 @@ public class Main {
 }
 ```
 
-#### Python
-
-```python
-"""
-문제
-----
-정점 1-6과 다음 가중치 간선으로 이루어진 무방향 그래프가 있다.
-
-(1,2,16), (1,6,21), (1,5,19), (2,6,11), (2,3,5),
-(2,4,6), (3,4,10), (4,6,14), (4,5,18), (5,6,33)
-
-Kruskal 알고리즘으로 최소 비용 신장 트리를 구한다.
-간선을 가중치 오름차순으로 확인하고 사이클이 생기지 않는 간선만 선택한다.
-사이클 판별에는 Union-Find를 사용한다.
-
-기대 결과
----------
-선택 가중치: 5, 6, 11, 16, 18
-총비용: 56
-"""
-
-VERTEX_COUNT = 6
-EDGES = [
-    (1, 2, 16),
-    (1, 6, 21),
-    (1, 5, 19),
-    (2, 6, 11),
-    (2, 3, 5),
-    (2, 4, 6),
-    (3, 4, 10),
-    (4, 6, 14),
-    (4, 5, 18),
-    (5, 6, 33),
-]
-
-
-def find_root(parent, vertex):
-    if parent[vertex] != vertex:
-        parent[vertex] = find_root(parent, parent[vertex])
-    return parent[vertex]
-
-
-def union_sets(parent, tree_rank, a, b):
-    root_a = find_root(parent, a)
-    root_b = find_root(parent, b)
-
-    if root_a == root_b:
-        return
-
-    if tree_rank[root_a] < tree_rank[root_b]:
-        parent[root_a] = root_b
-    elif tree_rank[root_a] > tree_rank[root_b]:
-        parent[root_b] = root_a
-    else:
-        parent[root_b] = root_a
-        tree_rank[root_a] += 1
-
-
-def kruskal(vertex_count, edges):
-    parent = list(range(vertex_count + 1))
-    tree_rank = [0] * (vertex_count + 1)
-    selected_edges = []
-    total_cost = 0
-
-    for start, end, weight in sorted(edges, key=lambda edge: edge[2]):
-        if find_root(parent, start) == find_root(parent, end):
-            print(f"제외: {start} - {end} (가중치 {weight}, 사이클 발생)")
-            continue
-
-        union_sets(parent, tree_rank, start, end)
-        selected_edges.append((start, end, weight))
-        total_cost += weight
-        print(f"선택: {start} - {end} (가중치 {weight})")
-
-        if len(selected_edges) == vertex_count - 1:
-            break
-
-    return selected_edges, total_cost
-
-
-if __name__ == "__main__":
-    mst, cost = kruskal(VERTEX_COUNT, EDGES)
-
-    if len(mst) != VERTEX_COUNT - 1:
-        print("모든 정점을 연결할 수 없습니다.")
-    else:
-        print(f"총비용: {cost}")
-```
-
 ---
 
 ## 6. 그리디 거스름돈 — Greedy Method
@@ -826,62 +648,6 @@ public class Main {
         System.out.printf("전체 동전 수: %d개%n", total);
     }
 }
-```
-
-#### Python
-
-```python
-"""
-문제
-----
-500원, 100원, 50원, 10원 동전이 있다.
-거스름돈을 입력받아 필요한 동전의 최소 개수를 출력한다.
-
-해결 방법
----------
-남은 금액을 넘지 않는 가장 큰 동전을 먼저 선택한다.
-
-입력 예: 860
-결과: 500원 1개, 100원 3개, 50원 1개, 10원 1개
-전체 동전 수: 6개
-"""
-
-COINS = (500, 100, 50, 10)
-
-
-def count_coins(change):
-    result = {}
-
-    for coin in COINS:
-        quantity, change = divmod(change, coin)
-        result[coin] = quantity
-
-    return result, change
-
-
-def main():
-    try:
-        change = int(input("거스름돈: "))
-    except ValueError:
-        print("금액은 정수로 입력하세요.")
-        return
-
-    if change < 0:
-        print("0 이상의 금액을 입력하세요.")
-        return
-
-    result, remainder = count_coins(change)
-    for coin, quantity in result.items():
-        print(f"{coin}원 동전: {quantity}개")
-
-    if remainder:
-        print(f"주어진 동전으로 거슬러 줄 수 없는 금액: {remainder}원")
-
-    print(f"전체 동전 수: {sum(result.values())}개")
-
-
-if __name__ == "__main__":
-    main()
 ```
 
 ---
@@ -984,10 +750,10 @@ flowchart LR
 
 ### 실습 코드: 스택을 이용한 미로 찾기 — Backtracking
 
-#### Python
+#### Java
 
-```python
-"""
+```java
+/*
 문제
 ----
 다음 4×4 미로에서 시작점 (0, 0)부터 도착점 (3, 3)까지의 경로를 찾는다.
@@ -1010,76 +776,85 @@ flowchart LR
 기대 경로
 ---------
 (0,0) -> (1,0) -> (2,0) -> (3,0) -> (3,1) -> (3,2) -> (3,3)
-"""
+*/
+import java.util.ArrayList;
+import java.util.List;
 
-MAZE = [
-    [0, 0, 1, 0],
-    [0, 1, 0, 0],
-    [0, 1, 0, 1],
-    [0, 0, 0, 0],
-]
+public class Main {
+    static final int[][] MAZE = {
+        {0, 0, 1, 0},
+        {0, 1, 0, 0},
+        {0, 1, 0, 1},
+        {0, 0, 0, 0}
+    };
 
-DIRECTIONS = [
-    (0, 1, "오른쪽"),
-    (1, 0, "아래"),
-    (0, -1, "왼쪽"),
-    (-1, 0, "위"),
-]
+    static final int[][] DIRECTIONS = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
+    static final String[] DIRECTION_NAMES = {"오른쪽", "아래", "왼쪽", "위"};
 
+    static String position(int row, int col) {
+        return "(" + row + ", " + col + ")";
+    }
 
-def find_path(maze):
-    size = len(maze)
-    start = (0, 0)
-    goal = (size - 1, size - 1)
-    visited = [[False] * size for _ in range(size)]
+    // 경로가 있으면 좌표 목록, 없으면 null 반환
+    static List<String> findPath(int[][] maze) {
+        int size = maze.length;
+        boolean[][] visited = new boolean[size][size];
 
-    # 스택 원소: (행, 열, 다음에 확인할 방향 번호)
-    stack = [(start[0], start[1], 0)]
-    visited[start[0]][start[1]] = True
-    print(f"push {start}: 탐색 시작")
+        // 스택 원소: {행, 열, 다음에 확인할 방향 번호}
+        List<int[]> stack = new ArrayList<>();
+        stack.add(new int[] {0, 0, 0});
+        visited[0][0] = true;
+        System.out.println("push " + position(0, 0) + ": 탐색 시작");
 
-    while stack:
-        row, col, next_direction = stack[-1]
+        while (!stack.isEmpty()) {
+            int[] top = stack.get(stack.size() - 1);
+            int row = top[0];
+            int col = top[1];
+            int next = top[2];
 
-        if (row, col) == goal:
-            return [(r, c) for r, c, _ in stack]
+            if (row == size - 1 && col == size - 1) {
+                List<String> path = new ArrayList<>();
+                for (int[] cell : stack) {
+                    path.add(position(cell[0], cell[1]));
+                }
+                return path;
+            }
 
-        if next_direction >= len(DIRECTIONS):
-            popped = stack.pop()
-            print(f"pop  {(popped[0], popped[1])}: 막다른 길")
-            continue
+            if (next >= DIRECTIONS.length) {
+                stack.remove(stack.size() - 1);
+                System.out.println("pop  " + position(row, col) + ": 막다른 길");
+                continue;
+            }
 
-        # 이 위치를 다시 확인할 때는 다음 방향부터 검사한다.
-        stack[-1] = (row, col, next_direction + 1)
+            // 이 위치를 다시 확인할 때는 다음 방향부터 검사한다.
+            top[2] = next + 1;
 
-        dr, dc, direction_name = DIRECTIONS[next_direction]
-        next_row = row + dr
-        next_col = col + dc
-        is_inside = 0 <= next_row < size and 0 <= next_col < size
+            int nextRow = row + DIRECTIONS[next][0];
+            int nextCol = col + DIRECTIONS[next][1];
+            boolean isInside = 0 <= nextRow && nextRow < size
+                    && 0 <= nextCol && nextCol < size;
 
-        if (
-            is_inside
-            and maze[next_row][next_col] == 0
-            and not visited[next_row][next_col]
-        ):
-            visited[next_row][next_col] = True
-            stack.append((next_row, next_col, 0))
-            print(
-                f"push {(next_row, next_col)}: "
-                f"{direction_name} 방향으로 이동"
-            )
+            if (isInside && maze[nextRow][nextCol] == 0 && !visited[nextRow][nextCol]) {
+                visited[nextRow][nextCol] = true;
+                stack.add(new int[] {nextRow, nextCol, 0});
+                System.out.println("push " + position(nextRow, nextCol) + ": "
+                        + DIRECTION_NAMES[next] + " 방향으로 이동");
+            }
+        }
 
-    return None
+        return null;
+    }
 
+    public static void main(String[] args) {
+        List<String> path = findPath(MAZE);
 
-if __name__ == "__main__":
-    path = find_path(MAZE)
-
-    if path:
-        formatted_path = " -> ".join(map(str, path))
-        print(f"\n[성공] 최종 이동 경로: {formatted_path}")
-    else:
-        print("\n[실패] 도착점으로 가는 경로가 없습니다.")
+        if (path != null) {
+            System.out.println("\n[성공] 최종 이동 경로: " + String.join(" -> ", path));
+        } else {
+            System.out.println("\n[실패] 도착점으로 가는 경로가 없습니다.");
+        }
+    }
+}
 ```
 
 ---
@@ -1181,69 +956,6 @@ public class Main {
 }
 ```
 
-#### Python
-
-```python
-"""
-문제
-----
-양의 정수 m을 입력받는다.
-그다음 숫자 5개를 입력받아 각 숫자에서 가장 가까운 m의 배수를 출력한다.
-
-계산 방법
----------
-아래쪽 배수 = call_number - r
-위쪽 배수 = call_number + (m - r)
-
-두 배수까지의 거리가 같으면 위쪽 배수를 선택한다.
-입력값이 이미 m의 배수이면 입력값을 그대로 출력한다.
-"""
-
-
-def nearest_multiple(call_number, m):
-    remainder = call_number % m
-
-    if remainder == 0:
-        return call_number
-
-    if remainder < m - remainder:
-        return call_number - remainder
-
-    return call_number + (m - remainder)
-
-
-def main():
-    try:
-        m = int(input("몇으로 나누어떨어지는 놀이를 할까요? "))
-    except ValueError:
-        print("기준값은 정수로 입력하세요.")
-        return
-
-    if m <= 0:
-        print("0보다 큰 기준값을 입력하세요.")
-        return
-
-    print(f"{m}로 나누어떨어지는 가장 가까운 수로 답합니다.")
-
-    for _ in range(5):
-        try:
-            call_number = int(input("숫자 입력: "))
-        except ValueError:
-            print("숫자는 정수로 입력하세요.")
-            return
-
-        if call_number < 0:
-            print("0 이상의 정수를 입력하세요.")
-            return
-
-        answer = nearest_multiple(call_number, m)
-        print(f"가장 가까운 수: {answer}")
-
-
-if __name__ == "__main__":
-    main()
-```
-
 ---
 
 ## 실행 방법
@@ -1253,12 +965,6 @@ Java 코드는 원하는 코드 블록을 `Main.java` 파일로 저장한 뒤 �
 ```bash
 javac -encoding utf8 Main.java
 java Main
-```
-
-Python 코드는 `.py` 파일로 저장한 뒤 실행합니다.
-
-```bash
-python3 파일이름.py
 ```
 
 ---
