@@ -84,7 +84,7 @@ flowchart TD
 
 ---
 
-## 3. 선택 정렬 복습 — Brute Force
+## 3. 선택 정렬 복습 — Brute Force · Linear
 
 ### 개념
 
@@ -152,7 +152,7 @@ if (list[j] > list[m])
 
 ## 4. 탐색 알고리즘
 
-### 순차 탐색 — Brute Force
+### 순차 탐색 — Brute Force · Linear
 
 **순차 탐색(Sequential Search)**: 배열의 첫 원소부터 목표값과 차례대로 비교하는 탐색 방법
 
@@ -176,7 +176,7 @@ static int sequential_search(int[] a, int n, int key)
 - 첫 번째 원소가 목표값인 경우 한 번의 비교
 - 목표값이 마지막에 있거나 없는 경우 최대 `n`번 비교
 
-### 이진 탐색 — Divide and Conquer
+### 이진 탐색 — Divide and Conquer · Linear
 
 **이진 탐색(Binary Search)**: 정렬된 데이터의 중앙값과 목표값을 비교하여 검색 구간을 절반씩 줄이는 탐색 방법
 
@@ -526,7 +526,7 @@ flowchart TD
 
 ---
 
-## 7. 반복형 이진 탐색 — Divide and Conquer
+## 7. 반복형 이진 탐색 — Divide and Conquer · Linear
 
 ### 함수 구현
 
@@ -565,7 +565,7 @@ static int binary_search_asc(int[] a, int n, int key)
 4. 비교 결과에 따라 한쪽 절반 제거
 5. 목표값 발견 또는 검색 구간 소멸까지 반복
 
-### 같은 값이 여러 개일 때: 첫 위치 찾기 — Divide and Conquer
+### 같은 값이 여러 개일 때: 첫 위치 찾기 — Divide and Conquer · Linear
 
 > **쉬운 정의:** 값을 찾아도 바로 멈추지 않고 왼쪽 구간을 계속 살펴, 그 값이 처음 나오는 칸을 찾는 이진 탐색
 
@@ -595,7 +595,7 @@ static int lower_bound(int[] a, int n, int key) {
 
 ---
 
-## 8. 재귀형 이진 탐색 — Divide and Conquer
+## 8. 재귀형 이진 탐색 — Divide and Conquer · Linear
 
 ### 함수 구현
 
@@ -651,7 +651,7 @@ flowchart TD
 
 ---
 
-## 9. 정렬과 탐색 통합 예제 — Brute Force + Divide and Conquer
+## 9. 정렬과 탐색 통합 예제 — Brute Force + Divide and Conquer · Linear
 
 ### 전체 코드
 
@@ -764,7 +764,7 @@ recursive: 26 -> index -1
 
 ---
 
-## 10. 물품 재고 이진 탐색 — Brute Force + Divide and Conquer
+## 10. 물품 재고 이진 탐색 — Brute Force + Divide and Conquer · Linear
 
 > [!NOTE]
 > `bs_item.c` 실습은 *시험에서 제외*
@@ -1032,7 +1032,7 @@ for i <- 1 to n
 
 ## 13. 배열 처리 함수의 복잡도
 
-### 평균 계산 — Brute Force
+### 평균 계산 — Brute Force · Linear
 
 ```java
 static double average(int[] a, int n)
@@ -1054,7 +1054,7 @@ static double average(int[] a, int n)
 - 시간 복잡도: `O(n)`
 - 추가 공간 복잡도: `O(1)`
 
-### 최댓값 탐색 — Brute Force
+### 최댓값 탐색 — Brute Force · Linear
 
 ```java
 static int find_max(int[] a, int n)

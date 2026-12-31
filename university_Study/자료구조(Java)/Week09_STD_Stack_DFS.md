@@ -10,11 +10,11 @@
 
 - [1. 학습 범위](#1-학습-범위)
 - [2. 상태 전이도 기반 정수 계산기](#2-상태-전이도-기반-정수-계산기)
-- [3. 스택](#3-스택)
-- [4. 중위표기식의 후위표기식 변환](#4-중위표기식의-후위표기식-변환)
-- [5. 후위표기식 계산](#5-후위표기식-계산)
-- [6. 회문 판별](#6-회문-판별)
-- [7. 그래프 탐색 DFS](#7-그래프-탐색-dfs--backtracking)
+- [3. 스택](#3-스택--linear)
+- [4. 중위표기식의 후위표기식 변환](#4-중위표기식의-후위표기식-변환--linear)
+- [5. 후위표기식 계산](#5-후위표기식-계산--linear)
+- [6. 회문 판별](#6-회문-판별--linear)
+- [7. 그래프 탐색 DFS](#7-그래프-탐색-dfs--backtracking--network)
 - [9. 슬라이드 보정](#9-슬라이드-보정)
 - [10. 검증 범위](#10-검증-범위)
 - [11. 핵심 요약](#11-핵심-요약)
@@ -275,7 +275,7 @@ static boolean is_digit(char c)
 
 ---
 
-## 3. 스택
+## 3. 스택 — Linear
 
 ### 3.1 개념
 
@@ -322,7 +322,7 @@ static int delete_stack()
 - empty 검사: 빈 스택에서 꺼내는 오류 방지
 - `stack[++top] = data` : `top++` 후 `stack[top] = data` 와 동일
 
-### 3.4 스택 활용: 괄호 짝 검사
+### 3.4 스택 활용: 괄호 짝 검사 — Linear
 
 > **쉬운 정의:** 여는 괄호는 쌓아 두고, 닫는 괄호가 나오면 맨 위의 여는 괄호와 짝이 맞는지 확인하는 방법
 
@@ -366,7 +366,7 @@ static int check_brackets(String s) {
 
 ---
 
-## 4. 중위표기식의 후위표기식 변환
+## 4. 중위표기식의 후위표기식 변환 — Linear
 
 ### 4.1 개념
 
@@ -487,7 +487,7 @@ static String to_postfix(String infix)      // infix: 입력 중위표기식, �
 
 ---
 
-## 5. 후위표기식 계산
+## 5. 후위표기식 계산 — Linear
 
 ### 5.1 알고리즘
 
@@ -578,7 +578,7 @@ static int cal()
 
 ---
 
-## 6. 회문 판별
+## 6. 회문 판별 — Linear
 
 ### 6.1 개념
 
@@ -596,7 +596,7 @@ k=2: [2] t ↔ [4] t
 가운데 [3] a 는 비교 불필요
 ```
 
-### 6.2 배열 인덱스 방식 (`pal_basic.c` 참고) — Brute Force
+### 6.2 배열 인덱스 방식 (`pal_basic.c` 참고) — Brute Force · Linear
 
 ```java
 static int palindrome_check(String cword)
@@ -615,7 +615,7 @@ static int palindrome_check(String cword)
 - 반복 횟수: `slen / 2`
 - 짝수 길이(`noon`)와 홀수 길이(`rotator`) 모두 동일하게 처리
 
-### 6.3 스택 방식 (`pal_stack.c` 참고, 교재 224쪽 확인학습 5-6) — Brute Force
+### 6.3 스택 방식 (`pal_stack.c` 참고, 교재 224쪽 확인학습 5-6) — Brute Force · Linear
 
 **원리**: 각 문자를 모두 스택에 넣고 빼면, LIFO 특성에 의해 역순으로 나옴. 역순 문자열과 원래 단어를 비교
 
@@ -654,7 +654,7 @@ static int palindrome_stack(String word)
 
 ---
 
-## 7. 그래프 탐색 DFS — Backtracking
+## 7. 그래프 탐색 DFS — Backtracking · Network
 
 ### 7.1 개념
 

@@ -77,7 +77,7 @@ graph TD
 
 ---
 
-## 3. BFS (너비 우선 탐색) — Brute Force
+## 3. BFS (너비 우선 탐색) — Brute Force · Network
 
 ### 3.1 개념
 
@@ -159,7 +159,7 @@ static void bfs(int s, int n) {
 
 ---
 
-## 4. 최단 경로 구하기 — Brute Force
+## 4. 최단 경로 구하기 — Brute Force · Network
 
 > **쉬운 정의:** BFS가 남긴 "바로 앞 정점(`prev`)" 기록을 도착점에서 거꾸로 따라가면 최단 경로가 나옴
 

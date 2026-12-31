@@ -196,7 +196,7 @@ System.out.println("오른쪽: " + (2 * i + 1));  // 오른쪽 자식 인덱스
 
 ---
 
-## 5. 삽입 연산: up-heap — Transform and Conquer
+## 5. 삽입 연산: up-heap — Transform and Conquer · Hierarchical
 
 > **쉬운 정의:** 새 값을 맨 끝에 놓고, 부모보다 크면 한 칸씩 위로 올려 자리를 찾는 방식
 
@@ -277,7 +277,7 @@ static void insert(int value) {
 
 ---
 
-## 6. 삭제 연산: down-heap — Transform and Conquer
+## 6. 삭제 연산: down-heap — Transform and Conquer · Hierarchical
 
 > **쉬운 정의:** 맨 위 값을 꺼내고, 맨 끝 값을 맨 위에 올린 뒤 더 큰 자식과 자리를 바꾸며 아래로 내려보내는 방식
 
@@ -374,7 +374,7 @@ static void maxHeapify(int i) {
 | 4 | 마지막 노드 이동 | `heap[1] = heap[heap_size];` |
 | 5 | down-heap 시작 | `maxHeapify(1);` |
 
-### 배열을 한 번에 힙으로 만들기 (상향식 구성) — Transform and Conquer
+### 배열을 한 번에 힙으로 만들기 (상향식 구성) — Transform and Conquer · Hierarchical
 
 > **쉬운 정의:** 값을 하나씩 삽입하지 않고, 이미 들어 있는 배열을 아래쪽 부모부터 거꾸로 down-heap 해서 힙으로 만드는 방법
 

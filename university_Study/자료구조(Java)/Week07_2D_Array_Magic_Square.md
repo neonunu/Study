@@ -95,7 +95,7 @@
 
 ---
 
-## 2. Coxeter's Rule
+## 2. Coxeter's Rule — Linear
 
 **Coxeter's Rule**: `n`이 홀수일 때 마방진을 만드는 규칙
 

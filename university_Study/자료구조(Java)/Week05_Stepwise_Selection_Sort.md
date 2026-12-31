@@ -140,7 +140,7 @@ static void hanoi(int n, char from, char to, char temp)
 T(n) = 2T(n-1) + 1 = 2^n - 1
 \]
 
-### 재귀적 자료구조와 이진 트리 순회 — Divide and Conquer
+### 재귀적 자료구조와 이진 트리 순회 — Divide and Conquer · Hierarchical
 
 이진 트리의 재귀적 구성:
 
@@ -203,7 +203,7 @@ flowchart TD
 
 ---
 
-## 선택 정렬 — Brute Force
+## 선택 정렬 — Brute Force · Linear
 
 ### 문제 정의
 
@@ -381,7 +381,7 @@ public class Main {
 
 ---
 
-## 배열 삭제를 이용한 k번째 수 찾기 — Brute Force
+## 배열 삭제를 이용한 k번째 수 찾기 — Brute Force · Linear
 
 ### 문제
 
@@ -492,7 +492,7 @@ public class Main {
 
 ---
 
-## 선택 정렬을 이용한 k번째 수 찾기 — Brute Force
+## 선택 정렬을 이용한 k번째 수 찾기 — Brute Force · Linear
 
 전체 배열을 끝까지 정렬할 필요 없이 선택 정렬의 앞쪽 `k`단계만 수행
 
@@ -591,7 +591,7 @@ public class Main {
 - 입력 데이터 개수와 `n` 일치
 - 함수 호출별 유효 배열 길이 정확히 전달
 
-### 더 빠른 k번째 값 찾기 — Divide and Conquer 등
+### 더 빠른 k번째 값 찾기 — Divide and Conquer 등 · Linear
 
 > **쉬운 정의:** `k`가 클수록 느려지는 `O(kn)` 대신, 전체 정렬이나 퀵 정렬의 분할을 이용하는 방법
 

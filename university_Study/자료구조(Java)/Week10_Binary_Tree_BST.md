@@ -148,7 +148,7 @@ static TNode root = null;
 
 ---
 
-## 5. 이진 트리 순회 — Divide and Conquer
+## 5. 이진 트리 순회 — Divide and Conquer · Hierarchical
 
 > **쉬운 정의:** 순회(traversal)는 트리의 모든 노드를 정해진 순서로 한 번씩 방문하는 작업이다.
 
@@ -208,7 +208,7 @@ static void postorder(TNode ptr) {
 - 중위: `7 4 10 8 2 1 5 3 9 6`
 - 후위: `7 10 8 4 2 5 9 6 3 1`
 
-### 5.3 레벨 순회 (큐 사용) — Brute Force
+### 5.3 레벨 순회 (큐 사용) — Brute Force · Hierarchical
 
 > **쉬운 정의:** 위층부터 아래층으로, 같은 층은 왼쪽에서 오른쪽으로 방문하는 순회
 
@@ -269,7 +269,7 @@ static class BSTNODE {
 
 ---
 
-## 7. BST 구축과 삽입 — Divide and Conquer
+## 7. BST 구축과 삽입 — Divide and Conquer · Hierarchical
 
 ### 7.1 삽입 원리
 
@@ -523,7 +523,7 @@ yellow
 
 ---
 
-## 8. BST 탐색 — Divide and Conquer
+## 8. BST 탐색 — Divide and Conquer · Hierarchical
 
 ### 8.1 탐색 원리
 
@@ -577,7 +577,7 @@ static NODETYPE rsearch(NODETYPE root, String key) {
 
 ---
 
-## 9. BST의 중위 순회 — Divide and Conquer
+## 9. BST의 중위 순회 — Divide and Conquer · Hierarchical
 
 BST를 중위 순회하면 키가 **오름차순**으로 출력된다.
 
@@ -624,7 +624,7 @@ static void print_high_score(TNode ptr) {
 
 ---
 
-## 10. BST 삭제의 기본 원리 — Divide and Conquer
+## 10. BST 삭제의 기본 원리 — Divide and Conquer · Hierarchical
 
 강의 자료에서는 두 가지 삭제 사례를 다룬다.
 
@@ -1015,7 +1015,7 @@ java Main btreedata.txt
 110 170 250 300 550 600 630 700
 ```
 
-### 14.4 오름차순 출력 함수 — Divide and Conquer
+### 14.4 오름차순 출력 함수 — Divide and Conquer · Hierarchical
 
 ```java
 static void asort(TNode root) {
@@ -1029,7 +1029,7 @@ static void asort(TNode root) {
 
 `asort()`는 이름만 다를 뿐 BST의 중위 순회와 같은 구조이다.
 
-### 14.5 내림차순 출력 함수 — Divide and Conquer
+### 14.5 내림차순 출력 함수 — Divide and Conquer · Hierarchical
 
 ```java
 static void dsort(TNode ptr) {

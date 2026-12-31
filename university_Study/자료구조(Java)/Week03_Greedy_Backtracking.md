@@ -108,7 +108,7 @@ flowchart TD
 
 이 방식에서는 같은 점수를 받은 학생이 같은 등수가 됩니다.
 
-### 실습 코드: 학생 성적 함수 구현 — Brute Force
+### 실습 코드: 학생 성적 함수 구현 — Brute Force · Linear
 
 #### Java
 
@@ -317,7 +317,7 @@ flowchart LR
 
 ---
 
-## 5. Kruskal 알고리즘 — Greedy Method
+## 5. Kruskal 알고리즘 — Greedy Method · Network
 
 Kruskal 알고리즘은 간선을 가중치 오름차순으로 확인하면서 사이클을 만들지 않는 간선만 선택하는 그리디 알고리즘입니다.
 
@@ -386,7 +386,7 @@ graph LR
 
 정점은 6개이고 선택된 간선은 `6 - 1 = 5`개이므로 신장 트리의 조건을 만족합니다.
 
-### Union-Find 구현
+### Union-Find 구현 — Hierarchical
 
 > **쉬운 정의:** 정점마다 "우리 팀 대표"를 기록해 두고, 두 정점의 대표가 같으면 이미 같은 팀(연결됨)으로 판단하는 방법
 
@@ -437,7 +437,7 @@ static int union_set(int a, int b) {
 
 - 두 방법 모두 그리디이며, 같은 그래프에서 최소 비용 합은 같음
 
-### 실습 코드: Kruskal 최소 비용 신장 트리 — Greedy Method
+### 실습 코드: Kruskal 최소 비용 신장 트리 — Greedy Method · Network
 
 #### Java
 
@@ -551,7 +551,7 @@ public class Main {
 
 ---
 
-## 6. 그리디 거스름돈 — Greedy Method
+## 6. 그리디 거스름돈 — Greedy Method · Linear
 
 500원, 100원, 50원, 10원 동전으로 거스름돈을 줄 때는 남은 금액을 넘지 않는 가장 큰 동전을 반복해서 선택합니다.
 
@@ -584,7 +584,7 @@ flowchart TD
 
 이 동전 체계에서는 그리디 방식으로 최소 동전 수를 구할 수 있습니다. 하지만 임의의 동전 체계에서 항상 최적해가 나오는 것은 아닙니다. 예를 들어 동전이 1원, 3원, 4원이고 금액이 6원이면 그리디 결과는 `4 + 1 + 1`이지만 최적해는 `3 + 3`입니다.
 
-### 실습 코드: 그리디 거스름돈 — Greedy Method
+### 실습 코드: 그리디 거스름돈 — Greedy Method · Linear
 
 #### Java
 
@@ -691,7 +691,7 @@ flowchart LR
 - `pop`: 가장 최근 선택을 스택에서 제거하고 취소합니다.
 - LIFO: 가장 나중에 저장한 선택을 가장 먼저 되돌립니다.
 
-### 미로 예제 — Backtracking
+### 미로 예제 — Backtracking · Network
 
 ```text
 S . # .
@@ -748,7 +748,7 @@ flowchart LR
 
 **주의점**: 최악의 경우 시간 복잡도는 완전 탐색과 같음 → 가지치기 조건을 얼마나 일찍 검사하느냐가 실제 속도를 결정
 
-### 실습 코드: 스택을 이용한 미로 찾기 — Backtracking
+### 실습 코드: 스택을 이용한 미로 찾기 — Backtracking · Network
 
 #### Java
 

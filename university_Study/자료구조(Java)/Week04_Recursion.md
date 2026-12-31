@@ -281,7 +281,7 @@ F(5) = F(4) + F(3)
 - 호출 스택 공간 복잡도: `O(n)`
 - 개선 방향: 이미 계산한 값을 저장하는 메모이제이션 또는 반복문
 
-### 메모이제이션 구현 — Dynamic Programming
+### 메모이제이션 구현 — Dynamic Programming · Linear
 
 > **쉬운 정의:** 한 번 계산한 답을 표에 적어 두고, 같은 질문이 오면 다시 계산하지 않고 표에서 꺼내는 방법
 
@@ -493,7 +493,7 @@ static void hanoi(int n, char from, char to, char via)
 | 6 | 2 | B → C |
 | 7 | 1 | A → C |
 
-## 9. 이진 탐색 트리와 중위 순회 — Divide and Conquer
+## 9. 이진 탐색 트리와 중위 순회 — Divide and Conquer · Hierarchical
 
 이진 트리: 루트·왼쪽 서브트리·오른쪽 서브트리로 구성되는 재귀 구조
 

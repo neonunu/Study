@@ -62,7 +62,7 @@ static void enqueue_linear(int x) {
 
 ---
 
-## 4. 원형 큐
+## 4. 원형 큐 — Linear
 
 ### 4.1 개념
 

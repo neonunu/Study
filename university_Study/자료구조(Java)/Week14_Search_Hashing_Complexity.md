@@ -33,7 +33,7 @@
 - 순차 탐색: 최선은 첫 칸에서 발견(1번 비교), 최악은 찾는 값이 없거나 마지막에 있을 때(`n`번 비교)
 - 이진 탐색 코드·시뮬레이션: [Week06](Week06_Binary_Search_Complexity.md)
 
-### 2.1 이진 탐색의 비교 횟수 — Divide and Conquer
+### 2.1 이진 탐색의 비교 횟수 — Divide and Conquer · Linear
 
 > **쉬운 정의:** 한 번 비교할 때마다 남은 후보가 절반으로 줄어서, 후보가 0개가 될 때까지 몇 번 자를 수 있는지가 최대 비교 횟수
 
@@ -53,7 +53,7 @@
 
 ---
 
-## 3. 해싱 기본 개념 — Space-Time Trade-off
+## 3. 해싱 기본 개념 — Space-Time Trade-off · Linear
 
 ### 3.1 용어
 
