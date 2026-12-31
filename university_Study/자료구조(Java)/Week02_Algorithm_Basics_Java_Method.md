@@ -181,6 +181,7 @@ END
 ```
 
 ```java
+// Average
 import java.util.Scanner;
 
 public class Main {
@@ -363,6 +364,7 @@ Java 메서드
 ```
 
 ```java
+// Power
 public class Main {
     // my_pow를 호출해 2의 3제곱 출력
     public static void main(String[] args) {
@@ -436,6 +438,7 @@ public class Main {
 `sdata[i][0]`은 학번, `sdata[i][1]`은 성적을 의미하는 구조
 
 ```java
+// Student Scores
 // 학생 성적의 평균 계산
 static double find_avg(int[][] sdata, int n)
 {
@@ -507,6 +510,7 @@ static int find_rank(int[][] sdata, int n, int sid)
 | 정답 여부 확인 | `ok` |
 
 ```java
+// Multiplication Quiz
 if (dab == (k + 10) * (k + 2)) {  // 🟨 빈칸 정답
     System.out.println("Correct!!");
 }
@@ -515,6 +519,7 @@ if (dab == (k + 10) * (k + 2)) {  // 🟨 빈칸 정답
 두 번 모두 틀린 경우 정답 출력
 
 ```java
+// Multiplication Quiz
 tryCount++;   // try는 Java 예약어라 변수 이름으로 쓸 수 없음
 
 // 시도 횟수가 남았으면 다시 입력 안내
@@ -528,6 +533,7 @@ if (tryCount < 2) {
 ### 배열과 함수
 
 ```java
+// Array Method Practice
 // 평균 이상인 데이터의 수
 if (scores[i] >= avg) {                // 🟨 빈칸 정답
     over_count++;
@@ -646,6 +652,7 @@ flowchart TD
 ### Java 코드
 
 ```java
+// Product of Non-Zero Values
 import java.util.Scanner;
 
 public class Main {

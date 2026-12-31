@@ -81,6 +81,7 @@ flowchart LR
 > **쉬운 정의:** 키를 버킷 수로 나눈 나머지를 주소로 쓰는 가장 기본적인 해시 함수
 
 ```java
+// Hash Function (Division)
 static final int M = 7;   // 버킷 수
 
 // 키를 버킷 수로 나눈 나머지를 해시 주소로 사용
@@ -160,6 +161,7 @@ flowchart LR
 **아주 간단한 핵심 예시**: 배열 합계
 
 ```java
+// Array Sum
 // 배열 a의 n개 값을 모두 더함
 static int sum_array(int[] a, int n) {
     int sum = 0;                  // 대입 1번

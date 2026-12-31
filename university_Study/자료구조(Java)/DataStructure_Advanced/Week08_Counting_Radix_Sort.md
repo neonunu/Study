@@ -38,6 +38,7 @@
 - **계수 정렬(Counting Sort)**: 값의 범위가 `0` ~ `k`일 때 크기 `k + 1`인 개수 배열로 정렬하는 방법
 
 ```java
+// Counting Sort
 public class Main {
     // 계수 정렬로 오름차순 출력
     public static void main(String[] args) {
@@ -98,6 +99,7 @@ public class Main {
 - **기수 정렬(Radix Sort, LSD 방식)**: 가장 낮은 자리부터 높은 자리 순서로, 각 자리 숫자(0~9)를 키로 안정 계수 정렬을 반복하는 정렬
 
 ```java
+// Radix Sort
 public class Main {
     // exp 자리(1, 10, 100 …)의 숫자를 기준으로 안정 계수 정렬
     static void count_by_digit(int[] a, int n, int exp) {
@@ -212,6 +214,7 @@ public class Main {
 - 입력·출력이 매우 많음 → `BufferedReader`, `StringBuilder`(또는 `BufferedWriter`) 필수
 
 ```java
+// Counting Sort
 import java.io.*;
 
 public class Main {
@@ -258,6 +261,7 @@ YES
 - 두 단어를 정렬해 비교하는 `O(n log n)`보다 빠른 `O(n)`
 
 ```java
+// Anagram Check
 import java.io.*;
 
 public class Main {
@@ -306,6 +310,7 @@ public class Main {
 - 인덱스를 작은 쪽부터 보며 개수가 **더 클 때만** 갱신 → 같은 개수면 먼저 본 작은 값이 남음
 
 ```java
+// Mode (Counting)
 import java.io.*;
 import java.util.*;
 

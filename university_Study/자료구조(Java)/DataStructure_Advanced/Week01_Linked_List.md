@@ -36,6 +36,7 @@ flowchart LR
 - 연결 리스트는 링크만 바꾸면 삽입·삭제 끝 → 크기도 필요할 때마다 노드를 만들어 늘림
 
 ```java
+// Linked List Node
 static class Node {
     int data;
     Node next;   // 다음 노드의 참조
@@ -51,6 +52,7 @@ static class Node {
 ### 3.1 노드 만들기와 맨 앞 삽입
 
 ```java
+// Linked List Push Front
 // 새 노드를 만들어 리스트 맨 앞에 붙이고, 새 head 반환
 static Node push_front(Node head, int data) {
     Node p = new Node();
@@ -63,6 +65,7 @@ static Node push_front(Node head, int data) {
 ### 3.2 순회
 
 ```java
+// Linked List Traversal
 // head부터 null을 만날 때까지 따라가며 출력
 static void print_list(Node head) {
     for (Node p = head; p != null; p = p.next) {
@@ -91,6 +94,7 @@ print_list(head);
 > **쉬운 정의:** 줄 사이에 끼어들 때 "내 다음 사람"을 먼저 정하고, 그다음 "앞사람의 다음"을 나로 바꾸는 것
 
 ```java
+// Linked List Insert
 // prev 노드 바로 뒤에 새 노드 삽입
 static void insert_after(Node prev, int data) {
     // 기준 노드가 없으면 삽입 불가
@@ -114,6 +118,7 @@ flowchart LR
 ### 3.4 삭제
 
 ```java
+// Linked List Delete
 // 값이 key인 첫 노드를 삭제하고 새 head 반환
 static Node delete_value(Node head, int key) {
     Node prev = null, cur = head;
@@ -145,6 +150,7 @@ static Node delete_value(Node head, int key) {
 ### 3.5 리스트 전체 버리기
 
 ```java
+// Linked List Clear
 // 리스트 전체 버리기: head 참조를 끊으면 모든 노드가 회수 대상
 static Node free_list(Node head) {
     return null;   // 호출: head = free_list(head);
@@ -182,6 +188,7 @@ static Node free_list(Node head) {
 | **원형 연결 리스트** | 마지막 노드가 첫 노드를 가리킴 | 끝에서 처음으로 바로 이어짐 (차례 돌리기) |
 
 ```java
+// Doubly Linked List Node
 static class DNode {
     int data;
     DNode prev;   // 앞 노드

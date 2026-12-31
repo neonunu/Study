@@ -142,6 +142,7 @@ n \times (n-1)! & n > 1
 $$
 
 ```java
+// Factorial
 // n!을 재귀로 계산
 static long factorial(int n)
 {
@@ -183,6 +184,7 @@ $$a_n = a_1 + (n-1)d$$
 재귀 관계: $a_n = a_{n-1} + d$
 
 ```java
+// Arithmetic Sequence
 // 등차수열의 n번째 항 계산
 static long arithmetic(int first, int diff, int n)
 {
@@ -213,6 +215,7 @@ $$a_n = a_1 \times r^{n-1}$$
 재귀 관계: $a_n = a_{n-1} \times r$
 
 ```java
+// Geometric Sequence
 // 등비수열의 n번째 항 계산
 static long geometric(int first, int ratio, int n)
 {
@@ -259,6 +262,7 @@ $$
 결과: `1, 1, 2, 3, 5, 8, 13, ...`
 
 ```java
+// Fibonacci
 // 피보나치 수열의 n번째 항 계산
 static long fibonacci(int n)
 {
@@ -304,6 +308,7 @@ F(5) = F(4) + F(3)
 > **쉬운 정의:** 한 번 계산한 답을 표에 적어 두고, 같은 질문이 오면 다시 계산하지 않고 표에서 꺼내는 방법
 
 ```java
+// Fibonacci (Memoization)
 static long[] memo = new long[100];   // 0으로 초기화된 static 배열, 0이면 아직 계산 안 함
 
 // 계산한 값을 memo에 저장해 중복 호출 제거
@@ -364,6 +369,7 @@ flowchart TD
 ### 재귀 구현
 
 ```java
+// GCD (Recursive)
 // 유클리드 호제법으로 최대공약수 계산 (재귀)
 static int gcd_recursive(int x, int y)
 {
@@ -377,6 +383,7 @@ static int gcd_recursive(int x, int y)
 ### 반복 구현
 
 ```java
+// GCD (Iterative)
 // 유클리드 호제법으로 최대공약수 계산 (반복)
 static int gcd_iterative(int x, int y)
 {
@@ -496,6 +503,7 @@ $$T(n) = 2T(n-1) + 1, \qquad T(n) = 2^n - 1$$
 | 10 | 1,023 |
 
 ```java
+// Tower of Hanoi
 // 원반 n개를 from에서 to로 이동
 static void hanoi(int n, char from, char to, char via)
 {
@@ -549,6 +557,7 @@ flowchart TD
 ### 중위 순회: 왼쪽 → 루트 → 오른쪽
 
 ```java
+// BST Inorder Traversal
 // BST를 중위 순회해 오름차순 출력
 static void inorder(BSTNODE node)
 {

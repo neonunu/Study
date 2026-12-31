@@ -44,6 +44,7 @@ flowchart LR
 ## 3. 해시 함수 — Linear
 
 ```java
+// Hash Function
 static final int TABLE_SIZE = 7;
 
 // 정수 키: 나머지 연산
@@ -81,6 +82,7 @@ static int hash_str(String s) {
 > **쉬운 정의:** 같은 칸에 온 데이터들을 그 칸에 매달린 연결 리스트로 줄줄이 이어 두는 방법
 
 ```java
+// Hash Table (Chaining)
 static class Entry {
     int key;
     int value;

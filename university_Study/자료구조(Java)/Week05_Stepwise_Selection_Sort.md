@@ -30,6 +30,7 @@ n \times (n-1)! & n > 1
 \]
 
 ```java
+// Factorial
 // n!을 재귀로 계산
 static long factorial(int n)
 {
@@ -64,6 +65,7 @@ a_n = a_{n-1} + d
 \]
 
 ```java
+// Arithmetic Sequence
 // 등차수열의 n번째 항 계산
 static long arithmetic(int first, int diff, int n)
 {
@@ -84,6 +86,7 @@ a_n = a_{n-1} \times r
 \]
 
 ```java
+// Geometric Sequence
 // 등비수열의 n번째 항 계산
 static long geometric(int first, int ratio, int n)
 {
@@ -100,6 +103,7 @@ static long geometric(int first, int ratio, int n)
 강의 예제의 기저값: `fibo(0) = 1`, `fibo(1) = 1`
 
 ```java
+// Fibonacci
 // 피보나치 수열의 n번째 항 계산
 static int fibo(int n)
 {
@@ -129,6 +133,7 @@ static int fibo(int n)
 3. `B`의 `n-1`개를 `C`로 이동
 
 ```java
+// Tower of Hanoi
 // 원반 n개를 from에서 to로 이동
 static void hanoi(int n, char from, char to, char temp)
 {
@@ -162,6 +167,7 @@ T(n) = 2T(n-1) + 1 = 2^n - 1
 중위 순회 순서: `왼쪽 서브트리 → 현재 노드 → 오른쪽 서브트리`
 
 ```java
+// Inorder Traversal
 // BST를 중위 순회해 출력
 static void inorder(TNODETYPE tptr)
 {
@@ -306,6 +312,7 @@ for s = 0 ... n - 2
 ### Java 메서드 구현
 
 ```java
+// Selection Sort
 // 선택 정렬로 오름차순 정렬
 static void selection_sort(int[] list, int n)
 {
@@ -331,6 +338,7 @@ static void selection_sort(int[] list, int n)
 ### 전체 실습 코드
 
 ```java
+// Selection Sort
 public class Main {
     // 배열을 선택 정렬하고 전후 출력
     public static void main(String[] args) {
@@ -427,6 +435,7 @@ public class Main {
 삭제 위치 뒤의 값을 한 칸씩 왼쪽으로 이동
 
 ```java
+// Array Delete
 // k번 칸을 삭제하고 그 값을 반환
 static int delete_data(int[] array, int n, int k)
 {
@@ -446,6 +455,7 @@ static int delete_data(int[] array, int n, int k)
 ### `find_min_delete()`
 
 ```java
+// Find Min and Delete
 // 최솟값을 찾아 삭제한 뒤 반환
 static int find_min_delete(int[] list, int n)
 {
@@ -472,6 +482,7 @@ static int find_min_delete(int[] list, int n)
 ### 전체 코드
 
 ```java
+// K-th Smallest (Delete)
 import java.util.Scanner;
 
 public class Main {
@@ -543,6 +554,7 @@ public class Main {
 - `s=k-1`: k번째로 작은 값 확정
 
 ```java
+// K-th Smallest (Selection Sort)
 // 앞의 k칸만 정렬해 k번째 값 반환
 static int find_kthdata(int[] list, int n, int k)
 {
@@ -569,6 +581,7 @@ static int find_kthdata(int[] list, int n, int k)
 사용 예시:
 
 ```java
+// K-th Smallest (Selection Sort)
 import java.util.Scanner;
 
 public class Main {

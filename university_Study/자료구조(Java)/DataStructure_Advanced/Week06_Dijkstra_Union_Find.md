@@ -55,6 +55,7 @@ graph LR
 ```
 
 ```java
+// Dijkstra
 public class Main {
     static final int V = 6;
     static final int INF = 1000000000;
@@ -167,6 +168,7 @@ public class Main {
 - 두 기법을 함께 쓰면 연산 한 번이 사실상 `O(1)`
 
 ```java
+// Union-Find
 public class Main {
     static final int N = 6;
     static int[] parent = new int[N];
@@ -267,6 +269,7 @@ INF
 - 힙에 같은 정점이 여러 번 들어갈 수 있음 → 꺼낸 거리가 `dist`보다 크면 오래된 항목이라 건너뜀
 
 ```java
+// Dijkstra (Priority Queue)
 import java.io.*;
 import java.util.*;
 
@@ -358,6 +361,7 @@ public class Main {
 - 이미 같은 그룹인 두 사람의 관계(사이클)는 그룹 수를 바꾸지 않음
 
 ```java
+// Connected Components (Union-Find)
 import java.io.*;
 import java.util.*;
 
@@ -431,6 +435,7 @@ public class Main {
 - 선택한 간선이 `N - 1`개가 되면 종료
 
 ```java
+// Kruskal MST
 import java.io.*;
 import java.util.*;
 

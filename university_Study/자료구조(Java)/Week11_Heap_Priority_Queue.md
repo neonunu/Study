@@ -159,6 +159,7 @@ flowchart TD
 ### 아주 간단한 핵심 예시
 
 ```java
+// Heap Index
 int i = 5;
 System.out.println("부모: " + i / 2);        // 부모 인덱스
 System.out.println("왼쪽: " + 2 * i);        // 왼쪽 자식 인덱스
@@ -230,6 +231,7 @@ flowchart TD
 ### 코드
 
 ```java
+// Max Heap Insert
 // 힙에 value를 삽입하고 up-heap으로 최대 힙 규칙 복원
 static void insert(int value) {
     // 배열이 가득 찼으면 삽입 불가
@@ -310,6 +312,7 @@ flowchart TD
 ### 코드
 
 ```java
+// Max Heap Delete
 // 루트(최댓값)를 꺼내 반환하고 down-heap으로 규칙 복원
 static int deleteMax() {
     // 비어 있으면 삭제 불가
@@ -379,6 +382,7 @@ static void maxHeapify(int i) {
 > **쉬운 정의:** 값을 하나씩 삽입하지 않고, 이미 들어 있는 배열을 아래쪽 부모부터 거꾸로 down-heap 해서 힙으로 만드는 방법
 
 ```java
+// Build Heap
 // heap[1..heap_size]에 값이 들어 있을 때 최대 힙으로 재배치
 static void build_heap_bottom_up() {
     // 자식이 있는 마지막 노드(heap_size / 2)부터 루트까지 거꾸로
@@ -563,6 +567,7 @@ flowchart TD
 - 환자 위급도 입력 순서: 3, 9, 5 → 호출 순서: 9, 5, 3
 
 ```java
+// Priority Queue
 insert(3); insert(9); insert(5);   // 위급도 삽입
 deleteMax();                        // 9 반환
 deleteMax();                        // 5 반환
@@ -616,6 +621,7 @@ deleteMax();                        // 3 반환
 ### 전체 코드 구조
 
 ```java
+// Max Heap
 public class Main {
     static final int MAX_HEAP_SIZE = 101;        // 인덱스 0 비움 → 최대 100개 저장
     static int[] heap = new int[MAX_HEAP_SIZE];

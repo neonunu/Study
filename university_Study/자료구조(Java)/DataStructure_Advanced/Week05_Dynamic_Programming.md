@@ -66,6 +66,7 @@
 - **초기값**: `dp[1] = 1`, `dp[2] = 2` (`1+1`, `2`)
 
 ```java
+// Climbing Stairs (DP)
 public class Main {
     // 계단 n칸을 오르는 방법의 수 출력
     public static void main(String[] args) {
@@ -112,6 +113,7 @@ public class Main {
 - **계산 순서**: `w`를 **큰 쪽에서 작은 쪽으로** → 같은 물건을 두 번 넣지 않음
 
 ```java
+// 0/1 Knapsack (DP)
 public class Main {
     // 0/1 배낭의 최대 가치 출력
     public static void main(String[] args) {
@@ -183,6 +185,7 @@ public class Main {
 - "3으로 먼저 나누기" 그리디는 `10 → 5 → 4 → 2 → 1`(4번)으로 오답
 
 ```java
+// Make One (DP)
 import java.io.*;
 
 public class Main {
@@ -230,6 +233,7 @@ public class Main {
 - **답의 위치**: `dp[n]`이 아니라 `dp` 전체의 최댓값
 
 ```java
+// Longest Increasing Subsequence (DP)
 import java.io.*;
 import java.util.*;
 
@@ -291,6 +295,7 @@ public class Main {
 - 0/1 배낭과 달리 같은 동전을 여러 번 써도 됨 → 금액을 **작은 쪽부터** 채움
 
 ```java
+// Coin Change (DP)
 import java.io.*;
 import java.util.*;
 

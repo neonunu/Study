@@ -92,6 +92,7 @@ graph TD
 ### 3.2 구현
 
 ```java
+// BFS
 static final int MAX_V = 50;
 // Week09와 같은 인접 리스트 구조
 static class Vertex {
@@ -167,6 +168,7 @@ static void bfs(int s, int n) {
 > **쉬운 정의:** BFS가 남긴 "바로 앞 정점(`prev`)" 기록을 도착점에서 거꾸로 따라가면 최단 경로가 나옴
 
 ```java
+// BFS Shortest Path
 // prev를 거꾸로 따라가며 s → t 경로 출력
 static void print_path(int t) {
     // 시작점에 도착하면(prev가 -1) 출력 시작

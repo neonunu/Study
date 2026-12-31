@@ -83,6 +83,7 @@ flowchart TD
 - 마지막에 `tlist`를 `a[left..right]`로 복사
 
 ```java
+// Merge Sort
 // 정렬된 두 구간을 하나로 합병
 static void merge(int[] a, int left, int mid, int right) {
     int i = left, j = mid + 1, k = left, h;
@@ -137,6 +138,7 @@ static void merge_sort(int[] a, int left, int right) {
 - merge와의 차이: 별도 배열 `a`에 바로 합침 (구간 인덱스 대신 배열 두 개와 개수 `n1`, `n2` 사용)
 
 ```java
+// Merge Two Sorted Arrays
 // 정렬된 a1, a2를 하나의 정렬된 a로 합치고 개수를 반환
 static int two_one(int[] a1, int[] a2, int[] a, int n1, int n2) {
     int i = 0, j = 0, k = 0;
@@ -214,6 +216,7 @@ flowchart TD
 2. `k = n-1 ~ 1`에서 `cmax = deleteMax(a)`, `a[k] = cmax` 반복: 삭제로 비워진 힙 바로 뒤 자리에 최댓값 저장
 
 ```java
+// Heap Sort
 // i를 루트로 하는 서브트리를 최대 힙으로 복구 (down-heap)
 static void maxHeapify(int[] a, int i) {
     int largest = i;

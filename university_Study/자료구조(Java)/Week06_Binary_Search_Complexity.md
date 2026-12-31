@@ -110,6 +110,7 @@ flowchart TD
 ### 오름차순 선택 정렬
 
 ```java
+// Selection Sort
 // 선택 정렬로 오름차순 정렬
 static void selection_sort_asc(int[] list, int n)
 {
@@ -164,6 +165,7 @@ if (list[j] > list[m])
 **순차 탐색(Sequential Search)**: 배열의 첫 원소부터 목표값과 차례대로 비교하는 탐색 방법
 
 ```java
+// Sequential Search
 // 앞에서부터 순서대로 탐색
 static int sequential_search(int[] a, int n, int key)
 {
@@ -548,6 +550,7 @@ flowchart TD
 ### 함수 구현
 
 ```java
+// Binary Search
 // 반복문으로 이진 탐색
 static int binary_search_asc(int[] a, int n, int key)
 {
@@ -590,6 +593,7 @@ static int binary_search_asc(int[] a, int n, int key)
 > **쉬운 정의:** 값을 찾아도 바로 멈추지 않고 왼쪽 구간을 계속 살펴, 그 값이 처음 나오는 칸을 찾는 이진 탐색
 
 ```java
+// Lower Bound
 // key 이상인 값이 처음 나오는 인덱스 반환 (없으면 n)
 static int lower_bound(int[] a, int n, int key) {
     int left = 0, right = n;   // right는 구간에 포함되지 않음
@@ -624,6 +628,7 @@ static int lower_bound(int[] a, int n, int key) {
 ### 함수 구현
 
 ```java
+// Binary Search (Recursive)
 // 재귀로 이진 탐색
 static int binary_search_recursive(int[] a, int left, int right, int key)
 {
@@ -686,6 +691,7 @@ flowchart TD
 ### 전체 코드
 
 ```java
+// Selection Sort and Binary Search
 public class Main {
     // 배열 정렬 후 반복·재귀 이진 탐색 실행
     public static void main(String[] args)
@@ -830,6 +836,7 @@ recursive: 26 -> index -1
 ### 전체 보완 코드
 
 ```java
+// Inventory Binary Search
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
@@ -1087,6 +1094,7 @@ for i <- 1 to n
 ### 평균 계산 — Brute Force · Linear
 
 ```java
+// Average
 // 배열의 평균 계산 (n이 0 이하이면 0)
 static double average(int[] a, int n)
 {
@@ -1111,6 +1119,7 @@ static double average(int[] a, int n)
 ### 최댓값 탐색 — Brute Force · Linear
 
 ```java
+// Find Max
 // 배열의 최댓값 탐색
 static int find_max(int[] a, int n)
 {

@@ -90,6 +90,7 @@ stateDiagram-v2
 ### 2.6 코드
 
 ```java
+// STD Integer Calculator
 import java.io.IOException;
 
 public class Main {
@@ -183,6 +184,7 @@ public class Main {
 ### 2.7 보조 함수
 
 ```java
+// STD Calculator Helpers
 // 연산자에 따라 사칙연산 수행
 static int int_operation(char op, int op1, int op2)
 {
@@ -307,6 +309,7 @@ static boolean is_digit(char c)
 ### 3.3 구현 예
 
 ```java
+// Stack
 static final int MAX = 100;                 // 스택의 최대 크기
 static int[] stack = new int[MAX];          // 데이터를 담는 배열
 static int top = -1;                        // 가장 위 원소의 인덱스 (빈 스택 = -1)
@@ -338,6 +341,7 @@ static int delete_stack()
 > **쉬운 정의:** 여는 괄호는 쌓아 두고, 닫는 괄호가 나오면 맨 위의 여는 괄호와 짝이 맞는지 확인하는 방법
 
 ```java
+// Bracket Matching
 // 괄호 짝이 맞으면 1, 틀리면 0
 static int check_brackets(String s) {
     char[] st = new char[100];
@@ -458,6 +462,7 @@ static int check_brackets(String s) {
 ### 4.7 구현
 
 ```java
+// Infix to Postfix
 static int prec(char op)        // 연산자 우선순위 반환 (스택 안에서 '(' 가 가장 낮음)
 {
     if (op == '*' || op == '/') return 2;   // 곱셈·나눗셈: 높음
@@ -526,6 +531,7 @@ static String to_postfix(String infix)      // infix: 입력 중위표기식, �
 ### 5.2 `cal()` 구현
 
 ```java
+// Postfix Evaluation
 // 후위표기식을 스택으로 계산
 static int cal()
 {
@@ -628,6 +634,7 @@ k=2: [2] t ↔ [4] t
 ### 6.2 배열 인덱스 방식 (`pal_basic.c` 참고) — Brute Force · Linear
 
 ```java
+// Palindrome (Index)
 // 양 끝 문자를 비교해 회문 판별
 static int palindrome_check(String cword)
 {
@@ -650,6 +657,7 @@ static int palindrome_check(String cword)
 **원리**: 각 문자를 모두 스택에 넣고 빼면, LIFO 특성에 의해 역순으로 나옴. 역순 문자열과 원래 단어를 비교
 
 ```java
+// Palindrome (Stack)
 // 스택으로 뒤집은 순서와 비교해 회문 판별
 static int palindrome_stack(String word)
 {
@@ -729,6 +737,7 @@ graph TD
 자료구조 정의:
 
 ```java
+// Graph Adjacency List
 static final int MAX_V = 50;           // 정점의 최대 수
 static class Vertex {
     int vertex_num;                    // 인접한 정점의 번호
@@ -741,6 +750,7 @@ static int[] already_visited = new int[MAX_V];      // 방문 여부 (0 = 미방
 ### 7.3 재귀 버전
 
 ```java
+// DFS (Recursive)
 // 재귀를 이용한 깊이 우선 탐색
 static void dfs(int s)
 {
@@ -758,6 +768,7 @@ static void dfs(int s)
 반복문으로 스택의 활용이 드러나는 구현
 
 ```java
+// DFS (Stack)
 // 스택을 이용한 깊이 우선 탐색
 static void dfs_stack(int s)
 {

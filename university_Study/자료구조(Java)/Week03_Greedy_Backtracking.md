@@ -122,6 +122,7 @@ flowchart TD
 #### Java
 
 ```java
+// Student Scores
 /*
 문제
 ----
@@ -429,6 +430,7 @@ graph LR
 - `union(a, b)`: 한쪽 대표를 다른 쪽 대표 아래에 붙임
 
 ```java
+// Union-Find
 static int[] parent = new int[MAX_V];
 
 // 처음에는 모든 정점이 자기 자신이 대표
@@ -476,6 +478,7 @@ static int union_set(int a, int b) {
 #### Java
 
 ```java
+// Kruskal MST
 /*
 문제
 ----
@@ -636,6 +639,7 @@ flowchart TD
 #### Java
 
 ```java
+// Coin Change
 /*
 문제
 ----
@@ -805,6 +809,7 @@ flowchart LR
 #### Java
 
 ```java
+// Maze
 /*
 문제
 ----
@@ -947,6 +952,7 @@ flowchart TD
 #### Java
 
 ```java
+// Nearest Multiple
 /*
 문제
 ----

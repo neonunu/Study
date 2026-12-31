@@ -50,6 +50,7 @@ flowchart LR
 ### 2.2 구현
 
 ```java
+// Topological Sort
 public class Main {
     static final int V = 5;
 
@@ -134,6 +135,7 @@ C언어 자료구조 데이터베이스 알고리즘 백엔드실무
 ### 3.1 양 끝에서 좁히기: 합이 X인 두 수
 
 ```java
+// Two Sum (Two Pointers)
 public class Main {
     // 합이 x인 두 수의 쌍 개수 출력
     public static void main(String[] args) {
@@ -167,6 +169,7 @@ public class Main {
 ### 3.2 같은 방향으로 밀기: 합이 M인 연속 구간 개수
 
 ```java
+// Subarray Sum Count (Two Pointers)
 public class Main {
     // 합이 m인 연속 구간의 개수 출력
     public static void main(String[] args) {
@@ -194,6 +197,7 @@ public class Main {
 > **쉬운 정의:** 길이가 정해진 창문을 한 칸씩 밀면서, 새로 들어온 값은 더하고 빠진 값은 빼는 방법
 
 ```java
+// Maximum Window Sum (Sliding Window)
 public class Main {
     // 길이 k인 구간의 최대 합 출력
     public static void main(String[] args) {
@@ -248,6 +252,7 @@ public class Main {
 - 인접 리스트로 저장해 `O((V + E) log V)`
 
 ```java
+// Topological Sort (Priority Queue)
 import java.io.*;
 import java.util.*;
 
@@ -316,6 +321,7 @@ public class Main {
 - 모든 값이 자연수 → 3.2와 같은 이유로 투 포인터 가능
 
 ```java
+// Minimum Subarray Length (Two Pointers)
 import java.io.*;
 import java.util.*;
 
@@ -368,6 +374,7 @@ public class Main {
 **풀이 아이디어**: 정렬 `O(n log n)` 후 3.1 양 끝 투 포인터 `O(n)`
 
 ```java
+// Two Sum (Sort and Two Pointers)
 import java.io.*;
 import java.util.*;
 
