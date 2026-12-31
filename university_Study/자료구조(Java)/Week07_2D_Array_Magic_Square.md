@@ -32,6 +32,10 @@
 
 ## 1. 마방진
 
+> **쉬운 정의:** 가로, 세로, 대각선의 합이 모두 같은 정사각형 숫자판
+
+**왜 필요한가**: 2차원 배열의 위치 계산과 경계 처리 연습
+
 ### 문제 정의
 
 **마방진(Magic Square)**: `1`부터 `n²`까지의 수를 `n × n` 배열에 한 번씩 배치하여 모든 행, 모든 열, 두 대각선의 합을 같게 만든 배열
@@ -96,6 +100,10 @@
 ---
 
 ## 2. Coxeter's Rule — Linear
+
+> **쉬운 정의:** 왼쪽 위로 가며 숫자를 채우고, 막히면 아래로 내려가는 규칙
+
+**왜 필요한가**: 모든 배치를 시도하지 않고 홀수 차수 마방진 완성
 
 **Coxeter's Rule**: `n`이 홀수일 때 마방진을 만드는 규칙
 
@@ -175,6 +183,8 @@ else
     row = next_row
     col = next_col
 ```
+
+**주의점**: 짝수 차수에는 적용 불가
 
 ---
 
@@ -330,6 +340,7 @@ table[0][1] = 1
 생성 과정에서 다음 칸이 비어 있는지 아래 조건으로 검사:
 
 ```java
+// 이동할 칸이 채워져 있는지 확인
 if (table[next_row][next_col] != 0)
 ```
 
@@ -355,7 +366,9 @@ if (table[next_row][next_col] != 0)
 강의자료에서 제시한 함수 원형을 Java 메서드 선언부로 옮긴 형태:
 
 ```java
+// n×n 마방진 생성
 static void make_msquare(int[][] table, int n)
+// 마방진 출력
 static void display(int[][] table, int n)
 ```
 
@@ -409,6 +422,7 @@ import java.util.Scanner;
 public class Main {
     static final int MAX_SIZE = 19;
 
+    // Coxeter 규칙으로 n×n 마방진 생성
     static void make_msquare(int[][] table, int n)
     {
         int row;
@@ -429,6 +443,7 @@ public class Main {
         col = (n - 1) / 2;
         table[row][col] = 1;
 
+        // 2부터 n²까지 차례로 배치
         for (count = 2; count <= n * n; count++) {
             /* 규칙 2: 왼쪽 위 대각선 후보 위치 계산 */
             next_row = row - 1;
@@ -453,6 +468,7 @@ public class Main {
         }
     }
 
+    // 마방진을 표 형태로 출력
     static void display(int[][] table, int n)
     {
         int row;
@@ -466,6 +482,7 @@ public class Main {
         }
     }
 
+    // 홀수 n을 입력받아 마방진 출력
     public static void main(String[] args)
     {
         Scanner sc = new Scanner(System.in);
@@ -653,7 +670,9 @@ n % 2 != 0
 다음 구조로 프로그램 작성:
 
 ```java
+// n×n 마방진 생성
 static void make_msquare(int[][] table, int n)
+// 마방진 출력
 static void display(int[][] table, int n)
 ```
 

@@ -21,6 +21,8 @@
 
 > **쉬운 정의:** 키를 계산 한 번으로 "몇 번 칸"인지 바꿔서, 처음부터 찾지 않고 그 칸으로 바로 가는 저장 방식
 
+**왜 필요한가**: 키로 값을 바로 찾아 순차 탐색을 피함
+
 - **해시 함수(hash function)**: 키를 배열 인덱스 범위의 정수로 바꾸는 함수
 - **버킷(bucket)**: 해시 테이블 배열의 각 칸
 - **충돌(collision)**: 서로 다른 키의 해시 값이 같은 상황
@@ -92,6 +94,7 @@ static void put(int key, int value) {
     int idx = hash_int(key);
     // 버킷의 리스트에서 같은 키 탐색
     for (Entry e = table[idx]; e != null; e = e.next) {
+        // 같은 키를 찾으면 값만 갱신
         if (e.key == key) { e.value = value; return; }
     }
     Entry e = new Entry();
@@ -102,6 +105,7 @@ static void put(int key, int value) {
 
 // 키를 찾으면 value를 반환, 없으면 null
 static Integer get(int key) {
+    // 해당 버킷의 리스트를 따라가며 탐색
     for (Entry e = table[hash_int(key)]; e != null; e = e.next) {
         if (e.key == key) return e.value;
     }

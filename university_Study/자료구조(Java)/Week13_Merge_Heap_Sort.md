@@ -47,6 +47,8 @@
 
 > **쉬운 정의:** 반으로 쪼개 각각 정렬한 뒤, 정렬된 두 묶음을 앞에서부터 비교하며 하나로 합치는 정렬
 
+**왜 필요한가**: 최악에도 `O(n log n)` 보장
+
 - **분할정복(divide and conquer)**: 문제를 2개로 나눠 각각 해결한 뒤 결과를 합쳐 원래 문제를 해결, 재귀로 구현 (PDF: John von Neumann이 제안)
 - 흐름: 분할 → 정복(부분 문제 해결) → 합병
 
@@ -85,6 +87,7 @@ flowchart TD
 static void merge(int[] a, int left, int mid, int right) {
     int i = left, j = mid + 1, k = left, h;
     int[] tlist = new int[MAX_SIZE];                            // 합병 결과를 담는 보조 배열
+    // 두 구간에 값이 남아 있는 동안 작은 값부터 저장
     while (i <= mid && j <= right) {
         if (a[i] < a[j]) tlist[k++] = a[i++];
         else             tlist[k++] = a[j++];
@@ -97,6 +100,7 @@ static void merge(int[] a, int left, int mid, int right) {
 // 반으로 나눠 각각 정렬한 뒤 합병
 static void merge_sort(int[] a, int left, int right) {
     int mid;
+    // 값이 2개 이상일 때만 분할
     if (left < right) {
         mid = (left + right) / 2;
         merge_sort(a, left, mid);
@@ -136,10 +140,12 @@ static void merge_sort(int[] a, int left, int right) {
 // 정렬된 a1, a2를 하나의 정렬된 a로 합치고 개수를 반환
 static int two_one(int[] a1, int[] a2, int[] a, int n1, int n2) {
     int i = 0, j = 0, k = 0;
+    // 두 배열에 값이 남아 있는 동안 작은 값부터 저장
     while (i < n1 && j < n2) {
         if (a1[i] < a2[j]) a[k++] = a1[i++];
         else               a[k++] = a2[j++];
     }
+    // 남은 쪽 값을 그대로 복사
     if (i == n1) while (j < n2) a[k++] = a2[j++];
     else         while (i < n1) a[k++] = a1[i++];
     return k;
@@ -169,11 +175,15 @@ static int two_one(int[] a1, int[] a2, int[] a, int n1, int n2) {
 | 2 | `list3` + `list4` | `tlist2` |
 | 3 | `tlist1` + `tlist2` | `list` (최종) |
 
+**주의점**: 보조 배열 `O(n)` 필요
+
 ---
 
 ## 6. 힙 정렬 (p.17~27) — Transform and Conquer · Hierarchical
 
 > **쉬운 정의:** 가장 큰 값이 항상 맨 위(루트)에 오는 트리(최대 힙)에서 가장 큰 값을 하나씩 꺼내 뒤쪽부터 채우는 정렬
+
+**왜 필요한가**: 최악 `O(n log n)`을 추가 배열 없이 처리
 
 - 힙에서는 루트가 가장 큰 원소이고, 삭제하면 항상 루트를 반환
 - **최대 힙** + 원소 수만큼 삭제 → 오름차순, **최소 힙** + 원소 수만큼 삭제 → 내림차순
@@ -209,8 +219,10 @@ static void maxHeapify(int[] a, int i) {
     int largest = i;
     int left = 2 * i + 1;
     int right = 2 * i + 2;
+    // 두 자식 중 더 큰 값의 위치 선택
     if (left < heap_size && a[left] > a[largest]) largest = left;
     if (right < heap_size && a[right] > a[largest]) largest = right;
+    // 자식이 더 크면 교환 후 아래로 계속
     if (largest != i) {
         swap(a, i, largest);
         maxHeapify(a, largest);    // 내려간 자리에서 다시 힙 조건 복구
@@ -220,7 +232,9 @@ static void maxHeapify(int[] a, int i) {
 // 힙을 구성한 뒤 최댓값을 꺼내 뒤쪽부터 채우는 정렬
 static void heapSorta(int[] a, int n) {
     int k, cmax;
+    // 앞에서부터 원소를 추가하며 힙 구성
     for (k = 0; k < n; k++) buildHeap(a, k);
+    // 최댓값을 꺼내 뒤에서부터 배치
     for (k = n - 1; k > 0; k--) {
         cmax = deleteMax(a);
         a[k] = cmax;
@@ -265,6 +279,7 @@ import java.util.Arrays;
 import java.util.Comparator;
 
 public class Main {
+    // Comparator로 배열을 오름차순 정렬
     public static void main(String[] args) {
         // 오름차순 비교: 음수면 x가 앞, 양수면 y가 앞, 0이면 같음
         Comparator<Integer> cmp_asc = (x, y) -> Integer.compare(x, y);

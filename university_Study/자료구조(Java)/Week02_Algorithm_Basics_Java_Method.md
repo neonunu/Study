@@ -184,6 +184,7 @@ END
 import java.util.Scanner;
 
 public class Main {
+    // n개의 정수를 입력받아 평균 출력
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int n, data, sum = 0;
@@ -192,11 +193,13 @@ public class Main {
         System.out.print("데이터 개수: ");
         n = sc.nextInt();
 
+        // 데이터 개수가 1 미만이면 종료
         if (n <= 0) {
             System.out.println("데이터 개수는 1 이상이어야 합니다.");
             System.exit(1);
         }
 
+        // 값을 하나씩 읽어 합계에 누적
         for (int i = 0; i < n; i++) {
             data = sc.nextInt();
             sum += data;
@@ -216,6 +219,10 @@ public class Main {
 
 ### 1. Divide and Conquer (분할 정복)
 
+> **쉬운 정의:** 큰 문제를 작게 쪼개 각각 풀고 합치는 방법
+
+**왜 필요한가**: 큰 문제를 한 번에 풀기 어렵거나 느릴 때, 작은 같은 문제로 바꿔 해결
+
 큰 문제를 작은 문제로 나누어 해결한 후 결과를 합치는 방식
 
 - 분할 과정: Top-down 방식
@@ -232,20 +239,34 @@ flowchart TD
     E --> F
 ```
 
+**주의점**: 부분 문제가 원래보다 작아지지 않으면 재귀가 끝나지 않음
+
 ### 2. Greedy Method (탐욕법)
+
+> **쉬운 정의:** 지금 가장 좋아 보이는 것을 고르고 되돌리지 않는 방법
+
+**왜 필요한가**: 모든 경우를 따지지 않고 빠르게 답을 구성
 
 현재 상황에서 가장 좋아 보이는 선택을 반복하는 방식
 
 - 대표 예: 거스름돈 계산, 최소 신장 트리, 최단 경로 탐색
 - 문제의 조건에 따라 전체 최적해를 보장하지 못할 수 있는 방식
 
+**주의점**: 문제에 따라 최적해가 아닐 수 있음
+
 ### 3. Backtracking (백트래킹)
+
+> **쉬운 정의:** 가 보고 막히면 되돌아와 다른 길을 고르는 방법
+
+**왜 필요한가**: 가능한 선택을 빠짐없이 확인하면서 답이 안 되는 길은 일찍 중단
 
 해를 탐색하다 진행할 수 없으면 이전 단계로 돌아가 다른 경로를 선택하는 방식
 
 - 재귀 호출 또는 스택의 LIFO 구조 활용
 - LIFO: 마지막에 저장된 데이터가 가장 먼저 나오는 구조
 - 대표 예: 미로 찾기, 스도쿠, N-Queen 문제
+
+**주의점**: 경우의 수가 많으면 실행 시간이 급증
 
 ### 설계 방법 비교
 
@@ -260,6 +281,10 @@ flowchart TD
 ## 6. 배열을 활용한 알고리즘
 
 ### 최댓값 구하기 — Brute Force · Linear
+
+> **쉬운 정의:** 지금까지 본 값 중 가장 큰 값을 기억하며 끝까지 확인하는 방법
+
+**왜 필요한가**: 정렬하지 않고 한 번의 순회로 최댓값 확인 가능
 
 첫 번째 데이터를 최댓값으로 설정한 후 나머지 데이터와 비교하는 방식
 
@@ -277,6 +302,8 @@ endfor
 
 print(max)
 ```
+
+**주의점**: 초깃값을 `0`으로 두면 값이 모두 음수일 때 오답 → 첫 원소로 초기화
 
 ### 자주 사용되는 처리 방식
 
@@ -337,6 +364,7 @@ Java 메서드
 
 ```java
 public class Main {
+    // my_pow를 호출해 2의 3제곱 출력
     public static void main(String[] args) {
         int result = my_pow(2, 3);  // 메서드 호출
         System.out.println(result);
@@ -346,6 +374,7 @@ public class Main {
     {
         int result = 1;
 
+        // y번 반복해 x를 곱함
         for (int i = 0; i < y; i++) {
             result *= x;
         }
@@ -381,6 +410,7 @@ public class Main {
         System.out.println("메서드 안: " + a.length);
     }
 
+    // 배열을 메서드에 전달해 길이 확인
     public static void main(String[] args) {
         int[] data = new int[10];
         System.out.println("main: " + data.length);
@@ -406,10 +436,12 @@ public class Main {
 `sdata[i][0]`은 학번, `sdata[i][1]`은 성적을 의미하는 구조
 
 ```java
+// 학생 성적의 평균 계산
 static double find_avg(int[][] sdata, int n)
 {
     int sum = 0;
 
+    // 모든 학생의 점수를 합산
     for (int i = 0; i < n; i++) {
         sum += sdata[i][1];
     }
@@ -417,10 +449,12 @@ static double find_avg(int[][] sdata, int n)
     return (double) sum / n;
 }
 
+// 학생 성적 중 최고점 탐색
 static int find_max(int[][] sdata, int n)
 {
     int max = sdata[0][1];
 
+    // 현재 최댓값보다 큰 점수로 갱신
     for (int i = 1; i < n; i++) {
         if (sdata[i][1] > max) {  // 🟨 빈칸 정답
             max = sdata[i][1];
@@ -430,11 +464,13 @@ static int find_max(int[][] sdata, int n)
     return max;
 }
 
+// 해당 학번의 등수 계산 (없으면 -1)
 static int find_rank(int[][] sdata, int n, int sid)
 {
     int jumsu = -1;
     int rank = 0;
 
+    // 조회할 학번의 점수 탐색
     for (int i = 0; i < n; i++) {
         if (sdata[i][0] == sid) {
             jumsu = sdata[i][1];  // 🟨 빈칸 정답
@@ -446,6 +482,7 @@ static int find_rank(int[][] sdata, int n, int sid)
         return -1;
     }
 
+    // 점수가 더 높은 학생 수만큼 등수 증가
     for (int i = 0; i < n; i++) {
         if (sdata[i][1] > jumsu) {  // 🟨 빈칸 정답
             rank++;
@@ -480,6 +517,7 @@ if (dab == (k + 10) * (k + 2)) {  // 🟨 빈칸 정답
 ```java
 tryCount++;   // try는 Java 예약어라 변수 이름으로 쓸 수 없음
 
+// 시도 횟수가 남았으면 다시 입력 안내
 if (tryCount < 2) {
     System.out.println("Try Again!!");
 } else {
@@ -611,6 +649,7 @@ flowchart TD
 import java.util.Scanner;
 
 public class Main {
+    // 입력한 정수 중 0이 아닌 값의 곱 출력
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int n, i, x;
@@ -627,15 +666,18 @@ public class Main {
 
         System.out.printf("%d개의 정수 입력: ", n);
 
+        // 정수를 하나씩 읽어 처리
         for (i = 0; i < n; i++) {
             x = sc.nextInt();
 
+            // 0이 아닌 값만 곱함
             if (x != 0) {
                 mult *= x;       // 🟨 mult = mult * x
                 allzero = 0;
             }
         }
 
+        // 모두 0이면 결과를 0으로 처리
         if (allzero == 1) {
             mult = 0;
         }

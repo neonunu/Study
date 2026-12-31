@@ -40,7 +40,11 @@ flowchart TD
 
 ## 1. 분할정복(Divide and Conquer)
 
-분할정복은 큰 문제를 한 번에 해결하지 않고, 해결 가능한 크기의 부분 문제로 나누어 처리하는 방법입니다.
+> **쉬운 정의:** 큰 문제를 작게 쪼개 각각 풀고 합치는 방법
+
+**왜 필요한가**: 문제 크기를 줄여 같은 방식으로 반복 처리 가능
+
+**분할정복**: 큰 문제를 한 번에 해결하지 않고, 해결 가능한 크기의 부분 문제로 나누어 처리하는 방법
 
 ### 처리 구조
 
@@ -54,11 +58,12 @@ flowchart LR
     E -->|Combine| F
 ```
 
-1. **분할(Divide)**: 문제를 더 작은 부분 문제로 나눕니다.
-2. **정복(Conquer)**: 각 부분 문제를 해결합니다.
-3. **결합(Combine)**: 부분 문제의 결과를 합쳐 원래 문제의 답을 만듭니다.
+1. **분할(Divide)**: 문제를 더 작은 부분 문제로 분리
+2. **정복(Conquer)**: 각 부분 문제 해결
+3. **결합(Combine)**: 부분 문제의 결과를 합쳐 원래 문제의 답 구성
 
-분할 과정은 큰 문제에서 작은 문제로 내려가는 하향식(top-down)이고, 결과를 결합하는 과정은 작은 문제에서 큰 문제로 올라가는 상향식(bottom-up)입니다. 같은 구조가 반복되므로 재귀 함수와 함께 자주 사용됩니다.
+- 분할은 큰 문제에서 작은 문제로 내려가는 하향식(top-down), 결합은 작은 문제에서 큰 문제로 올라가는 상향식(bottom-up)
+- 같은 구조가 반복되므로 재귀 함수와 함께 자주 사용
 
 ### 일반 형태
 
@@ -74,15 +79,19 @@ solve(problem):
 
 ### 핵심 확인 사항
 
-- 부분 문제의 크기가 원래 문제보다 작아야 합니다.
-- 재귀가 끝나는 종료 조건이 반드시 있어야 합니다.
-- 부분 문제의 결과를 최종 답으로 결합하는 방법이 정의되어야 합니다.
+- 부분 문제의 크기가 원래 문제보다 작아야 함
+- 재귀가 끝나는 종료 조건 필수
+- 부분 문제의 결과를 최종 답으로 결합하는 방법 정의 필요
 
 ---
 
 ## 2. 함수로 문제 분해하기
 
-학생 성적 문제는 기능별로 함수를 분리해 해결할 수 있습니다.
+> **쉬운 정의:** 하는 일마다 함수를 따로 만드는 것
+
+**왜 필요한가**: 기능별로 따로 작성·확인·수정 가능
+
+학생 성적 문제: 기능별 함수 분리로 해결
 
 ```mermaid
 flowchart TD
@@ -100,13 +109,13 @@ flowchart TD
 | `find_max` | 학생 자료, 학생 수 | 현재 최댓값보다 큰 점수를 찾아 갱신 | 최고점 |
 | `find_rank` | 학생 자료, 학생 수, 학번 | 대상보다 점수가 높은 학생 수를 계산 | 등수 |
 
-등수는 다음 식으로 계산할 수 있습니다.
+등수 계산식:
 
 ```text
 등수 = 대상 학생보다 점수가 높은 학생 수 + 1
 ```
 
-이 방식에서는 같은 점수를 받은 학생이 같은 등수가 됩니다.
+같은 점수를 받은 학생은 같은 등수
 
 ### 실습 코드: 학생 성적 함수 구현 — Brute Force · Linear
 
@@ -155,6 +164,7 @@ import java.util.Scanner;
 public class Main {
     static final int MAX_STUDENTS = 100;
 
+    // 학생 성적의 평균 계산
     static double find_avg(int[][] scores, int n) {
         int sum = 0;
 
@@ -165,6 +175,7 @@ public class Main {
         return (double) sum / n;
     }
 
+    // 학생 성적 중 최고점 탐색
     static int find_max(int[][] scores, int n) {
         int max_score = scores[0][1];
 
@@ -177,9 +188,11 @@ public class Main {
         return max_score;
     }
 
+    // 해당 학번의 등수 계산 (없으면 -1)
     static int find_rank(int[][] scores, int n, int student_id) {
         int target_score = -1;
 
+        // 조회할 학번의 점수 탐색
         for (int i = 0; i < n; i++) {
             if (scores[i][0] == student_id) {
                 target_score = scores[i][1];
@@ -187,11 +200,13 @@ public class Main {
             }
         }
 
+        // 학번이 없으면 -1 반환
         if (target_score < 0) {
             return -1;
         }
 
         int rank = 1;
+        // 점수가 더 높은 학생 수만큼 등수 증가
         for (int i = 0; i < n; i++) {
             if (scores[i][1] > target_score) {
                 rank++;
@@ -210,6 +225,7 @@ public class Main {
         return sc.nextInt();
     }
 
+    // 성적을 입력받아 평균·최고점·등수 출력
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int[][] scores = new int[MAX_STUDENTS][2];
@@ -224,6 +240,7 @@ public class Main {
 
         System.out.println("학번과 성적을 입력하세요.");
         String score_error = "학번과 0-100 사이의 성적을 입력하세요.";
+        // 학번과 성적을 한 명씩 입력
         for (int i = 0; i < n; i++) {
             scores[i][0] = read_int(sc, score_error);
             scores[i][1] = read_int(sc, score_error);
@@ -253,7 +270,11 @@ public class Main {
 
 ## 3. 그리디(Greedy) 알고리즘
 
-그리디 알고리즘은 목표에 가까워지도록 현재 상태에서 가장 좋아 보이는 선택을 반복합니다.
+> **쉬운 정의:** 지금 가장 좋아 보이는 것을 고르는 방법
+
+**왜 필요한가**: 매 단계의 선택만으로 빠르게 답 구성
+
+**그리디 알고리즘**: 목표에 가까워지도록 현재 상태에서 가장 좋아 보이는 선택을 반복하는 방법
 
 ```mermaid
 flowchart TD
@@ -264,16 +285,23 @@ flowchart TD
     D -- 예 --> E[결과 반환]
 ```
 
-그리디 알고리즘의 선택은 일반적으로 나중에 취소하지 않습니다. 따라서 현재의 최선 선택이 전체 문제의 최적해로 이어진다는 성질이 있는 문제에서 사용해야 합니다.
+- 한 번 한 선택은 일반적으로 취소하지 않음
+- 현재의 최선 선택이 전체 문제의 최적해로 이어지는 성질이 있는 문제에서만 사용
 
 ### 확인해야 할 성질
 
-- **그리디 선택 속성**: 현재의 최선 선택을 포함하는 최적해가 존재해야 합니다.
-- **최적 부분 구조**: 전체 문제의 최적해가 부분 문제의 최적해로 구성되어야 합니다.
+- **그리디 선택 속성**: 현재의 최선 선택을 포함하는 최적해가 존재해야 함
+- **최적 부분 구조**: 전체 문제의 최적해가 부분 문제의 최적해로 구성되어야 함
+
+**주의점**: 그리디 선택 속성이 없는 문제에서는 오답 가능
 
 ---
 
 ## 4. 신장 트리와 최소 비용 신장 트리
+
+> **쉬운 정의:** 모든 정점을 최소한의 선으로 이은 것, 그중 비용 합이 가장 작은 것
+
+**왜 필요한가**: 도로·통신망처럼 모든 지점을 최소 비용으로 연결해야 하는 문제 해결
 
 ### 4.1 기본 용어
 
@@ -285,15 +313,15 @@ flowchart TD
 
 ### 4.2 신장 트리(Spanning Tree)
 
-신장 트리는 연결 그래프의 모든 정점을 포함하면서 사이클이 없는 부분 그래프입니다.
+**신장 트리**: 연결 그래프의 모든 정점을 포함하면서 사이클이 없는 부분 그래프
 
 정점이 `n`개인 신장 트리의 특징:
 
-- 모든 정점을 연결합니다.
-- 사이클이 없습니다.
-- 간선의 수는 정확히 `n - 1`개입니다.
-- 간선 하나를 제거하면 그래프가 끊어집니다.
-- 새로운 간선 하나를 추가하면 사이클이 생깁니다.
+- 모든 정점 연결
+- 사이클 없음
+- 간선의 수는 정확히 `n - 1`개
+- 간선 하나를 제거하면 그래프가 끊어짐
+- 새 간선 하나를 추가하면 사이클 발생
 
 ```mermaid
 flowchart LR
@@ -307,19 +335,23 @@ flowchart LR
 
 ### 4.3 최소 비용 신장 트리(Minimum Spanning Tree, MST)
 
-하나의 그래프에는 여러 신장 트리가 존재할 수 있습니다. 이 가운데 선택한 간선의 가중치 합이 가장 작은 신장 트리를 최소 비용 신장 트리라고 합니다.
+**최소 비용 신장 트리**: 한 그래프의 여러 신장 트리 가운데 선택한 간선의 가중치 합이 가장 작은 신장 트리
 
-최소 비용 신장 트리는 다음과 같은 문제에 활용됩니다.
+최소 비용 신장 트리의 활용 문제:
 
 - 여러 도시를 최소 도로 비용으로 연결하기
 - 컴퓨터나 기지국을 최소 케이블 길이로 연결하기
 - 전력망·통신망의 최소 설치 비용 구하기
 
+**주의점**: 연결 그래프가 아니면 신장 트리가 없음
+
 ---
 
 ## 5. Kruskal 알고리즘 — Greedy Method · Network
 
-Kruskal 알고리즘은 간선을 가중치 오름차순으로 확인하면서 사이클을 만들지 않는 간선만 선택하는 그리디 알고리즘입니다.
+**왜 필요한가**: 모든 신장 트리를 비교하지 않고 최소 비용 연결 구성
+
+**Kruskal 알고리즘**: 간선을 가중치 오름차순으로 확인하면서 사이클을 만들지 않는 간선만 선택하는 그리디 알고리즘
 
 ### 알고리즘 구조
 
@@ -335,11 +367,11 @@ flowchart TD
     F -- 예 --> G[최소 비용 신장 트리 완성]
 ```
 
-사이클 여부는 서로소 집합(Disjoint Set 또는 Union-Find) 자료구조로 효율적으로 확인할 수 있습니다.
+사이클 여부는 서로소 집합(Disjoint Set 또는 Union-Find) 자료구조로 효율적으로 확인 가능
 
-- `find(x)`: 정점 `x`가 속한 집합의 대표 정점을 찾습니다.
-- `union(a, b)`: 서로 다른 두 집합을 하나로 합칩니다.
-- 두 정점의 대표가 같으면 이미 연결되어 있으므로, 그 사이의 간선을 추가하면 사이클이 생깁니다.
+- `find(x)`: 정점 `x`가 속한 집합의 대표 정점 탐색
+- `union(a, b)`: 서로 다른 두 집합을 하나로 병합
+- 두 정점의 대표가 같으면 이미 연결된 상태 → 그 사이의 간선을 추가하면 사이클 발생
 
 ### 강의 예제 그래프
 
@@ -357,7 +389,7 @@ graph LR
     V5 ---|33| V6
 ```
 
-간선을 오름차순으로 검사하면 다음과 같이 처리됩니다.
+간선을 오름차순으로 검사하는 처리 과정:
 
 | 검사 순서 | 간선 | 가중치 | 처리 | 이유 |
 |---:|---|---:|---|---|
@@ -384,7 +416,7 @@ graph LR
 총비용 = 5 + 6 + 11 + 16 + 18 = 56
 ```
 
-정점은 6개이고 선택된 간선은 `6 - 1 = 5`개이므로 신장 트리의 조건을 만족합니다.
+정점 6개, 선택된 간선 `6 - 1 = 5`개 → 신장 트리 조건 만족
 
 ### Union-Find 구현 — Hierarchical
 
@@ -406,6 +438,7 @@ static void init_set(int n) {
 
 // 대표 찾기 + 경로 압축(지나온 정점을 대표에 바로 연결)
 static int find_set(int x) {
+    // 대표가 아니면 재귀로 대표를 찾아 바로 연결
     if (parent[x] != x) parent[x] = find_set(parent[x]);
     return parent[x];
 }
@@ -413,6 +446,7 @@ static int find_set(int x) {
 // 두 집합 합치기: 이미 같은 집합이면 0(사이클), 합쳤으면 1
 static int union_set(int a, int b) {
     int ra = find_set(a), rb = find_set(b);
+    // 대표가 같으면 사이클이므로 합치지 않음
     if (ra == rb) return 0;
     parent[rb] = ra;
     return 1;
@@ -476,6 +510,7 @@ public class Main {
     static int[] parent = new int[VERTEX_COUNT + 1];
     static int[] tree_rank = new int[VERTEX_COUNT + 1];
 
+    // 정점이 속한 집합의 대표 탐색 (경로 압축)
     static int find_root(int vertex) {
         if (parent[vertex] != vertex) {
             parent[vertex] = find_root(parent[vertex]);
@@ -483,6 +518,7 @@ public class Main {
         return parent[vertex];
     }
 
+    // rank를 기준으로 두 집합 병합
     static void union_sets(int a, int b) {
         a = find_root(a);
         b = find_root(b);
@@ -501,6 +537,7 @@ public class Main {
         }
     }
 
+    // Kruskal로 최소 비용 신장 트리 구성
     public static void main(String[] args) {
         Edge[] edges = {
             new Edge(1, 2, 16), new Edge(1, 6, 21), new Edge(1, 5, 19),
@@ -521,11 +558,13 @@ public class Main {
 
         System.out.println("선택된 간선:");
 
+        // 가벼운 간선부터 n-1개를 고를 때까지 반복
         for (int i = 0;
              i < edges.length && selected_count < VERTEX_COUNT - 1;
              i++) {
             Edge edge = edges[i];
 
+            // 두 정점이 이미 연결되어 있으면 제외
             if (find_root(edge.from()) == find_root(edge.to())) {
                 System.out.printf("제외: %d - %d (가중치 %d, 사이클 발생)%n",
                         edge.from(), edge.to(), edge.weight());
@@ -539,6 +578,7 @@ public class Main {
                     edge.from(), edge.to(), edge.weight());
         }
 
+        // 간선이 부족하면 신장 트리를 만들 수 없음
         if (selected_count != VERTEX_COUNT - 1) {
             System.err.println("모든 정점을 연결할 수 없습니다.");
             System.exit(1);
@@ -549,11 +589,17 @@ public class Main {
 }
 ```
 
+**주의점**: 간선을 정렬하지 않거나 사이클 검사를 빠뜨리면 결과가 틀림
+
 ---
 
 ## 6. 그리디 거스름돈 — Greedy Method · Linear
 
-500원, 100원, 50원, 10원 동전으로 거스름돈을 줄 때는 남은 금액을 넘지 않는 가장 큰 동전을 반복해서 선택합니다.
+> **쉬운 정의:** 큰 동전부터 최대한 많이 쓰는 방법
+
+**왜 필요한가**: 동전 조합을 전부 시도하지 않고 개수를 계산
+
+500원, 100원, 50원, 10원 동전 거스름돈: 남은 금액을 넘지 않는 가장 큰 동전을 반복 선택
 
 ```mermaid
 flowchart TD
@@ -582,7 +628,8 @@ flowchart TD
 | 10원 | 1개 |
 | **합계** | **6개** |
 
-이 동전 체계에서는 그리디 방식으로 최소 동전 수를 구할 수 있습니다. 하지만 임의의 동전 체계에서 항상 최적해가 나오는 것은 아닙니다. 예를 들어 동전이 1원, 3원, 4원이고 금액이 6원이면 그리디 결과는 `4 + 1 + 1`이지만 최적해는 `3 + 3`입니다.
+- 이 동전 체계에서는 그리디 방식으로 최소 동전 수 계산 가능
+- 임의의 동전 체계에서는 최적해 보장 없음: 동전 1원·3원·4원, 금액 6원 → 그리디 `4 + 1 + 1`, 최적해 `3 + 3`
 
 ### 실습 코드: 그리디 거스름돈 — Greedy Method · Linear
 
@@ -615,10 +662,12 @@ flowchart TD
 import java.util.Scanner;
 
 public class Main {
+    // 큰 동전부터 사용해 동전 개수 계산
     static int how_many(int change) {
         final int[] coins = {500, 100, 50, 10};
         int total_count = 0;
 
+        // 동전 종류를 큰 금액부터 처리
         for (int i = 0; i < coins.length; i++) {
             int quantity = change / coins[i];
             change %= coins[i];
@@ -633,6 +682,7 @@ public class Main {
         return total_count;
     }
 
+    // 거스름돈을 입력받아 동전 수 출력
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -654,7 +704,9 @@ public class Main {
 
 ## 7. 백트래킹(Backtracking)
 
-백트래킹은 가능한 선택을 하나씩 시도하다가 더 진행할 수 없으면 직전 선택을 취소하고 이전 상태로 돌아가 다른 선택을 탐색하는 방법입니다.
+**왜 필요한가**: 답이 될 수 없는 길을 일찍 버려 탐색량 감소
+
+**백트래킹**: 가능한 선택을 하나씩 시도하다가 더 진행할 수 없으면 직전 선택을 취소하고 이전 상태로 돌아가 다른 선택을 탐색하는 방법
 
 > 가 보고, 막히면 되돌아온다.
 
@@ -687,9 +739,9 @@ flowchart LR
     E --> A
 ```
 
-- `push`: 새 선택 또는 이동 위치를 스택 위에 저장합니다.
-- `pop`: 가장 최근 선택을 스택에서 제거하고 취소합니다.
-- LIFO: 가장 나중에 저장한 선택을 가장 먼저 되돌립니다.
+- `push`: 새 선택 또는 이동 위치를 스택 위에 저장
+- `pop`: 가장 최근 선택을 스택에서 제거하고 취소
+- LIFO: 가장 나중에 저장한 선택을 가장 먼저 되돌림
 
 ### 미로 예제 — Backtracking · Network
 
@@ -706,7 +758,7 @@ S . # .
 - `G`: 도착점 `(3, 3)`
 - 탐색 순서: 오른쪽 → 아래 → 왼쪽 → 위
 
-처음 `(0, 0)`에서 오른쪽 `(0, 1)`로 이동하면 막다른 길입니다. `(0, 1)`을 스택에서 꺼내고 `(0, 0)`으로 돌아간 뒤 아래쪽을 탐색합니다.
+처음 `(0, 0)`에서 오른쪽 `(0, 1)`로 이동 → 막다른 길 → `(0, 1)`을 스택에서 꺼내 `(0, 0)`으로 복귀한 뒤 아래쪽 탐색
 
 ```mermaid
 flowchart LR
@@ -726,7 +778,7 @@ flowchart LR
 (0,0) → (1,0) → (2,0) → (3,0) → (3,1) → (3,2) → (3,3)
 ```
 
-백트래킹은 미로 찾기 외에도 N-Queen, 스도쿠, 일정 조합 탐색처럼 여러 후보 중 조건을 만족하는 해를 찾는 문제에 사용할 수 있습니다.
+백트래킹 활용: 미로 찾기 외에 N-Queen, 스도쿠, 일정 조합 탐색처럼 여러 후보 중 조건을 만족하는 해를 찾는 문제
 
 ### 가지치기 (Pruning)
 
@@ -791,6 +843,7 @@ public class Main {
     static final int[][] DIRECTIONS = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
     static final String[] DIRECTION_NAMES = {"오른쪽", "아래", "왼쪽", "위"};
 
+    // 좌표를 "(행, 열)" 문자열로 변환
     static String position(int row, int col) {
         return "(" + row + ", " + col + ")";
     }
@@ -806,12 +859,14 @@ public class Main {
         visited[0][0] = true;
         System.out.println("push " + position(0, 0) + ": 탐색 시작");
 
+        // 스택이 빌 때까지 현재 위치에서 탐색
         while (!stack.isEmpty()) {
             int[] top = stack.get(stack.size() - 1);
             int row = top[0];
             int col = top[1];
             int next = top[2];
 
+            // 도착점이면 스택의 경로 반환
             if (row == size - 1 && col == size - 1) {
                 List<String> path = new ArrayList<>();
                 for (int[] cell : stack) {
@@ -820,6 +875,7 @@ public class Main {
                 return path;
             }
 
+            // 모든 방향을 확인했으면 되돌아감
             if (next >= DIRECTIONS.length) {
                 stack.remove(stack.size() - 1);
                 System.out.println("pop  " + position(row, col) + ": 막다른 길");
@@ -834,6 +890,7 @@ public class Main {
             boolean isInside = 0 <= nextRow && nextRow < size
                     && 0 <= nextCol && nextCol < size;
 
+            // 갈 수 있는 새 칸이면 push
             if (isInside && maze[nextRow][nextCol] == 0 && !visited[nextRow][nextCol]) {
                 visited[nextRow][nextCol] = true;
                 stack.add(new int[] {nextRow, nextCol, 0});
@@ -845,6 +902,7 @@ public class Main {
         return null;
     }
 
+    // 미로를 탐색해 최종 경로 출력
     public static void main(String[] args) {
         List<String> path = findPath(MAZE);
 
@@ -861,7 +919,11 @@ public class Main {
 
 ## 8. 가장 가까운 배수 찾기
 
-숫자 `number`를 `m`으로 나눈 나머지를 `r`이라고 하면 가까운 두 배수는 다음과 같습니다.
+> **쉬운 정의:** 나머지를 보고 아래 배수와 위 배수 중 가까운 쪽을 고르는 방법
+
+**왜 필요한가**: 배수를 하나씩 세지 않고 나머지 한 번으로 계산
+
+숫자 `number`를 `m`으로 나눈 나머지가 `r`일 때 가까운 두 배수:
 
 ```text
 아래쪽 배수 = number - r
@@ -878,7 +940,7 @@ flowchart TD
     E -- 아니요 --> G[number + m-r 선택]
 ```
 
-두 배수까지의 거리가 같을 때는 강의 예제와 같이 위쪽 배수를 선택합니다.
+두 배수까지의 거리가 같으면 강의 예제와 같이 위쪽 배수 선택
 
 ### 실습 코드: 가장 가까운 배수 찾기
 
@@ -911,6 +973,7 @@ call_number가 이미 m의 배수이면 입력값을 그대로 출력한다.
 import java.util.Scanner;
 
 public class Main {
+    // 가장 가까운 m의 배수 계산
     static int nearest_multiple(int call_number, int m) {
         int r = call_number % m;
 
@@ -918,6 +981,7 @@ public class Main {
             return call_number;
         }
 
+        // 아래쪽 배수가 더 가까운 경우
         if (r < m - r) {
             return call_number - r;
         }
@@ -925,6 +989,7 @@ public class Main {
         return call_number + (m - r);
     }
 
+    // 숫자를 5번 입력받아 가까운 배수 출력
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int call_number;
@@ -956,11 +1021,13 @@ public class Main {
 }
 ```
 
+**주의점**: 거리가 같을 때의 선택 기준을 정해 둘 것
+
 ---
 
 ## 실행 방법
 
-Java 코드는 원하는 코드 블록을 `Main.java` 파일로 저장한 뒤 다음과 같이 실행합니다.
+Java: 원하는 코드 블록을 `Main.java` 파일로 저장한 뒤 실행
 
 ```bash
 javac -encoding utf8 Main.java

@@ -18,6 +18,8 @@
 
 ## 2. 다익스트라 알고리즘 — Greedy Method · Network
 
+**왜 필요한가**: 간선마다 비용이 다를 때 최소 비용 경로 계산
+
 ### 2.1 개념
 
 > **쉬운 정의:** 출발점에서 가장 가까운 곳부터 하나씩 "거리 확정" 도장을 찍고, 방금 확정한 곳을 거쳐 가면 더 가까워지는 곳이 있는지 고쳐 나가는 방법
@@ -57,6 +59,7 @@ public class Main {
     static final int V = 6;
     static final int INF = 1000000000;
 
+    // 시작 정점에서 모든 정점까지의 최단 거리 계산
     public static void main(String[] args) {
         // 정점 1~6 → 인덱스 0~5, 0은 간선 없음
         int[][] g = {
@@ -69,6 +72,7 @@ public class Main {
         };
         int[] dist = new int[V];
         boolean[] done = new boolean[V];
+        // 모든 거리를 무한대로 초기화
         for (int i = 0; i < V; i++) dist[i] = INF;
         dist[0] = 0;
 
@@ -134,6 +138,8 @@ public class Main {
 
 ## 3. 유니온 파인드 — Hierarchical
 
+**왜 필요한가**: 두 원소가 같은 그룹인지 빠르게 확인
+
 ### 3.1 개념
 
 > **쉬운 정의:** 원소마다 "우리 팀 대표"를 적어 두고, 두 원소의 대표가 같으면 같은 팀, 다르면 두 팀을 하나로 합치는 자료구조
@@ -168,6 +174,7 @@ public class Main {
 
     // 대표 찾기 + 경로 압축
     static int find_set(int x) {
+        // 대표가 아니면 위로 올라가며 대표를 바로 연결
         if (parent[x] != x) parent[x] = find_set(parent[x]);
         return parent[x];
     }
@@ -175,6 +182,7 @@ public class Main {
     // 합치기: 이미 같은 그룹이면 0, 합쳤으면 1
     static int union_set(int a, int b) {
         int ra = find_set(a), rb = find_set(b);
+        // 이미 같은 그룹이면 합치지 않음
         if (ra == rb) return 0;
         // 작은 그룹을 큰 그룹 밑에 붙임
         if (size_[ra] < size_[rb]) { int t = ra; ra = rb; rb = t; }
@@ -183,6 +191,7 @@ public class Main {
         return 1;
     }
 
+    // 원소를 합친 뒤 그룹 정보 출력
     public static void main(String[] args) {
         // 처음에는 모두 자기 자신이 대표, 크기 1
         for (int i = 0; i < N; i++) { parent[i] = i; size_[i] = 1; }
@@ -262,6 +271,7 @@ import java.io.*;
 import java.util.*;
 
 public class Main {
+    // 우선순위 큐로 다익스트라 실행
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         StringTokenizer st = new StringTokenizer(br.readLine());
@@ -287,6 +297,7 @@ public class Main {
         PriorityQueue<int[]> pq = new PriorityQueue<>((x, y) -> Integer.compare(x[1], y[1]));
         pq.offer(new int[]{start, 0});
 
+        // 거리가 가장 짧은 정점부터 처리
         while (!pq.isEmpty()) {
             int[] cur = pq.poll();
             int u = cur[0];
@@ -295,6 +306,7 @@ public class Main {
             // 이웃 정점 완화
             for (int[] next : graph.get(u)) {
                 int nd = dist[u] + next[1];
+                // 더 짧은 길을 찾으면 거리 갱신 후 큐에 추가
                 if (nd < dist[next[0]]) {
                     dist[next[0]] = nd;
                     pq.offer(new int[]{next[0], nd});
@@ -303,6 +315,7 @@ public class Main {
         }
 
         StringBuilder sb = new StringBuilder();
+        // 도달하지 못한 정점은 INF 출력
         for (int i = 1; i <= v; i++) {
             sb.append(dist[i] == Integer.MAX_VALUE ? "INF" : String.valueOf(dist[i])).append('\n');
         }
@@ -353,10 +366,12 @@ public class Main {
 
     // 대표 찾기 + 경로 압축
     static int find(int x) {
+        // 부모를 따라가며 경로 압축
         if (parent[x] != x) parent[x] = find(parent[x]);
         return parent[x];
     }
 
+    // 간선을 합쳐 연결 요소 개수 출력
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         StringTokenizer st = new StringTokenizer(br.readLine());
@@ -371,6 +386,7 @@ public class Main {
             st = new StringTokenizer(br.readLine());
             int ra = find(Integer.parseInt(st.nextToken()));
             int rb = find(Integer.parseInt(st.nextToken()));
+            // 서로 다른 그룹일 때만 합침
             if (ra != rb) {
                 parent[rb] = ra;
                 groups--;
@@ -423,10 +439,12 @@ public class Main {
 
     // 대표 찾기 + 경로 압축
     static int find(int x) {
+        // 부모를 따라가며 경로 압축
         if (parent[x] != x) parent[x] = find(parent[x]);
         return parent[x];
     }
 
+    // Kruskal로 최소 연결 비용 계산
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         StringTokenizer st = new StringTokenizer(br.readLine());
@@ -447,9 +465,11 @@ public class Main {
         // 가벼운 간선부터: 사이클이 생기지 않으면 선택
         for (int[] ed : edges) {
             int ra = find(ed[0]), rb = find(ed[1]);
+            // 같은 그룹이면 사이클이므로 제외
             if (ra == rb) continue;
             parent[rb] = ra;
             total += ed[2];
+            // 간선 n-1개를 골랐으면 종료
             if (++picked == n - 1) break;
         }
         System.out.println(total);

@@ -36,6 +36,8 @@
 
 ## 2. 상태 전이도 기반 정수 계산기
 
+> **쉬운 정의:** 지금 상태와 들어온 문자에 따라 다음 행동을 정하는 그림
+
 ### 2.1 개념
 
 **STD(State Transition Diagram)**: 입력에 따라 상태가 바뀌는 과정을 그림으로 표현한 알고리즘 설계 도구
@@ -95,6 +97,7 @@ public class Main {
     static final int STAGE2 = 1;    // 상태 2: 두 번째 피연산자 입력 중
     static final int STAGE3 = 2;    // 상태 3: 결과 출력 완료
 
+    // 계산기 시작·종료 안내와 실행
     public static void main(String[] args) throws IOException
     {
         System.out.println("계산기 프로그램을 시작합니다.");
@@ -180,6 +183,7 @@ public class Main {
 ### 2.7 보조 함수
 
 ```java
+// 연산자에 따라 사칙연산 수행
 static int int_operation(char op, int op1, int op2)
 {
     int result = 0;                             // 연산 결과를 담을 변수 (Java는 초기화 필수)
@@ -192,6 +196,7 @@ static int int_operation(char op, int op1, int op2)
     return result;
 }
 
+// 숫자 문자를 현재 피연산자에 이어 붙임
 static int get_int(int current_operand, char c)
 {
     int new_value = c - '0';      // 문자를 숫자로 변환 ('7' - '0' == 7)
@@ -200,12 +205,14 @@ static int get_int(int current_operand, char c)
     return current_operand;
 }
 
+// 사칙연산자인지 판별
 static boolean is_operator(char c)
 {
     if (c == '+' || c == '-' || c == '*' || c == '/') return true;   // 사칙연산자 중 하나이면 참
     else return false;
 }
 
+// 숫자 문자인지 판별
 static boolean is_digit(char c)
 {
     if (c >= '0' && c <= '9') return true;   // 문자 '0'~'9' 범위이면 참
@@ -277,6 +284,8 @@ static boolean is_digit(char c)
 
 ## 3. 스택 — Linear
 
+**왜 필요한가**: 가장 최근 것부터 처리해야 하는 작업(괄호, 되돌리기)에 필요
+
 ### 3.1 개념
 
 **스택(Stack)**: 한쪽 끝(`top`)에서만 삽입과 삭제가 일어나는 선형 리스트
@@ -305,12 +314,14 @@ static int top = -1;                        // 가장 위 원소의 인덱스 (�
 static boolean is_empty() { return top == -1; }        // 비었는지 검사
 static boolean is_full()  { return top == MAX - 1; }   // 가득 찼는지 검사
 
+// 스택에 데이터 삽입
 static void add_stack(int data)
 {
     if (is_full()) { System.out.println("stack full"); return; }   // 가득 찼으면 삽입 거부 (배열 범위 초과 방지)
     stack[++top] = data;                                           // top을 올린 뒤 그 자리에 저장
 }
 
+// 스택에서 데이터를 꺼내 반환
 static int delete_stack()
 {
     if (is_empty()) { System.out.println("stack empty"); return -1; }  // 비었으면 삭제 거부 (빈 스택 접근 방지)
@@ -332,6 +343,7 @@ static int check_brackets(String s) {
     char[] st = new char[100];
     int top = -1;
 
+    // 문자를 하나씩 확인
     for (int i = 0; i < s.length(); i++) {
         char c = s.charAt(i);
         // 여는 괄호는 push
@@ -367,6 +379,10 @@ static int check_brackets(String s) {
 ---
 
 ## 4. 중위표기식의 후위표기식 변환 — Linear
+
+> **쉬운 정의:** 연산자를 피연산자 뒤로 옮겨 적는 것
+
+**왜 필요한가**: 괄호와 우선순위 없이 순서대로 계산 가능
 
 ### 4.1 개념
 
@@ -485,9 +501,15 @@ static String to_postfix(String infix)      // infix: 입력 중위표기식, �
 - `stack_c`, `top_c`, `push_c`, `pop_c`: 문자(`char`)용 스택. 3.3의 `int` 스택(`stack`, `top`)과 구조는 같고 변수만 분리
 - 피연산자는 한 자리 숫자 가정
 
+**주의점**: 같은 우선순위의 연산자는 먼저 온 것부터 처리
+
 ---
 
 ## 5. 후위표기식 계산 — Linear
+
+> **쉬운 정의:** 숫자는 쌓고, 연산자를 만나면 두 개를 꺼내 계산
+
+**왜 필요한가**: 한 번 훑어 식의 값 계산
 
 ### 5.1 알고리즘
 
@@ -504,6 +526,7 @@ static String to_postfix(String infix)      // infix: 입력 중위표기식, �
 ### 5.2 `cal()` 구현
 
 ```java
+// 후위표기식을 스택으로 계산
 static int cal()
 {
     char symbol;                // 후위표기식에서 현재 읽은 기호
@@ -576,9 +599,15 @@ static int cal()
 - `top`은 해당 `symbol` 처리 직후의 값 (빈 스택 = `-1`)
 - `delete_stack()` 괄호 안 숫자는 꺼낸 순서 (`op2`, `op1`)
 
+**주의점**: 뺄셈·나눗셈은 꺼낸 순서에 주의 (나중에 꺼낸 값이 왼쪽)
+
 ---
 
 ## 6. 회문 판별 — Linear
+
+> **쉬운 정의:** 앞으로 읽어도 뒤로 읽어도 같은지 확인
+
+**왜 필요한가**: 양 끝 비교와 스택의 뒤집기 성질 연습
 
 ### 6.1 개념
 
@@ -599,6 +628,7 @@ k=2: [2] t ↔ [4] t
 ### 6.2 배열 인덱스 방식 (`pal_basic.c` 참고) — Brute Force · Linear
 
 ```java
+// 양 끝 문자를 비교해 회문 판별
 static int palindrome_check(String cword)
 {
     int slen, k;                // slen: 단어 길이, k: 앞쪽에서 비교할 위치
@@ -620,6 +650,7 @@ static int palindrome_check(String cword)
 **원리**: 각 문자를 모두 스택에 넣고 빼면, LIFO 특성에 의해 역순으로 나옴. 역순 문자열과 원래 단어를 비교
 
 ```java
+// 스택으로 뒤집은 순서와 비교해 회문 판별
 static int palindrome_stack(String word)
 {
     int i, slen, p = 1;         // i: 반복 인덱스, slen: 단어 길이, p: 회문 여부 (1 = 회문, 0 = 아님)
@@ -652,9 +683,13 @@ static int palindrome_stack(String word)
 
 - 스택 방식은 전체 길이를 비교(`slen`회). 인덱스 방식은 절반(`slen/2`회)
 
+**주의점**: 공백·대소문자 처리 기준을 정해 둘 것
+
 ---
 
 ## 7. 그래프 탐색 DFS — Backtracking · Network
+
+**왜 필요한가**: 모든 정점을 빠짐없이 방문, 경로 존재 확인
 
 ### 7.1 개념
 
@@ -706,6 +741,7 @@ static int[] already_visited = new int[MAX_V];      // 방문 여부 (0 = 미방
 ### 7.3 재귀 버전
 
 ```java
+// 재귀를 이용한 깊이 우선 탐색
 static void dfs(int s)
 {
     Vertex v;                               // 인접 리스트를 따라 이동할 참조
@@ -722,6 +758,7 @@ static void dfs(int s)
 반복문으로 스택의 활용이 드러나는 구현
 
 ```java
+// 스택을 이용한 깊이 우선 탐색
 static void dfs_stack(int s)
 {
     Vertex v;                   // 인접 리스트를 따라 이동할 참조

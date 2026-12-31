@@ -79,6 +79,8 @@ graph TD
 
 ## 3. BFS (너비 우선 탐색) — Brute Force · Network
 
+**왜 필요한가**: 가중치 없는 그래프의 최단 경로 확인
+
 ### 3.1 개념
 
 > **쉬운 정의:** 물에 돌을 던졌을 때 물결이 퍼지듯, 시작점에서 1칸 거리의 정점을 모두 방문한 뒤 2칸 거리, 3칸 거리 순서로 넓혀 가는 탐색
@@ -119,6 +121,7 @@ static void bfs(int s, int n) {
         // 아직 방문하지 않은 이웃을 큐 뒤에 추가
         for (Vertex v = graph[cur]; v != null; v = v.link) {
             int next = v.vertex_num;
+            // 처음 만난 정점만 큐에 추가
             if (visited[next] == 0) {
                 visited[next] = 1;            // 넣을 때 방문 표시
                 dist[next] = dist[cur] + 1;
@@ -212,6 +215,7 @@ Queue<Integer> q = new ArrayDeque<>();
 boolean[] visited = new boolean[n];
 visited[s] = true;
 q.offer(s);
+// 큐가 빌 때까지 가까운 정점부터 방문
 while (!q.isEmpty()) {
     int cur = q.poll();
     for (int next : graph.get(cur)) {

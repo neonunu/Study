@@ -29,6 +29,8 @@
 
 ## 3. 계수 정렬 — Space-Time Trade-off · Linear
 
+**왜 필요한가**: 값의 범위가 작을 때 비교 정렬의 `O(n log n)` 한계 극복
+
 ### 3.1 개념과 구현
 
 > **쉬운 정의:** 값마다 몇 번 나왔는지 표에 세어 두고, 작은 값부터 센 개수만큼 다시 써 내려가는 정렬
@@ -37,6 +39,7 @@
 
 ```java
 public class Main {
+    // 계수 정렬로 오름차순 출력
     public static void main(String[] args) {
         int[] a = {4, 2, 2, 8, 3, 3, 1};
         int n = 7, k = 8;
@@ -90,6 +93,8 @@ public class Main {
 
 > **쉬운 정의:** 일의 자리 기준으로 한 번, 십의 자리 기준으로 한 번, 백의 자리 기준으로 한 번… 자리마다 안정 정렬을 반복하면 전체가 정렬되는 방법
 
+**왜 필요한가**: 값의 범위가 커도 자릿수별 안정 정렬로 처리
+
 - **기수 정렬(Radix Sort, LSD 방식)**: 가장 낮은 자리부터 높은 자리 순서로, 각 자리 숫자(0~9)를 키로 안정 계수 정렬을 반복하는 정렬
 
 ```java
@@ -99,6 +104,7 @@ public class Main {
         int[] out = new int[100];
         int[] cnt = new int[10];
         // 자리 숫자별 개수 세기
+        // 각 자리 기준으로 안정 정렬 반복
         for (int i = 0; i < n; i++) cnt[(a[i] / exp) % 10]++;
         // 누적 합: 숫자 d가 끝나는 위치
         for (int d = 1; d < 10; d++) cnt[d] += cnt[d - 1];
@@ -107,6 +113,7 @@ public class Main {
         for (int i = 0; i < n; i++) a[i] = out[i];
     }
 
+    // 기수 정렬 과정을 자릿수별로 출력
     public static void main(String[] args) {
         int[] a = {170, 45, 75, 90, 802, 24, 2, 66};
         int n = 8, max = 802;
@@ -208,6 +215,7 @@ public class Main {
 import java.io.*;
 
 public class Main {
+    // 개수 배열로 많은 수를 정렬해 출력
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         int n = Integer.parseInt(br.readLine().trim());
@@ -253,6 +261,7 @@ YES
 import java.io.*;
 
 public class Main {
+    // 글자별 개수로 애너그램 판별
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         String a = br.readLine().trim();
@@ -301,6 +310,7 @@ import java.io.*;
 import java.util.*;
 
 public class Main {
+    // 개수 배열로 최빈값 계산
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         int n = Integer.parseInt(br.readLine().trim());
@@ -312,6 +322,7 @@ public class Main {
         int best = 0;
         // 작은 값부터: 개수가 더 많을 때만 갱신 (같으면 작은 값 유지)
         for (int i = 1; i <= 8000; i++) {
+            // 개수가 더 많은 값으로 교체
             if (cnt[i] > cnt[best]) best = i;
         }
         System.out.println(best - 4000);

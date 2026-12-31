@@ -30,8 +30,10 @@ n \times (n-1)! & n > 1
 \]
 
 ```java
+// n!을 재귀로 계산
 static long factorial(int n)
 {
+    // 기저 조건: 1 이하이면 1
     if (n <= 1)
         return 1;
 
@@ -62,8 +64,10 @@ a_n = a_{n-1} + d
 \]
 
 ```java
+// 등차수열의 n번째 항 계산
 static long arithmetic(int first, int diff, int n)
 {
+    // 기저 조건: 첫째 항 반환
     if (n == 1)
         return first;
 
@@ -80,8 +84,10 @@ a_n = a_{n-1} \times r
 \]
 
 ```java
+// 등비수열의 n번째 항 계산
 static long geometric(int first, int ratio, int n)
 {
+    // 기저 조건: 첫째 항 반환
     if (n == 1)
         return first;
 
@@ -94,8 +100,10 @@ static long geometric(int first, int ratio, int n)
 강의 예제의 기저값: `fibo(0) = 1`, `fibo(1) = 1`
 
 ```java
+// 피보나치 수열의 n번째 항 계산
 static int fibo(int n)
 {
+    // 기저 조건: n이 0 또는 1
     if (n == 0 || n == 1)
         return 1;
 
@@ -121,8 +129,10 @@ static int fibo(int n)
 3. `B`의 `n-1`개를 `C`로 이동
 
 ```java
+// 원반 n개를 from에서 to로 이동
 static void hanoi(int n, char from, char to, char temp)
 {
+    // 기저 조건: 원반 1개는 바로 이동
     if (n == 1) {
         System.out.println("Move disk from " + from + " to " + to);
         return;
@@ -152,8 +162,10 @@ T(n) = 2T(n-1) + 1 = 2^n - 1
 중위 순회 순서: `왼쪽 서브트리 → 현재 노드 → 오른쪽 서브트리`
 
 ```java
+// BST를 중위 순회해 출력
 static void inorder(TNODETYPE tptr)
 {
+    // 노드가 있을 때만 왼쪽 → 루트 → 오른쪽 방문
     if (tptr != null) {
         inorder(tptr.left);
         System.out.print(tptr.data + " ");
@@ -167,6 +179,10 @@ Stack을 이용한 반복 구현도 가능하지만 별도의 방문 상태 관�
 ---
 
 ## 단계적 개선 기법
+
+> **쉬운 정의:** 큰 일을 말로 먼저 나누고 점점 코드에 가깝게 바꾸는 방법
+
+**왜 필요한가**: 처음부터 코드를 쓸 때 생기는 누락과 혼란 감소
 
 ### 개념
 
@@ -290,13 +306,16 @@ for s = 0 ... n - 2
 ### Java 메서드 구현
 
 ```java
+// 선택 정렬로 오름차순 정렬
 static void selection_sort(int[] list, int n)
 {
     int s, m, j, temp;
 
+    // 정렬되지 않은 구간의 시작 위치를 이동
     for (s = 0; s < n - 1; s++) {
         m = s;
 
+        // 남은 구간에서 최솟값 위치 탐색
         for (j = s + 1; j < n; j++) {
             if (list[j] < list[m])
                 m = j;
@@ -313,6 +332,7 @@ static void selection_sort(int[] list, int n)
 
 ```java
 public class Main {
+    // 배열을 선택 정렬하고 전후 출력
     public static void main(String[] args) {
         int[] list = {40, 30, 80, 70, 100, 10, 90, 20, 170, 60, 80};
         int n = list.length;
@@ -324,6 +344,7 @@ public class Main {
         print_data(list, n);
     }
 
+    // 선택 정렬로 오름차순 정렬
     static void selection_sort(int[] list, int n)
     {
         int s, m, j, temp;
@@ -331,6 +352,7 @@ public class Main {
         for (s = 0; s < n - 1; s++) {
             m = s;
 
+            // 남은 구간에서 최솟값 위치 탐색
             for (j = s + 1; j < n; j++) {
                 if (list[j] < list[m])
                     m = j;
@@ -342,6 +364,7 @@ public class Main {
         }
     }
 
+    // 배열의 인덱스와 값 출력
     static void print_data(int[] list, int n)
     {
         int i;
@@ -383,6 +406,10 @@ public class Main {
 
 ## 배열 삭제를 이용한 k번째 수 찾기 — Brute Force · Linear
 
+> **쉬운 정의:** 최솟값을 `k`번 꺼내면 마지막이 `k`번째 값
+
+**왜 필요한가**: 전체를 정렬하지 않고 `k`번째 값 확인
+
 ### 문제
 
 `n`개의 수에서 k번째로 작은 값 출력
@@ -400,11 +427,13 @@ public class Main {
 삭제 위치 뒤의 값을 한 칸씩 왼쪽으로 이동
 
 ```java
+// k번 칸을 삭제하고 그 값을 반환
 static int delete_data(int[] array, int n, int k)
 {
     int i;
     int deleted = array[k];
 
+    // 삭제한 칸 뒤의 값을 앞으로 이동
     for (i = k + 1; i < n; i++)
         array[i - 1] = array[i];
 
@@ -417,12 +446,14 @@ static int delete_data(int[] array, int n, int k)
 ### `find_min_delete()`
 
 ```java
+// 최솟값을 찾아 삭제한 뒤 반환
 static int find_min_delete(int[] list, int n)
 {
     int i;
     int min_index = 0;
     int min_value;
 
+    // 최솟값의 위치 탐색
     for (i = 1; i < n; i++) {
         if (list[i] < list[min_index])
             min_index = i;
@@ -430,6 +461,7 @@ static int find_min_delete(int[] list, int n)
 
     min_value = list[min_index];
 
+    // 최솟값 뒤의 값을 앞으로 이동
     for (i = min_index + 1; i < n; i++)
         list[i - 1] = list[i];
 
@@ -445,6 +477,7 @@ import java.util.Scanner;
 public class Main {
     static final int DNUM = 100;
 
+    // 최솟값 삭제를 k번 반복해 k번째 값 출력
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int[] data = new int[DNUM];
@@ -455,24 +488,28 @@ public class Main {
         n = sc.nextInt();
         k = sc.nextInt();
 
+        // 입력 범위를 벗어나면 종료
         if (n < 1 || n > DNUM || k < 1 || k > n)
             System.exit(1);
 
         for (i = 0; i < n; i++)
             data[i] = sc.nextInt();
 
+        // 최솟값을 k번 꺼냄
         for (i = 0; i < k; i++)
             answer = find_min_delete(data, n - i);
 
         System.out.println(answer);
     }
 
+    // 최솟값을 찾아 삭제한 뒤 반환
     static int find_min_delete(int[] list, int n)
     {
         int i;
         int min_index = 0;
         int min_value;
 
+        // 최솟값의 위치 탐색
         for (i = 1; i < n; i++) {
             if (list[i] < list[min_index])
                 min_index = i;
@@ -480,6 +517,7 @@ public class Main {
 
         min_value = list[min_index];
 
+        // 최솟값 뒤의 값을 앞으로 이동
         for (i = min_index + 1; i < n; i++)
             list[i - 1] = list[i];
 
@@ -489,6 +527,8 @@ public class Main {
 ```
 
 각 호출에서 최솟값 탐색과 삭제 이동 수행. 전체 시간 복잡도 `O(kn)`, 최악의 경우 `k=n`이므로 `O(n²)`
+
+**주의점**: 원본 배열이 바뀜
 
 ---
 
@@ -503,10 +543,12 @@ public class Main {
 - `s=k-1`: k번째로 작은 값 확정
 
 ```java
+// 앞의 k칸만 정렬해 k번째 값 반환
 static int find_kthdata(int[] list, int n, int k)
 {
     int s, m, j, temp;
 
+    // 앞의 k칸만 선택 정렬
     for (s = 0; s < k; s++) {
         m = s;
 
@@ -530,6 +572,7 @@ static int find_kthdata(int[] list, int n, int k)
 import java.util.Scanner;
 
 public class Main {
+    // k를 입력받아 k번째 값 출력
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int[] list = {110, 30, 80, 10, 100, 77, 90, 20, 170, 60, 80, 33, 65, 99};
@@ -543,6 +586,7 @@ public class Main {
         System.out.printf("%d번째 값: %d%n", k, find_kthdata(list, n, k));
     }
 
+    // 앞의 k칸만 정렬해 k번째 값 반환
     static int find_kthdata(int[] list, int n, int k)
     {
         int s, m, j, temp;
@@ -550,6 +594,7 @@ public class Main {
         for (s = 0; s < k; s++) {
             m = s;
 
+            // 남은 구간에서 최솟값 위치 탐색
             for (j = s + 1; j < n; j++) {
                 if (list[j] < list[m])
                     m = j;

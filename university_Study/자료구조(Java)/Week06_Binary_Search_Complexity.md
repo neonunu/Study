@@ -110,13 +110,16 @@ flowchart TD
 ### 오름차순 선택 정렬
 
 ```java
+// 선택 정렬로 오름차순 정렬
 static void selection_sort_asc(int[] list, int n)
 {
     int s, m, j, temp;
 
+    // 정렬되지 않은 구간의 시작 위치를 이동
     for (s = 0; s < n - 1; s++) {
         m = s;
 
+        // 남은 구간에서 최솟값 위치 탐색
         for (j = s + 1; j < n; j++) {
             if (list[j] < list[m])
                 m = j;
@@ -154,13 +157,19 @@ if (list[j] > list[m])
 
 ### 순차 탐색 — Brute Force · Linear
 
+> **쉬운 정의:** 앞에서부터 하나씩 비교하는 방법
+
+**왜 필요한가**: 정렬되지 않은 자료에서도 탐색 가능
+
 **순차 탐색(Sequential Search)**: 배열의 첫 원소부터 목표값과 차례대로 비교하는 탐색 방법
 
 ```java
+// 앞에서부터 순서대로 탐색
 static int sequential_search(int[] a, int n, int key)
 {
     int k;
 
+    // 앞에서부터 하나씩 비교
     for (k = 0; k < n; k++) {
         if (a[k] == key)
             return k;
@@ -176,7 +185,13 @@ static int sequential_search(int[] a, int n, int key)
 - 첫 번째 원소가 목표값인 경우 한 번의 비교
 - 목표값이 마지막에 있거나 없는 경우 최대 `n`번 비교
 
+**주의점**: 자료가 많으면 최악 `n`번 비교
+
 ### 이진 탐색 — Divide and Conquer · Linear
+
+> **쉬운 정의:** 가운데를 보고 절반을 버리는 방법
+
+**왜 필요한가**: 순차 탐색 `O(n)`을 `O(log n)`으로 감소
 
 **이진 탐색(Binary Search)**: 정렬된 데이터의 중앙값과 목표값을 비교하여 검색 구간을 절반씩 줄이는 탐색 방법
 
@@ -196,6 +211,8 @@ static int sequential_search(int[] a, int n, int key)
 | 평균 시간 복잡도 | `O(n)` | `O(log n)` |
 | 최악 시간 복잡도 | `O(n)` | `O(log n)` |
 | 적합한 상황 | 작은 배열, 정렬되지 않은 데이터 | 큰 배열, 정렬된 데이터, 반복 검색 |
+
+**주의점**: 정렬된 배열에서만 사용
 
 ---
 
@@ -531,14 +548,17 @@ flowchart TD
 ### 함수 구현
 
 ```java
+// 반복문으로 이진 탐색
 static int binary_search_asc(int[] a, int n, int key)
 {
     int left = 0;
     int right = n - 1;
 
+    // 탐색 구간이 남아 있는 동안 반복
     while (left <= right) {
         int mid = left + (right - left) / 2;
 
+        // 중앙값과 비교해 탐색 구간을 절반으로 축소
         if (key > a[mid])
             left = mid + 1;
         else if (key < a[mid])
@@ -597,21 +617,29 @@ static int lower_bound(int[] a, int n, int key) {
 
 ## 8. 재귀형 이진 탐색 — Divide and Conquer · Linear
 
+> **쉬운 정의:** 남은 절반을 자기 자신에게 다시 맡기는 방법
+
+**왜 필요한가**: 절반씩 줄어드는 구조를 그대로 코드로 표현
+
 ### 함수 구현
 
 ```java
+// 재귀로 이진 탐색
 static int binary_search_recursive(int[] a, int left, int right, int key)
 {
     int mid;
 
+    // 기저 조건: 구간이 비면 실패
     if (left > right)
         return -1;
 
     mid = left + (right - left) / 2;
 
+    // 찾는 값이 크면 오른쪽 구간 재귀
     if (key > a[mid])
         return binary_search_recursive(a, mid + 1, right, key);
 
+    // 찾는 값이 작으면 왼쪽 구간 재귀
     if (key < a[mid])
         return binary_search_recursive(a, left, mid - 1, key);
 
@@ -649,6 +677,8 @@ flowchart TD
 | 종료 방식 | `while` 조건 | 기저 조건 |
 | 장점 | 추가 메모리 사용량이 작음 | 문제 분할 구조가 명확 |
 
+**주의점**: `left > right` 기저 조건 누락 시 무한 재귀
+
 ---
 
 ## 9. 정렬과 탐색 통합 예제 — Brute Force + Divide and Conquer · Linear
@@ -657,6 +687,7 @@ flowchart TD
 
 ```java
 public class Main {
+    // 배열 정렬 후 반복·재귀 이진 탐색 실행
     public static void main(String[] args)
     {
         int[] list = {
@@ -676,6 +707,7 @@ public class Main {
         System.out.printf("recursive: 26 -> index %d%n", found);
     }
 
+    // 선택 정렬로 오름차순 정렬
     static void selection_sort_asc(int[] list, int n)
     {
         int s, m, j, temp;
@@ -694,11 +726,13 @@ public class Main {
         }
     }
 
+    // 반복문으로 이진 탐색
     static int binary_search_asc(int[] a, int n, int key)
     {
         int left = 0;
         int right = n - 1;
 
+        // 탐색 구간이 남아 있는 동안 반복
         while (left <= right) {
             int mid = left + (right - left) / 2;
 
@@ -713,24 +747,29 @@ public class Main {
         return -1;
     }
 
+    // 재귀로 이진 탐색
     static int binary_search_recursive(int[] a, int left, int right, int key)
     {
         int mid;
 
+        // 기저 조건: 구간이 비면 실패
         if (left > right)
             return -1;
 
         mid = left + (right - left) / 2;
 
+        // 찾는 값이 크면 오른쪽 구간 재귀
         if (key > a[mid])
             return binary_search_recursive(a, mid + 1, right, key);
 
+        // 찾는 값이 작으면 왼쪽 구간 재귀
         if (key < a[mid])
             return binary_search_recursive(a, left, mid - 1, key);
 
         return mid;
     }
 
+    // 배열을 한 줄로 출력
     static void print_list(int[] list, int n)
     {
         int i;
@@ -798,6 +837,7 @@ import java.util.Scanner;
 public class Main {
     static final int INUM = 100;
 
+    // 재고 파일을 읽어 물품 번호 검색
     public static void main(String[] args)
     {
         long[][] stock = new long[INUM][2];
@@ -812,6 +852,7 @@ public class Main {
 
         // try-with-resources: 블록을 벗어나면 파일이 자동으로 닫힘
         try (Scanner stockdb = new Scanner(new File(args[0]))) {
+            // 물품 번호와 개수를 한 쌍씩 읽기
             while (count < INUM && stockdb.hasNextLong()) {
                 long code = stockdb.nextLong();
                 if (!stockdb.hasNextLong())
@@ -825,6 +866,7 @@ public class Main {
             System.exit(1);
         }
 
+        // 읽은 데이터가 없으면 종료
         if (count == 0) {
             System.err.println("읽은 재고 데이터가 없습니다.");
             System.exit(1);
@@ -842,6 +884,7 @@ public class Main {
 
         found = bsearch_stock(stock, item_code, 0, count - 1);
 
+        // 검색 결과 출력
         if (found == -1)
             System.out.println("재고 물품이 없습니다.");
         else
@@ -851,6 +894,7 @@ public class Main {
         System.out.printf("전체 재고 물품의 개수 합 = %d%n", stocksum(stock, count));
     }
 
+    // 물품 번호 기준 선택 정렬
     static void sort_stock_by_code(long[][] stock, int n)
     {
         int s, m, j;
@@ -860,6 +904,7 @@ public class Main {
             long temp_count;
 
             m = s;
+            // 남은 구간에서 가장 작은 물품 번호 탐색
             for (j = s + 1; j < n; j++) {
                 if (stock[j][0] < stock[m][0])
                     m = j;
@@ -874,8 +919,10 @@ public class Main {
         }
     }
 
+    // 정렬된 재고에서 물품 번호 이진 탐색
     static int bsearch_stock(long[][] stock, long key, int left, int right)
     {
+        // 탐색 구간이 남아 있는 동안 반복
         while (left <= right) {
             int mid = left + (right - left) / 2;
 
@@ -890,6 +937,7 @@ public class Main {
         return -1;
     }
 
+    // 전체 재고 개수의 합 계산
     static long stocksum(long[][] stock, int n)
     {
         long sum = 0;
@@ -942,6 +990,10 @@ java Main sitemnum.txt
 ---
 
 ## 11. 알고리즘 성능 분석
+
+> **쉬운 정의:** 입력이 커질 때 걸리는 시간이 얼마나 늘어나는지 따지는 일
+
+**왜 필요한가**: 컴퓨터 성능과 무관하게 알고리즘 비교
 
 ### 성능 분석 방법
 
@@ -1035,6 +1087,7 @@ for i <- 1 to n
 ### 평균 계산 — Brute Force · Linear
 
 ```java
+// 배열의 평균 계산 (n이 0 이하이면 0)
 static double average(int[] a, int n)
 {
     int k;
@@ -1043,6 +1096,7 @@ static double average(int[] a, int n)
     if (n <= 0)
         return 0.0;
 
+    // 모든 원소를 합산
     for (k = 0; k < n; k++)
         sum += a[k];
 
@@ -1057,11 +1111,13 @@ static double average(int[] a, int n)
 ### 최댓값 탐색 — Brute Force · Linear
 
 ```java
+// 배열의 최댓값 탐색
 static int find_max(int[] a, int n)
 {
     int k;
     int max_data = a[0];
 
+    // 더 큰 값을 만나면 최댓값 갱신
     for (k = 1; k < n; k++) {
         if (a[k] > max_data)
             max_data = a[k];

@@ -127,6 +127,10 @@ flowchart LR
 
 ## 3. 팩토리얼 — Decrease and Conquer
 
+> **쉬운 정의:** `n!`을 `n × (n-1)!`로 바꿔 계산
+
+**왜 필요한가**: 재귀의 기저 조건과 재귀 단계를 가장 단순하게 확인 가능
+
 ### 3.1 재귀 정의
 
 $$
@@ -138,6 +142,7 @@ n \times (n-1)! & n > 1
 $$
 
 ```java
+// n!을 재귀로 계산
 static long factorial(int n)
 {
     if (n <= 1)                      // 기저 조건: 0!과 1!
@@ -163,7 +168,13 @@ flowchart TD
 
 핵심 관찰: `factorial(4)` 계산을 위해 먼저 `factorial(3)`의 결과 필요. 곱셈은 즉시 실행되지 않고 하위 호출의 반환까지 대기
 
+**주의점**: `long`도 `20!`까지만 정확, 그 이상은 오버플로
+
 ## 4. 등차·등비수열 — Decrease and Conquer
+
+> **쉬운 정의:** 바로 앞 항에 일정한 값을 더하거나 곱해 다음 항을 만드는 수열
+
+**왜 필요한가**: 점화식을 재귀 코드로 옮기는 연습
 
 ### 4.1 등차수열
 
@@ -172,6 +183,7 @@ $$a_n = a_1 + (n-1)d$$
 재귀 관계: $a_n = a_{n-1} + d$
 
 ```java
+// 등차수열의 n번째 항 계산
 static long arithmetic(int first, int diff, int n)
 {
     if (n <= 1)                                  // 첫째항 도달
@@ -201,6 +213,7 @@ $$a_n = a_1 \times r^{n-1}$$
 재귀 관계: $a_n = a_{n-1} \times r$
 
 ```java
+// 등비수열의 n번째 항 계산
 static long geometric(int first, int ratio, int n)
 {
     if (n <= 1)                                  // 첫째항 도달
@@ -225,7 +238,11 @@ geometric(2, 5, 4)
 
 > 원본 슬라이드에는 첫째항 `1`로 표기. 제시된 수열과 계산식에 맞는 첫째항은 `2`
 
+**주의점**: `n < 1`도 첫째항 반환 → 호출 전에 `n ≥ 1` 확인
+
 ## 5. 피보나치 수열 — Divide and Conquer
+
+**왜 필요한가**: 같은 계산의 반복(중복 호출) 문제를 확인하는 대표 예
 
 수업 자료 기준: 토끼 쌍의 수에 따라 `F(0) = 1`, `F(1) = 1` 사용
 
@@ -242,6 +259,7 @@ $$
 결과: `1, 1, 2, 3, 5, 8, 13, ...`
 
 ```java
+// 피보나치 수열의 n번째 항 계산
 static long fibonacci(int n)
 {
     if (n < 2)                              // F(0), F(1)
@@ -313,6 +331,10 @@ static long fibo_memo(int n) {
 
 ## 6. 유클리드 알고리즘 — Decrease and Conquer
 
+> **쉬운 정의:** 큰 수를 작은 수로 나눈 나머지로 바꿔 가며 최대공약수를 찾는 방법
+
+**왜 필요한가**: 공약수를 하나씩 시험하는 것보다 훨씬 적은 횟수로 계산
+
 두 정수의 최대공약수 계산 성질
 
 $$
@@ -342,6 +364,7 @@ flowchart TD
 ### 재귀 구현
 
 ```java
+// 유클리드 호제법으로 최대공약수 계산 (재귀)
 static int gcd_recursive(int x, int y)
 {
     if (y == 0)                  // 나머지가 0이면 종료
@@ -354,6 +377,7 @@ static int gcd_recursive(int x, int y)
 ### 반복 구현
 
 ```java
+// 유클리드 호제법으로 최대공약수 계산 (반복)
 static int gcd_iterative(int x, int y)
 {
     while (y != 0)               // 나머지가 0일 때까지 반복
@@ -370,6 +394,8 @@ static int gcd_iterative(int x, int y)
 두 구현 모두 동일한 나머지 연산 사용. 반복 구현은 함수 호출 없이 상태를 직접 갱신
 
 핵심 원리: `x`와 `y`의 공약수 집합은 `y`와 `x % y`의 공약수 집합과 동일. 큰 수를 작은 나머지로 계속 교체해 문제 크기 축소
+
+**주의점**: 나누는 수가 0이 되는 시점이 종료 조건
 
 ## 7. 명령행 인수와 파일 입출력
 
@@ -436,6 +462,10 @@ flowchart LR
 
 ## 8. 하노이 탑 — Divide and Conquer
 
+> **쉬운 정의:** 맨 아래 원반을 옮기려고 위의 원반 묶음을 먼저 비켜 놓는 방법
+
+**왜 필요한가**: 반복문으로는 복잡한 절차를 재귀로 간단히 표현
+
 ### 8.1 규칙
 
 1. 한 번에 디스크 하나만 이동
@@ -466,6 +496,7 @@ $$T(n) = 2T(n-1) + 1, \qquad T(n) = 2^n - 1$$
 | 10 | 1,023 |
 
 ```java
+// 원반 n개를 from에서 to로 이동
 static void hanoi(int n, char from, char to, char via)
 {
     if (n == 1) {                                     // 디스크 1개: 직접 이동
@@ -493,7 +524,13 @@ static void hanoi(int n, char from, char to, char via)
 | 6 | 2 | B → C |
 | 7 | 1 | A → C |
 
+**주의점**: 이동 횟수 `2ⁿ - 1` → `n`이 커지면 급증
+
 ## 9. 이진 탐색 트리와 중위 순회 — Divide and Conquer · Hierarchical
+
+> **쉬운 정의:** 작은 값은 왼쪽, 큰 값은 오른쪽에 두는 트리. 왼쪽, 나, 오른쪽 순서로 방문하면 정렬 순서
+
+**왜 필요한가**: BST의 키를 정렬된 순서로 출력
 
 이진 트리: 루트·왼쪽 서브트리·오른쪽 서브트리로 구성되는 재귀 구조
 
@@ -512,6 +549,7 @@ flowchart TD
 ### 중위 순회: 왼쪽 → 루트 → 오른쪽
 
 ```java
+// BST를 중위 순회해 오름차순 출력
 static void inorder(BSTNODE node)
 {
     if (node != null)             // 빈 서브트리가 아니면 방문
@@ -538,6 +576,8 @@ flowchart TD
 ```
 
 중위 순회 과정: `10 → 20 → 25 → 30 → 40`
+
+**주의점**: `null` 검사를 빠뜨리면 `NullPointerException`
 
 ## 10. 다음 학습 예고
 

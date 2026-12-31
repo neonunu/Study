@@ -19,6 +19,8 @@
 
 ## 2. 위상 정렬 — Decrease and Conquer · Network
 
+**왜 필요한가**: 선후 관계가 있는 작업의 실행 순서 결정
+
 ### 2.1 개념
 
 > **쉬운 정의:** 선수 과목이 있는 과목들을 "먼저 들어야 하는 것부터" 한 줄로 세우는 방법
@@ -51,6 +53,7 @@ flowchart LR
 public class Main {
     static final int V = 5;
 
+    // 진입 차수와 큐로 위상 정렬 수행
     public static void main(String[] args) {
         String[] name = {"C언어", "자료구조", "알고리즘", "데이터베이스", "백엔드실무"};
         // adj[u][v] = 1: u를 먼저 들어야 v를 들을 수 있음
@@ -69,6 +72,7 @@ public class Main {
         for (int v = 0; v < V; v++)
             if (indeg[v] == 0) queue[rear++] = v;
 
+        // 선수 조건이 끝난 과목을 순서대로 처리
         while (front < rear) {
             int u = queue[front++];
             System.out.print(name[u] + " ");
@@ -117,6 +121,8 @@ C언어 자료구조 데이터베이스 알고리즘 백엔드실무
 
 > **쉬운 정의:** 배열 위에 손가락 두 개를 올려 두고, 조건에 따라 한쪽씩만 움직여서 이중 반복문 없이 답을 찾는 방법
 
+**왜 필요한가**: 이중 반복문 `O(n²)`을 `O(n)`으로 감소
+
 - **투 포인터(Two Pointers)**: 두 인덱스를 한 방향으로만 움직여 모든 후보를 `O(n)`에 확인하는 기법
 - 두 손가락이 각각 최대 `n`번만 움직임 → 이중 반복문 `O(n²)`보다 빠름
 
@@ -129,6 +135,7 @@ C언어 자료구조 데이터베이스 알고리즘 백엔드실무
 
 ```java
 public class Main {
+    // 합이 x인 두 수의 쌍 개수 출력
     public static void main(String[] args) {
         int[] a = {1, 2, 4, 5, 7, 9};   // 정렬된 배열
         int n = 6, x = 9, l = 0, r = n - 1, count = 0;
@@ -137,6 +144,7 @@ public class Main {
             int sum = a[l] + a[r];
             // 같으면 개수 증가 후 양쪽 이동, 작으면 왼쪽을, 크면 오른쪽을 이동
             if (sum == x) { count++; l++; r--; }
+            // 합이 작으면 왼쪽 포인터 이동
             else if (sum < x) l++;
             else r--;
         }
@@ -160,6 +168,7 @@ public class Main {
 
 ```java
 public class Main {
+    // 합이 m인 연속 구간의 개수 출력
     public static void main(String[] args) {
         int[] a = {1, 2, 3, 4, 2, 5, 3, 1, 1, 2};   // 모두 양수
         int n = 10, m = 5, l = 0, sum = 0, count = 0;
@@ -168,6 +177,7 @@ public class Main {
             sum += a[r];
             // 합이 m보다 크면 왼쪽 끝을 당겨서 줄임
             while (sum > m) sum -= a[l++];
+            // 구간 합이 m이면 개수 증가
             if (sum == m) count++;
         }
         System.out.println(count);
@@ -185,6 +195,7 @@ public class Main {
 
 ```java
 public class Main {
+    // 길이 k인 구간의 최대 합 출력
     public static void main(String[] args) {
         int[] a = {2, 1, 5, 1, 3, 2};
         int n = 6, k = 3, sum = 0;
@@ -194,6 +205,7 @@ public class Main {
         // 창문을 오른쪽으로 한 칸씩: a[i] 추가, a[i-k] 제거
         for (int i = k; i < n; i++) {
             sum += a[i] - a[i - k];
+            // 더 큰 합을 찾으면 갱신
             if (sum > best) best = sum;
         }
         System.out.println(best);
@@ -240,6 +252,7 @@ import java.io.*;
 import java.util.*;
 
 public class Main {
+    // 선수 조건을 지키며 작은 번호부터 문제 순서 출력
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         StringTokenizer st = new StringTokenizer(br.readLine());
@@ -266,6 +279,7 @@ public class Main {
             int u = pq.poll();
             sb.append(u).append(' ');
             for (int next : graph.get(u)) {
+                // 남은 선수 문제가 없으면 큐에 추가
                 if (--indeg[next] == 0) pq.offer(next);
             }
         }
@@ -306,6 +320,7 @@ import java.io.*;
 import java.util.*;
 
 public class Main {
+    // 합이 s 이상인 가장 짧은 구간 길이 출력
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         StringTokenizer st = new StringTokenizer(br.readLine());
@@ -319,6 +334,7 @@ public class Main {
         // 오른쪽 끝을 늘리고, 합이 s 이상인 동안 왼쪽 끝을 당기며 길이 갱신
         for (int r = 0; r < n; r++) {
             sum += a[r];
+            // 조건을 만족하는 동안 구간을 줄임
             while (sum >= s) {
                 best = Math.min(best, r - l + 1);
                 sum -= a[l++];
@@ -356,6 +372,7 @@ import java.io.*;
 import java.util.*;
 
 public class Main {
+    // 정렬 후 합이 x인 두 수의 쌍 개수 출력
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         int n = Integer.parseInt(br.readLine().trim());

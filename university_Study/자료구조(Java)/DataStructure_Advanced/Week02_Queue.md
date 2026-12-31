@@ -21,6 +21,8 @@
 
 > **쉬운 정의:** 먼저 줄 선 사람이 먼저 나가는 대기줄
 
+**왜 필요한가**: 먼저 들어온 작업을 먼저 처리해야 하는 상황에 필요
+
 - **큐(Queue)**: 한쪽 끝(`rear`)에서 삽입, 반대쪽 끝(`front`)에서 삭제가 일어나는 선형 리스트
 - **FIFO(First In First Out)**: 가장 먼저 들어간 데이터가 가장 먼저 나오는 구조
 
@@ -49,6 +51,7 @@ static int front = 0, rear = 0;   // front: 꺼낼 칸, rear: 넣을 칸
 
 // rear가 배열 끝에 닿으면 가득 찬 것으로 판단
 static void enqueue_linear(int x) {
+    // 배열 끝에 도달했으면 넣지 않고 종료
     if (rear == MAX) { System.out.println("queue full"); return; }
     queue[rear++] = x;
 }
@@ -63,6 +66,8 @@ static void enqueue_linear(int x) {
 ---
 
 ## 4. 원형 큐 — Linear
+
+**왜 필요한가**: 선형 큐에서 앞쪽 빈칸을 다시 쓰지 못하는 문제 해결
 
 ### 4.1 개념
 
@@ -84,11 +89,13 @@ static final int MAX = 5;
 static int[] cq = new int[MAX];
 static int front = 0, rear = 0;   // front: 첫 데이터 칸, rear: 다음에 넣을 칸
 
+// front와 rear가 같으면 빈 큐
 static boolean is_empty() { return front == rear; }
 static boolean is_full()  { return (rear + 1) % MAX == front; }   // 한 칸은 비워 둠
 
 // rear 칸에 넣고 rear를 한 칸 회전
 static void enqueue(int x) {
+    // 가득 찼으면 넣지 않고 종료
     if (is_full()) { System.out.println("queue full"); return; }
     cq[rear] = x;
     rear = (rear + 1) % MAX;
@@ -96,6 +103,7 @@ static void enqueue(int x) {
 
 // front 칸 값을 꺼내고 front를 한 칸 회전
 static int dequeue() {
+    // 비어 있으면 -1 반환
     if (is_empty()) { System.out.println("queue empty"); return -1; }
     int x = cq[front];
     front = (front + 1) % MAX;

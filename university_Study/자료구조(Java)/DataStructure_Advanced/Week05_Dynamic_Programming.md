@@ -22,6 +22,8 @@
 
 > **쉬운 정의:** 큰 문제를 작은 문제로 나눠 풀되, 한 번 구한 작은 문제의 답은 표에 적어 두고 다시 필요하면 표에서 꺼내 쓰는 방법
 
+**왜 필요한가**: 겹치는 부분 문제를 한 번만 계산해 중복 제거
+
 - **동적 계획법(Dynamic Programming)**: 부분 문제의 답을 저장해 같은 계산을 반복하지 않는 문제 해결 기법
 - **겹치는 부분 문제**: 같은 작은 문제가 여러 번 등장 (예: 피보나치 `f(5)`를 구할 때 `f(3)`이 2번 필요)
 - **최적 부분 구조**: 큰 문제의 최적해가 작은 문제의 최적해로 만들어짐
@@ -65,6 +67,7 @@
 
 ```java
 public class Main {
+    // 계단 n칸을 오르는 방법의 수 출력
     public static void main(String[] args) {
         int n = 5;
         int[] dp = new int[50];
@@ -110,6 +113,7 @@ public class Main {
 
 ```java
 public class Main {
+    // 0/1 배낭의 최대 가치 출력
     public static void main(String[] args) {
         int[] wt = {2, 3, 4, 5};
         int[] val = {3, 4, 5, 6};
@@ -119,6 +123,7 @@ public class Main {
         for (int i = 0; i < n; i++) {
             // 큰 무게부터 거꾸로: 이번 물건은 한 번만 사용
             for (int w = W; w >= wt[i]; w--) {
+                // 이번 물건을 넣는 쪽이 더 크면 갱신
                 if (dp[w - wt[i]] + val[i] > dp[w]) dp[w] = dp[w - wt[i]] + val[i];
             }
         }
@@ -181,6 +186,7 @@ public class Main {
 import java.io.*;
 
 public class Main {
+    // n을 1로 만드는 최소 연산 횟수 출력
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         int n = Integer.parseInt(br.readLine().trim());
@@ -188,7 +194,9 @@ public class Main {
         // 1 빼기를 기본값으로 두고 나누기 결과와 비교
         for (int i = 2; i <= n; i++) {
             dp[i] = dp[i - 1] + 1;
+            // 2로 나누는 경로가 더 짧으면 선택
             if (i % 2 == 0) dp[i] = Math.min(dp[i], dp[i / 2] + 1);
+            // 3으로 나누는 경로가 더 짧으면 선택
             if (i % 3 == 0) dp[i] = Math.min(dp[i], dp[i / 3] + 1);
         }
         System.out.println(dp[n]);
@@ -226,6 +234,7 @@ import java.io.*;
 import java.util.*;
 
 public class Main {
+    // 가장 긴 증가하는 부분 수열의 길이 출력
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         int n = Integer.parseInt(br.readLine().trim());
@@ -238,6 +247,7 @@ public class Main {
         // a[i]로 끝나는 수열: 앞쪽의 더 작은 값 뒤에 이어 붙임
         for (int i = 0; i < n; i++) {
             dp[i] = 1;
+            // i 앞의 원소를 모두 확인
             for (int j = 0; j < i; j++) {
                 if (a[j] < a[i]) dp[i] = Math.max(dp[i], dp[j] + 1);
             }
@@ -285,6 +295,7 @@ import java.io.*;
 import java.util.*;
 
 public class Main {
+    // 금액 k를 만드는 최소 동전 수 출력
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         StringTokenizer st = new StringTokenizer(br.readLine());
@@ -300,6 +311,7 @@ public class Main {
         dp[0] = 0;
         // 작은 금액부터: 마지막에 쓴 동전 c를 하나씩 시도
         for (int a = 1; a <= k; a++) {
+            // 동전 종류를 하나씩 시도
             for (int c : coins) {
                 if (c <= a && dp[a - c] != INF) dp[a] = Math.min(dp[a], dp[a - c] + 1);
             }
